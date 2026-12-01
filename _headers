@@ -1,0 +1,4 @@
+/ranking.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

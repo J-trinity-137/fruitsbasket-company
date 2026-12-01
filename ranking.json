@@ -1,0 +1,108 @@
+{
+  "updatedAt": "2026-12-01",
+  "periodLabelKo": "최근 30일 Cloudflare 실측 방문 기준",
+  "periodLabelEn": "Based on 30-day Cloudflare traffic",
+  "minDisplayViews": 1000,
+  "featuredBanners": [
+    {
+      "serviceId": "jeongsi",
+      "kickerKo": "입시 시즌 집중 도구",
+      "kickerEn": "Admissions Spotlight",
+      "headlineKo": "전국 대학 정시 백분위 70%컷 · 추합 충원율 비교",
+      "headlineEn": "Compare Regular Admission CSAT Cutoffs & Waitlist Rates",
+      "ctaKo": "정시 등급컷 조회하기",
+      "ctaEn": "Check Cutoffs"
+    },
+    {
+      "serviceId": "calc",
+      "kickerKo": "2026 개정 법령 반영",
+      "kickerEn": "2026 Statutory Rates",
+      "headlineKo": "연봉 실수령액 · 법정 퇴직금 · 주택 취득세 계산기",
+      "headlineEn": "2026 Net Salary, Severance & Acquisition Tax Calculator",
+      "ctaKo": "실수령액 계산하기",
+      "ctaEn": "Calculate Net Pay"
+    }
+  ],
+  "rankings": [
+    {
+      "id": "mango",
+      "rank": 1,
+      "monthlyViews": 16300,
+      "weeklyViews": 2555,
+      "fallbackBadgeKo": "인기 1위",
+      "fallbackBadgeEn": "#1 Popular"
+    },
+    {
+      "id": "imyong",
+      "rank": 2,
+      "monthlyViews": 7210,
+      "weeklyViews": 2904,
+      "fallbackBadgeKo": "인기 상위",
+      "fallbackBadgeEn": "Top Pick"
+    },
+    {
+      "id": "idaeum",
+      "rank": 3,
+      "monthlyViews": 5240,
+      "weeklyViews": 5413,
+      "fallbackBadgeKo": "급상승 ▲",
+      "fallbackBadgeEn": "Trending ▲"
+    },
+    {
+      "id": "inhouse",
+      "rank": 4,
+      "monthlyViews": 2600,
+      "weeklyViews": 2620,
+      "fallbackBadgeKo": "꾸준한 인기",
+      "fallbackBadgeEn": "Popular"
+    },
+    {
+      "id": "jeongsi",
+      "rank": 5,
+      "monthlyViews": 710,
+      "weeklyViews": 732,
+      "fallbackBadgeKo": "시즌 급상승 ▲",
+      "fallbackBadgeEn": "Seasonal ▲"
+    },
+    {
+      "id": "susi",
+      "rank": 6,
+      "monthlyViews": 640,
+      "weeklyViews": 575,
+      "fallbackBadgeKo": "시즌 급상승 ▲",
+      "fallbackBadgeEn": "Seasonal ▲"
+    },
+    {
+      "id": "procut",
+      "rank": 7,
+      "monthlyViews": 580,
+      "weeklyViews": 611,
+      "fallbackBadgeKo": "시즌 급상승 ▲",
+      "fallbackBadgeEn": "Seasonal ▲"
+    },
+    {
+      "id": "special",
+      "rank": 8,
+      "monthlyViews": 570,
+      "weeklyViews": 525,
+      "fallbackBadgeKo": "신규 오픈",
+      "fallbackBadgeEn": "New"
+    },
+    {
+      "id": "tarot",
+      "rank": 9,
+      "monthlyViews": 380,
+      "weeklyViews": 256,
+      "fallbackBadgeKo": "신규 오픈",
+      "fallbackBadgeEn": "New"
+    },
+    {
+      "id": "calc",
+      "rank": 10,
+      "monthlyViews": 101,
+      "weeklyViews": 101,
+      "fallbackBadgeKo": "신규 오픈",
+      "fallbackBadgeEn": "New"
+    }
+  ]
+}

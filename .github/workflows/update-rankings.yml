@@ -1,0 +1,36 @@
+name: Update Monthly Service Rankings
+
+on:
+  schedule:
+    - cron: '15 21 * * *' # Daily 06:15 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rankings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh Cloudflare 30-day eyeball rankings
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            node scripts/update-rankings.mjs
+          else
+            echo "CLOUDFLARE_API_TOKEN secret not set yet; keeping current snapshot."
+          fi
+      - name: Commit updated ranking snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain ranking.json index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ranking.json index.html
+            git commit -m "chore(rankings): refresh monthly service leaderboard"
+            git push
+          fi
