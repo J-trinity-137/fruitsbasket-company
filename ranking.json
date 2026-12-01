@@ -43,16 +43,8 @@
       "fallbackBadgeEn": "Trending ▲"
     },
     {
-      "id": "inhouse",
-      "rank": 3,
-      "monthlyViews": 2600,
-      "weeklyViews": 2620,
-      "fallbackBadgeKo": "꾸준한 인기",
-      "fallbackBadgeEn": "Popular"
-    },
-    {
       "id": "jeongsi",
-      "rank": 4,
+      "rank": 3,
       "monthlyViews": 710,
       "weeklyViews": 732,
       "fallbackBadgeKo": "시즌 급상승 ▲",
@@ -60,7 +52,7 @@
     },
     {
       "id": "susi",
-      "rank": 5,
+      "rank": 4,
       "monthlyViews": 640,
       "weeklyViews": 575,
       "fallbackBadgeKo": "시즌 급상승 ▲",
@@ -68,7 +60,7 @@
     },
     {
       "id": "procut",
-      "rank": 6,
+      "rank": 5,
       "monthlyViews": 580,
       "weeklyViews": 611,
       "fallbackBadgeKo": "시즌 급상승 ▲",
@@ -76,7 +68,7 @@
     },
     {
       "id": "special",
-      "rank": 7,
+      "rank": 6,
       "monthlyViews": 570,
       "weeklyViews": 525,
       "fallbackBadgeKo": "신규 오픈",
@@ -84,7 +76,7 @@
     },
     {
       "id": "tarot",
-      "rank": 8,
+      "rank": 7,
       "monthlyViews": 380,
       "weeklyViews": 256,
       "fallbackBadgeKo": "신규 오픈",
@@ -92,7 +84,7 @@
     },
     {
       "id": "calc",
-      "rank": 9,
+      "rank": 8,
       "monthlyViews": 101,
       "weeklyViews": 101,
       "fallbackBadgeKo": "신규 오픈",

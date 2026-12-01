@@ -185,7 +185,7 @@ a:focus-visible {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -374,6 +374,114 @@ a:focus-visible {
   color: var(--ink);
   white-space: nowrap;
   text-align: end;
+}
+
+/* Global & Mobile App Lineup (IN–HOUSE Subscription + Salgu) */
+.apps-section {
+  padding: 48px 0 56px;
+  scroll-margin-top: 24px;
+}
+
+.inhouse-banner {
+  margin-bottom: 40px;
+  padding: 36px 40px;
+  border-radius: 18px;
+  background: #09090b;
+  border: 1px solid #27272a;
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.inhouse-banner:hover {
+  border-color: #52525b;
+  transform: translateY(-2px);
+}
+
+.inhouse-copy {
+  max-width: 38rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inhouse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #27272a;
+  color: #e4e4e7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.inhouse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f97316;
+}
+
+.inhouse-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inhouse-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fafafa;
+}
+
+.inhouse-name {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #fafafa;
+}
+
+.inhouse-tagline {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+}
+
+.inhouse-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a1a1aa;
+}
+
+.inhouse-cta {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #f97316;
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
 /* App Showcase (Salgu) */
@@ -630,6 +738,15 @@ a:focus-visible {
 
   .showcase {
     gap: 36px;
+  }
+}
+
+@media (max-width: 780px) {
+  .inhouse-banner {
+    padding: 28px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
 }
 

@@ -143,21 +143,6 @@ const SERVICES = [
     iconPathD:
       'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 4.5l1.6 3.9 3.9 1.6-3.9 1.6L12 17.5l-1.6-3.9L6.5 12l3.9-1.6L12 6.5z',
   },
-  {
-    id: 'inhouse',
-    nameKo: 'IN–HOUSE',
-    taglineKo: '절기 만세력으로 읽는 사주 · 오늘의 일진 에디토리얼 리포트',
-    ctaKo: '일진 리포트 보기',
-    domain: 'inhouse.fruitsbasket.kr',
-    url: 'https://inhouse.fruitsbasket.kr',
-    hosts: ['inhouse.fruitsbasket.kr'],
-    bg: '#f6f6f7',
-    border: '#dcdce0',
-    accent: '#27272a',
-    badgeBg: '#18181b',
-    badgeFg: '#ffffff',
-    iconPathD: 'M4 4h16v16H4V4zm3 3v10h10V7H7zm3 3h4v4h-4v-4z',
-  },
 ];
 
 function formatViewsKo(monthlyViews, fallbackBadgeKo) {
