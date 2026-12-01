@@ -175,6 +175,134 @@ const SERVICES = [
     iconPathD:
       'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 4.5l1.6 3.9 3.9 1.6-3.9 1.6L12 17.5l-1.6-3.9L6.5 12l3.9-1.6L12 6.5z',
   },
+  {
+    id: 'gold',
+    nameKo: '순금 1돈 · KRX 금시세 계산기',
+    taglineKo: '한국거래소 순금 1g·1돈 실시간 시세 및 살 때·팔 때 공임·부가세 계산',
+    ctaKo: '오늘 금시세 조회',
+    domain: 'gold.fruitsbasket.kr',
+    url: 'https://gold.fruitsbasket.kr',
+    hosts: ['gold.fruitsbasket.kr'],
+    bg: '#fffbeb',
+    border: '#fcd34d',
+    accent: '#92400e',
+    badgeBg: '#92400e',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 3L4 9l8 12 8-12-8-6zm0 3.2L16.6 9H7.4L12 6.2zM6.8 11h10.4L12 18.8 6.8 11z',
+  },
+  {
+    id: 'sise',
+    nameKo: '농수축산물 도매 · 가락시장 경매 시세',
+    taglineKo: '가락시장·강서시장·전국 위판장 농산·수산·축산 실시간 경매가 & 1kg 비교',
+    ctaKo: '도매 경매가 조회',
+    domain: 'sise.fruitsbasket.kr',
+    url: 'https://sise.fruitsbasket.kr',
+    hosts: ['sise.fruitsbasket.kr'],
+    bg: '#f0f5fa',
+    border: '#bfdbfe',
+    accent: '#1e3a5f',
+    badgeBg: '#1e3a5f',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
+  },
+  {
+    id: 'flower',
+    nameKo: '양재 화훼공판장 · 꽃 경매 시세',
+    taglineKo: 'aT 화훼공판장 장미·국화·튤립 절화 1속 및 난·관엽 실시간 경매가격',
+    ctaKo: '화훼 경매가 조회',
+    domain: 'flower.fruitsbasket.kr',
+    url: 'https://flower.fruitsbasket.kr',
+    hosts: ['flower.fruitsbasket.kr'],
+    bg: '#fdf2f8',
+    border: '#fbcfe8',
+    accent: '#9d174d',
+    badgeBg: '#9d174d',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9zM5.6 10.25c0 1.38 1.12 2.5 2.5 2.5.53 0 1.01-.16 1.42-.44l-.02.19c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5l-.02-.19c.4.28.89.44 1.42.44 1.38 0 2.5-1.12 2.5-2.5 0-1-.59-1.85-1.43-2.25.84-.4 1.43-1.25 1.43-2.25 0-1.38-1.12-2.5-2.5-2.5-.53 0-1.01.16-1.42.44l.02-.19C14.5 2.12 13.38 1 12 1S9.5 2.12 9.5 3.5l.02.19c-.4-.28-.89-.44-1.42-.44-1.38 0-2.5 1.12-2.5 2.5 0 1 .59 1.85 1.43 2.25-.84.4-1.43 1.25-1.43 2.25zM12 5.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5S9.5 9.38 9.5 8s1.12-2.5 2.5-2.5zM3 13c0 4.97 4.03 9 9 9 0-4.97-4.03-9-9-9z',
+  },
+  {
+    id: 'mart',
+    nameKo: '오늘 장보기 · 마트 소매 물가 비교',
+    taglineKo: '배추·사과·삼겹살·계란 전국 소매평균가 및 평년 대비 제철 특가 품목',
+    ctaKo: '소매 물가 비교',
+    domain: 'mart.fruitsbasket.kr',
+    url: 'https://mart.fruitsbasket.kr',
+    hosts: ['mart.fruitsbasket.kr'],
+    bg: '#f0fdfa',
+    border: '#99f6e4',
+    accent: '#0f766e',
+    badgeBg: '#0f766e',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.04-.12.94-1.7h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20.04 3H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z',
+  },
+  {
+    id: 'scrap',
+    nameKo: '고철 · 구리 · 비철금속 시세 계산기',
+    taglineKo: '철스크랩 중량A·구리(A동)·알루미늄·폐지 kg당 단가 및 중량 정산 계산',
+    ctaKo: '고철·구리 계산',
+    domain: 'scrap.fruitsbasket.kr',
+    url: 'https://scrap.fruitsbasket.kr',
+    hosts: ['scrap.fruitsbasket.kr'],
+    bg: '#f8fafc',
+    border: '#cbd5e1',
+    accent: '#334155',
+    badgeBg: '#475569',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6z',
+  },
+  {
+    id: 'material',
+    nameKo: '건설자재 · 철근 · 레미콘 단가 조회',
+    taglineKo: '조달청·표준시장단가 기준 철근·레미콘·시멘트·석고보드 권역별 시세',
+    ctaKo: '자재 단가 조회',
+    domain: 'material.fruitsbasket.kr',
+    url: 'https://material.fruitsbasket.kr',
+    hosts: ['material.fruitsbasket.kr'],
+    bg: '#f1f5f9',
+    border: '#cbd5e1',
+    accent: '#1e293b',
+    badgeBg: '#334155',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z',
+  },
+  {
+    id: 'growth',
+    nameKo: '소아청소년 키 · 성장 백분위 계산기',
+    taglineKo: '질병관리청(KDCA) 성장도표 또래 상위 % 곡선 & 부모 키 예상 성인키 계산',
+    ctaKo: '성장 백분위 계산',
+    domain: 'growth.fruitsbasket.kr',
+    url: 'https://growth.fruitsbasket.kr',
+    hosts: ['growth.fruitsbasket.kr'],
+    bg: '#eefbf3',
+    border: '#bbf7d0',
+    accent: '#166534',
+    badgeBg: '#15803d',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+  },
+  {
+    id: 'trot',
+    nameKo: '전국 트로트 콘서트 · 축제 일정 알리미',
+    taglineKo: '인기 트로트 가수별 전국투어 콘서트 예매 일정 · 지역 축제 큰글씨 조회',
+    ctaKo: '공연 일정 조회',
+    domain: 'trot.fruitsbasket.kr',
+    url: 'https://trot.fruitsbasket.kr',
+    hosts: ['trot.fruitsbasket.kr'],
+    bg: '#fff7ed',
+    border: '#fed7aa',
+    accent: '#9a3412',
+    badgeBg: '#c2410c',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+  },
 ];
 
 function formatViewsKo(monthlyViews, fallbackBadgeKo) {
@@ -301,6 +429,7 @@ function renderBannerGridHtml() {
 function renderStaticRankingRowsHtml(rankings) {
   const svcMap = new Map(SERVICES.map((s) => [s.id, s]));
   return rankings
+    .slice(0, 10)
     .map((r) => {
       const svc = svcMap.get(r.id);
       if (!svc) return '';

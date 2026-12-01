@@ -30,3 +30,11 @@ Sitemap: https://procut.fruitsbasket.kr/sitemap.xml
 Sitemap: https://special.fruitsbasket.kr/sitemap.xml
 Sitemap: https://imyong.fruitsbasket.kr/sitemap.xml
 Sitemap: https://tarot.fruitsbasket.kr/sitemap.xml
+Sitemap: https://gold.fruitsbasket.kr/sitemap.xml
+Sitemap: https://sise.fruitsbasket.kr/sitemap.xml
+Sitemap: https://flower.fruitsbasket.kr/sitemap.xml
+Sitemap: https://mart.fruitsbasket.kr/sitemap.xml
+Sitemap: https://scrap.fruitsbasket.kr/sitemap.xml
+Sitemap: https://material.fruitsbasket.kr/sitemap.xml
+Sitemap: https://growth.fruitsbasket.kr/sitemap.xml
+Sitemap: https://trot.fruitsbasket.kr/sitemap.xml

@@ -18,4 +18,12 @@
 - [전국 대입 특별전형 검색기](https://special.fruitsbasket.kr): 농어촌 · 기초차상위 · 장애인 · 특성화고 · 재직자 · 보훈 전형 비교
 - [초등임용 기출 · 백지암기](https://imyong.fruitsbasket.kr): 2022 개정 교육과정 · 교원임용 기출 분석 및 핵심 인출 학습
 - [무료 타로 · 78장 카드 해석](https://tarot.fruitsbasket.kr): 1909 원화 리마스터 원카드·쓰리카드 뽑기 & 속마음·재물 해석 백과
+- [순금 1돈 · KRX 금시세 계산기](https://gold.fruitsbasket.kr): 한국거래소 순금 1g·1돈 실시간 시세 및 살 때·팔 때 공임·부가세 계산
+- [농수축산물 도매 · 가락시장 경매 시세](https://sise.fruitsbasket.kr): 가락시장·강서시장·전국 위판장 농산·수산·축산 실시간 경매가 & 1kg 비교
+- [양재 화훼공판장 · 꽃 경매 시세](https://flower.fruitsbasket.kr): aT 화훼공판장 장미·국화·튤립 절화 1속 및 난·관엽 실시간 경매가격
+- [오늘 장보기 · 마트 소매 물가 비교](https://mart.fruitsbasket.kr): 배추·사과·삼겹살·계란 전국 소매평균가 및 평년 대비 제철 특가 품목
+- [고철 · 구리 · 비철금속 시세 계산기](https://scrap.fruitsbasket.kr): 철스크랩 중량A·구리(A동)·알루미늄·폐지 kg당 단가 및 중량 정산 계산
+- [건설자재 · 철근 · 레미콘 단가 조회](https://material.fruitsbasket.kr): 조달청·표준시장단가 기준 철근·레미콘·시멘트·석고보드 권역별 시세
+- [소아청소년 키 · 성장 백분위 계산기](https://growth.fruitsbasket.kr): 질병관리청(KDCA) 성장도표 또래 상위 % 곡선 & 부모 키 예상 성인키 계산
+- [전국 트로트 콘서트 · 축제 일정 알리미](https://trot.fruitsbasket.kr): 인기 트로트 가수별 전국투어 콘서트 예매 일정 · 지역 축제 큰글씨 조회
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.
