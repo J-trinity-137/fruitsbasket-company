@@ -89,6 +89,22 @@
       "weeklyViews": 101,
       "fallbackBadgeKo": "신규 오픈",
       "fallbackBadgeEn": "New"
+    },
+    {
+      "id": "cert",
+      "rank": 9,
+      "monthlyViews": 0,
+      "weeklyViews": 0,
+      "fallbackBadgeKo": "신규 오픈",
+      "fallbackBadgeEn": "New"
+    },
+    {
+      "id": "freelance",
+      "rank": 10,
+      "monthlyViews": 0,
+      "weeklyViews": 0,
+      "fallbackBadgeKo": "신규 오픈",
+      "fallbackBadgeEn": "New"
     }
   ]
 }
