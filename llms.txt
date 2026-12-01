@@ -26,4 +26,10 @@
 - [건설자재 · 철근 · 레미콘 단가 조회](https://material.fruitsbasket.kr): 조달청·표준시장단가 기준 철근·레미콘·시멘트·석고보드 권역별 시세
 - [소아청소년 키 · 성장 백분위 계산기](https://growth.fruitsbasket.kr): 질병관리청(KDCA) 성장도표 또래 상위 % 곡선 & 부모 키 예상 성인키 계산
 - [전국 트로트 콘서트 · 축제 일정 알리미](https://trot.fruitsbasket.kr): 인기 트로트 가수별 전국투어 콘서트 예매 일정 · 지역 축제 큰글씨 조회
+- [정부 보조금 · 2026 기준중위소득 계산기](https://gov.fruitsbasket.kr): 가구원수별 중위소득 32%~180% 판독 및 청년·육아·소상공인 지원금 조회
+- [아파트 청약 가점 계산기 · 무순위 줍줍 자격](https://apt.fruitsbasket.kr): 무주택·부양가족·청약통장(배우자 합산) 84점 만점 산식 및 무순위 진단
+- [전국 콘서트 · 뮤지컬 · 전시 티켓 일정](https://concert.fruitsbasket.kr): KOPIS 공연예술통합전산망 콘서트·뮤지컬·연극 예매 랭킹 & 월간 달력
+- [한국 여행 지하철 · 택스리펀 · 주문카드](https://korea.fruitsbasket.kr): 21개국어 방한 외국인 즉시 택스리펀 계산기 · 지하철 엘리베이터 · 알레르기 카드
+- [자녀 증여세 · 미성년 자산관리 계산기](https://gift.fruitsbasket.kr): 10년 주기 비과세 한도(2천·5천만) · 유기정기금 3% 할인 절세 · 복리 플랜
+- [소상공인 정책자금 · 창업 세액감면 계산기](https://biz.fruitsbasket.kr): 청년 창업중소기업 5년 50~100% 세액감면 및 정책자금 거치·원리금 계산
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.

@@ -38,3 +38,9 @@ Sitemap: https://scrap.fruitsbasket.kr/sitemap.xml
 Sitemap: https://material.fruitsbasket.kr/sitemap.xml
 Sitemap: https://growth.fruitsbasket.kr/sitemap.xml
 Sitemap: https://trot.fruitsbasket.kr/sitemap.xml
+Sitemap: https://gov.fruitsbasket.kr/sitemap.xml
+Sitemap: https://apt.fruitsbasket.kr/sitemap.xml
+Sitemap: https://concert.fruitsbasket.kr/sitemap.xml
+Sitemap: https://korea.fruitsbasket.kr/sitemap.xml
+Sitemap: https://gift.fruitsbasket.kr/sitemap.xml
+Sitemap: https://biz.fruitsbasket.kr/sitemap.xml
