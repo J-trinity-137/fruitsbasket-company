@@ -1,0 +1,21 @@
+# 후르츠 바스켓 · FRUITS BASKET
+
+> 누구나 2번의 터치 안에 이해할 수 있는 무료 웹·모바일 유틸리티로 만드는 대한민국의 앱·웹서비스 개발 사업체입니다.
+
+- Official Origin: https://fruitsbasket.kr/
+- Publisher: 후르츠 바스켓 (FRUITS BASKET, https://fruitsbasket.kr)
+- Sitemap: https://fruitsbasket.kr/sitemap.xml
+
+## Key Pages & Tools
+- [후르츠 바스켓 공식 서비스 허브 및 월간 순위표](https://fruitsbasket.kr/): 10대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리
+- [이다음](https://idaeum.fruitsbasket.kr): 이주배경 · 다문화 학생 초중고 · 대입 특별전형 진학지도
+- [실수령 · 세금 계산기](https://calc.fruitsbasket.kr): 2026 연봉 실수령액 · 퇴직금 · 주휴수당 · 주택 취득세 법령 산식
+- [3.3% 프리랜서 종합소득세 환급 계산기](https://freelance.fruitsbasket.kr): 업종별 단순·기준경비율 적용 · 수수료 없이 5월 예상 환급액 계산
+- [국가자격증 시험일정 · 원서접수 알리미](https://cert.fruitsbasket.kr): 큐넷 기사·산업기사·기능사·컴활·한국사 원서접수 D-Day & 합격률 조회
+- [전국 정시 백분위 컷 검색기](https://jeongsi.fruitsbasket.kr): 가·나·다군 대학별 70% 백분위 컷 · 반영비율 · 추합 충원율 비교
+- [전국 수시 수능최저 검색기](https://susi.fruitsbasket.kr): 모평·수능 6개 영역 등급으로 의치한약수·인서울·국립대 최저 판독
+- [간호 · 보건 · 전문대 입결컷 검색기](https://procut.fruitsbasket.kr): 전국 전문대 전 학과 및 4년제 간호·보건계열 평균·최저등급 비교
+- [전국 대입 특별전형 검색기](https://special.fruitsbasket.kr): 농어촌 · 기초차상위 · 장애인 · 특성화고 · 재직자 · 보훈 전형 비교
+- [초등임용 기출 · 백지암기](https://imyong.fruitsbasket.kr): 2022 개정 교육과정 · 교원임용 기출 분석 및 핵심 인출 학습
+- [무료 타로 · 78장 카드 해석](https://tarot.fruitsbasket.kr): 1909 원화 리마스터 원카드·쓰리카드 뽑기 & 속마음·재물 해석 백과
+- [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.
