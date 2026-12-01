@@ -41,6 +41,13 @@ Sitemap: https://trot.fruitsbasket.kr/sitemap.xml
 Sitemap: https://gov.fruitsbasket.kr/sitemap.xml
 Sitemap: https://apt.fruitsbasket.kr/sitemap.xml
 Sitemap: https://concert.fruitsbasket.kr/sitemap.xml
-Sitemap: https://korea.fruitsbasket.kr/sitemap.xml
 Sitemap: https://gift.fruitsbasket.kr/sitemap.xml
 Sitemap: https://biz.fruitsbasket.kr/sitemap.xml
+Sitemap: https://fire.fruitsbasket.kr/sitemap.xml
+Sitemap: https://text.fruitsbasket.kr/sitemap.xml
+Sitemap: https://airadar.fruitsbasket.kr/sitemap.xml
+Sitemap: https://contest.fruitsbasket.kr/sitemap.xml
+Sitemap: https://ev.fruitsbasket.kr/sitemap.xml
+Sitemap: https://lh.fruitsbasket.kr/sitemap.xml
+Sitemap: https://company.fruitsbasket.kr/sitemap.xml
+Sitemap: https://ocean.fruitsbasket.kr/sitemap.xml

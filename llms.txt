@@ -29,7 +29,14 @@
 - [정부 보조금 · 2026 기준중위소득 계산기](https://gov.fruitsbasket.kr): 가구원수별 중위소득 32%~180% 판독 및 청년·육아·소상공인 지원금 조회
 - [아파트 청약 가점 계산기 · 무순위 줍줍 자격](https://apt.fruitsbasket.kr): 무주택·부양가족·청약통장(배우자 합산) 84점 만점 산식 및 무순위 진단
 - [전국 콘서트 · 뮤지컬 · 전시 티켓 일정](https://concert.fruitsbasket.kr): KOPIS 공연예술통합전산망 콘서트·뮤지컬·연극 예매 랭킹 & 월간 달력
-- [한국 여행 지하철 · 택스리펀 · 주문카드](https://korea.fruitsbasket.kr): 21개국어 방한 외국인 즉시 택스리펀 계산기 · 지하철 엘리베이터 · 알레르기 카드
 - [자녀 증여세 · 미성년 자산관리 계산기](https://gift.fruitsbasket.kr): 10년 주기 비과세 한도(2천·5천만) · 유기정기금 3% 할인 절세 · 복리 플랜
 - [소상공인 정책자금 · 창업 세액감면 계산기](https://biz.fruitsbasket.kr): 청년 창업중소기업 5년 50~100% 세액감면 및 정책자금 거치·원리금 계산
+- [복리 · 배당 · 은퇴자금(FIRE) 계산기](https://fire.fruitsbasket.kr): 월 적립식 복리 자산표 · 세후 월배당 현금흐름 · 4% 은퇴 달성 연도 계산
+- [자소서 글자수 세기 · 학점 변환 · 만나이 계산기](https://text.fruitsbasket.kr): 공백 포함·제외 글자수 & 바이트(자동 임시저장) · 4.3↔4.5 학점 · 만나이 계산
+- [AI 해커톤 · 경진대회 · 학회 마감 일정](https://airadar.fruitsbasket.kr): 국내외 AI 해커톤 · 경진대회 · NeurIPS/ICML 학회 접수 D-Day 카운트다운
+- [공모전 · 대외활동 상금순 · 마감순 조회](https://contest.fruitsbasket.kr): 대학생 · 일반인 공모전 · 서포터즈 총상금순 · 마감임박 D-Day 비교
+- [전기차 지자체 보조금 · 실구매가 계산기](https://ev.fruitsbasket.kr): 시·도별 국고·지방비 전기차 보조금 · 청년/다자녀 추가지원 & 취득세 감면 계산
+- [LH · SH 청년 · 신혼 · 행복주택 자격 · 보증금 계산기](https://lh.fruitsbasket.kr): 행복주택·청년매입임대·국민임대 소득·자산 판독 및 상호전환 월임대료 계산
+- [국민연금 기업 평균연봉 · 4대보험 사업주 부담금 계산기](https://company.fruitsbasket.kr): 사업장 국민연금 고지액 기반 추정 평균연봉 역산 및 채용 실질 인건비 계산
+- [전국 물때표 · 만조간조 · 갯벌 체험 시간표](https://ocean.fruitsbasket.kr): 서해·남해·동해·제주 음력 물때(사리·조금) · 해루질·바다갈라짐 체험 시간표
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.
