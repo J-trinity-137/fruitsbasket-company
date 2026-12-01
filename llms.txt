@@ -39,4 +39,12 @@
 - [LH · SH 청년 · 신혼 · 행복주택 자격 · 보증금 계산기](https://lh.fruitsbasket.kr): 행복주택·청년매입임대·국민임대 소득·자산 판독 및 상호전환 월임대료 계산
 - [국민연금 기업 평균연봉 · 4대보험 사업주 부담금 계산기](https://company.fruitsbasket.kr): 사업장 국민연금 고지액 기반 추정 평균연봉 역산 및 채용 실질 인건비 계산
 - [전국 물때표 · 만조간조 · 갯벌 체험 시간표](https://ocean.fruitsbasket.kr): 서해·남해·동해·제주 음력 물때(사리·조금) · 해루질·바다갈라짐 체험 시간표
+- [전월세 전환율 · 전세가율 · 보증보험 계산기](https://rent.fruitsbasket.kr): 공시가격 126% HUG 전세보증보험 한도 판독 및 법정 전월세 전환율 계산
+- [식당 메뉴 원가율 · 배달수수료 순이익 계산기](https://menu.fruitsbasket.kr): 식자재 원가율(%) · 배달앱 중개수수료·배달비·부가세 공제 후 실순이익 계산
+- [사업자등록번호 유효성 검증 · 간이/일반 부가세 계산기](https://bizcheck.fruitsbasket.kr): 10자리 체크섬·법인유형 판독 및 연매출 1억400만원 기준 간이·일반 부가세 비교
+- [국가장학금 소득인정액 · 지원구간(1~10구간) 계산기](https://scholar.fruitsbasket.kr): 한국장학재단 소득·재산 환산액 기반 학자금 지원구간 및 다자녀 지원금 계산
+- [마라톤 페이스 · 완주시간 계산기 & 전국 대회 일정](https://run.fruitsbasket.kr): 10K·하프·풀코스 km당 페이스·구간별 통과시간 계산 및 주요 마라톤 접수 일정
+- [행사 · 축제 법정 안전관리계획 체크리스트 생성기](https://safety.fruitsbasket.kr): 관람객 1,000명·산/수면·화기 기준 재난안전법·공연법 제출기한 및 서류 판독
+- [고교 내신 등급 계산기 — 2028 5등급제 & 9등급제 비교](https://school.fruitsbasket.kr): 수강자수·석차·동석차 중간석차 산식 기반 5등급제(10%·34%) & 9등급제 동시 판독
+- [온비드 공매 · 관용차 입찰 유찰감가 · 총원가 계산기](https://onbid.fruitsbasket.kr): 회차별 10% 유찰 최저입찰가 · 보증금 10% · 취등록세 포함 총 매입원가 계산
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.
