@@ -157,6 +157,38 @@ const SERVICES = [
     "svgInner": "<path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\" /> <path d=\"m16 16 6-6\" /> <path d=\"m21.5 10.5-8-8\" /> <path d=\"m8 8 6-6\" /> <path d=\"m8.5 7.5 8 8\" />"
   },
   {
+    "id": "alba",
+    "cat": "tax",
+    "icon": "clock",
+    "nameKo": "2026 알바 주휴수당 · 퇴직금 · 4대보험 계산기",
+    "taglineKo": "2026 최저임금(10,320원) · 주휴포함 실질시급 · 5인 미만 가산수당 판독",
+    "domain": "alba.fruitsbasket.kr",
+    "hosts": [
+      "alba.fruitsbasket.kr"
+    ],
+    "keywords": "알바 주휴수당 시급 10320원 최저임금 5인미만 야간수당 월급",
+    "url": "https://alba.fruitsbasket.kr",
+    "catLabel": "세금 · 금융",
+    "catInk": "#1d4ed8",
+    "svgInner": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />"
+  },
+  {
+    "id": "bid",
+    "cat": "tax",
+    "icon": "scale",
+    "nameKo": "나라장터 소액수의 · 적격심사 투찰가 계산기",
+    "taglineKo": "기초금액·사정률·낙찰하한율(87.995%·84.245%) 반영 적정 투찰가 및 보증금 계산",
+    "domain": "bid.fruitsbasket.kr",
+    "hosts": [
+      "bid.fruitsbasket.kr"
+    ],
+    "keywords": "나라장터 입찰 소액수의 적격심사 낙찰하한율 사정률 투찰가",
+    "url": "https://bid.fruitsbasket.kr",
+    "catLabel": "세금 · 금융",
+    "catInk": "#1d4ed8",
+    "svgInner": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />"
+  },
+  {
     "id": "apt",
     "cat": "housing",
     "icon": "building-2",
@@ -203,6 +235,22 @@ const SERVICES = [
     "catLabel": "부동산 · 주거",
     "catInk": "#0f766e",
     "svgInner": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />"
+  },
+  {
+    "id": "deal",
+    "cat": "housing",
+    "icon": "handshake",
+    "nameKo": "아파트 중개보수(복비) · 매수 총비용 · 하락률 계산기",
+    "taglineKo": "매매·전월세 법정 복비 상한요율(0.4~0.7%) · 6~9억 사선 취득세 · 고점 대비 하락률",
+    "domain": "deal.fruitsbasket.kr",
+    "hosts": [
+      "deal.fruitsbasket.kr"
+    ],
+    "keywords": "부동산 중개보수 복비 계산기 아파트 취득세 실거래 하락률",
+    "url": "https://deal.fruitsbasket.kr",
+    "catLabel": "부동산 · 주거",
+    "catInk": "#0f766e",
+    "svgInner": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />"
   },
   {
     "id": "idaeum",
@@ -383,6 +431,22 @@ const SERVICES = [
     "svgInner": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />"
   },
   {
+    "id": "exam",
+    "cat": "edu",
+    "icon": "book-check",
+    "nameKo": "국가기술자격 필기 과락 · 합격점수 계산기 & 핵심공식",
+    "taglineKo": "과목별 40점 과락 · 평균 60점 합격 판독 및 전기·산안기·정처기·컴활 공식표",
+    "domain": "exam.fruitsbasket.kr",
+    "hosts": [
+      "exam.fruitsbasket.kr"
+    ],
+    "keywords": "기사 필기 과락 점수 계산기 CBT 전기기사 산안기 정처기 공식",
+    "url": "https://exam.fruitsbasket.kr",
+    "catLabel": "입시 · 자격 · 교육",
+    "catInk": "#4338ca",
+    "svgInner": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" /> <path d=\"m9 9.5 2 2 4-4\" />"
+  },
+  {
     "id": "gov",
     "cat": "public",
     "icon": "landmark",
@@ -477,6 +541,70 @@ const SERVICES = [
     "catLabel": "창업 · 공모 · 안전",
     "catInk": "#15803d",
     "svgInner": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />"
+  },
+  {
+    "id": "startup",
+    "cat": "public",
+    "icon": "rocket",
+    "nameKo": "K-Startup 정부 창업지원금 · 현금/현물 자부담 계산기",
+    "taglineKo": "예창패·초창패·창도패·청창사 총사업비 역산(정부 70% · 현금 10% · 현물 20%)",
+    "domain": "startup.fruitsbasket.kr",
+    "hosts": [
+      "startup.fruitsbasket.kr"
+    ],
+    "keywords": "예비창업패키지 초기창업패키지 청년창업사관학교 현금 현물 자부담금",
+    "url": "https://startup.fruitsbasket.kr",
+    "catLabel": "창업 · 공모 · 안전",
+    "catInk": "#15803d",
+    "svgInner": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />"
+  },
+  {
+    "id": "area",
+    "cat": "public",
+    "icon": "map-pin",
+    "nameKo": "카페 · 식당 · 무인매장 손익분기점(BEP) 계산기",
+    "taglineKo": "임대료·인건비·원가율 기반 일 최소 매출(BEP) 및 권리금·시설비 회수 기간 계산",
+    "domain": "area.fruitsbasket.kr",
+    "hosts": [
+      "area.fruitsbasket.kr"
+    ],
+    "keywords": "상권 손익분기점 BEP 카페 창업 월세 권리금 회수기간",
+    "url": "https://area.fruitsbasket.kr",
+    "catLabel": "창업 · 공모 · 안전",
+    "catInk": "#15803d",
+    "svgInner": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />"
+  },
+  {
+    "id": "survive",
+    "cat": "public",
+    "icon": "umbrella",
+    "nameKo": "업종별 생존율 · 희망리턴패키지 폐업철거비 계산기",
+    "taglineKo": "외식·소매·서비스 1·3·5년 생존율 비교 및 평당 폐업철거 지원금(최대 400만) 계산",
+    "domain": "survive.fruitsbasket.kr",
+    "hosts": [
+      "survive.fruitsbasket.kr"
+    ],
+    "keywords": "자영업 생존율 폐업지원금 희망리턴패키지 점포철거비 원상복구",
+    "url": "https://survive.fruitsbasket.kr",
+    "catLabel": "창업 · 공모 · 안전",
+    "catInk": "#15803d",
+    "svgInner": "<path d=\"M12 13v7a2 2 0 0 0 4 0\" /> <path d=\"M12 2v2\" /> <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\" />"
+  },
+  {
+    "id": "s2b",
+    "cat": "public",
+    "icon": "school",
+    "nameKo": "학교장터(S2B) · 국방조달(D2B) 수의계약 한도 계산기",
+    "taglineKo": "추정가격 2천만·5천만·1억 1인/2인 수의계약 판독 및 계약·하자보증금 계산",
+    "domain": "s2b.fruitsbasket.kr",
+    "hosts": [
+      "s2b.fruitsbasket.kr"
+    ],
+    "keywords": "학교장터 S2B 국방전자조달 D2B 1인 수의계약 여성기업 소기업 한도",
+    "url": "https://s2b.fruitsbasket.kr",
+    "catLabel": "창업 · 공모 · 안전",
+    "catInk": "#15803d",
+    "svgInner": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M18 4.933V21\" /> <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" /> <path d=\"M6 4.933V21\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />"
   },
   {
     "id": "sise",
@@ -637,6 +765,70 @@ const SERVICES = [
     "catLabel": "시세 · 생활 · 문화",
     "catInk": "#b45309",
     "svgInner": "<path d=\"M18 5h4\" /> <path d=\"M20 3v4\" /> <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />"
+  },
+  {
+    "id": "fortune",
+    "cat": "life",
+    "icon": "sun-moon",
+    "nameKo": "무료 정통 만세력 사주팔자 · 오행 · 오늘의 일진",
+    "taglineKo": "24절기 입춘·진태양시 반영 연·월·일·시주 8글자, 오행 균형 및 행동 가이드",
+    "domain": "fortune.fruitsbasket.kr",
+    "hosts": [
+      "fortune.fruitsbasket.kr"
+    ],
+    "keywords": "무료 만세력 사주팔자 오행 일주 오늘의운세 신년운세",
+    "url": "https://fortune.fruitsbasket.kr",
+    "catLabel": "시세 · 생활 · 문화",
+    "catInk": "#b45309",
+    "svgInner": "<path d=\"M12 2v2\" /> <path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\" /> <path d=\"M16 12a4 4 0 0 0-4-4\" /> <path d=\"m19 5-1.256 1.256\" /> <path d=\"M20 12h2\" />"
+  },
+  {
+    "id": "medi",
+    "cat": "life",
+    "icon": "heart-pulse",
+    "nameKo": "응급실 경증 본인부담금(90%) · 달빛어린이병원 계산기",
+    "taglineKo": "권역응급실 경증 90% 본인부담 vs 달빛어린이병원·야간약국 공휴가산 비교",
+    "domain": "medi.fruitsbasket.kr",
+    "hosts": [
+      "medi.fruitsbasket.kr"
+    ],
+    "keywords": "응급실 본인부담금 90% 달빛어린이병원 야간약국 공휴일 가산",
+    "url": "https://medi.fruitsbasket.kr",
+    "catLabel": "시세 · 생활 · 문화",
+    "catInk": "#b45309",
+    "svgInner": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" /> <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />"
+  },
+  {
+    "id": "camp",
+    "cat": "life",
+    "icon": "tent-tree",
+    "nameKo": "전국 자연휴양림 추첨일정 · 다자녀 감면 계산기",
+    "taglineKo": "숲나들e 매월 4~9일 추첨일정 및 주중·성수기 다자녀·장애인·보훈 감면 계산",
+    "domain": "camp.fruitsbasket.kr",
+    "hosts": [
+      "camp.fruitsbasket.kr"
+    ],
+    "keywords": "국립자연휴양림 숲나들e 추첨일정 다자녀 할인 야영데크 객실료",
+    "url": "https://camp.fruitsbasket.kr",
+    "catLabel": "시세 · 생활 · 문화",
+    "catInk": "#b45309",
+    "svgInner": "<circle cx=\"4\" cy=\"4\" r=\"2\" /> <path d=\"m14 5 3-3 3 3\" /> <path d=\"m14 10 3-3 3 3\" /> <path d=\"M17 14V2\" /> <path d=\"M17 14H7l-5 8h20Z\" /> <path d=\"M8 14v8\" /> <path d=\"m9 14 5 8\" />"
+  },
+  {
+    "id": "nongyak",
+    "cat": "life",
+    "icon": "sprout",
+    "nameKo": "농약 희석배수 · 물 말(20L)·드럼(500L) 계산기",
+    "taglineKo": "500배~3,000배 희석배수별 정확한 약제량(mL·g) 및 밭 평수별 살포 물량 환산",
+    "domain": "nongyak.fruitsbasket.kr",
+    "hosts": [
+      "nongyak.fruitsbasket.kr"
+    ],
+    "keywords": "농약 희석배수 계산기 1000배 500배 1말 20L 500L PLS",
+    "url": "https://nongyak.fruitsbasket.kr",
+    "catLabel": "시세 · 생활 · 문화",
+    "catInk": "#b45309",
+    "svgInner": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" />"
   }
 ];
 

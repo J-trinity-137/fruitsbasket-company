@@ -47,4 +47,16 @@
 - [행사 · 축제 법정 안전관리계획 체크리스트 생성기](https://safety.fruitsbasket.kr): 관람객 1,000명·산/수면·화기 기준 재난안전법·공연법 제출기한 및 서류 판독
 - [고교 내신 등급 계산기 — 2028 5등급제 & 9등급제 비교](https://school.fruitsbasket.kr): 수강자수·석차·동석차 중간석차 산식 기반 5등급제(10%·34%) & 9등급제 동시 판독
 - [온비드 공매 · 관용차 입찰 유찰감가 · 총원가 계산기](https://onbid.fruitsbasket.kr): 회차별 10% 유찰 최저입찰가 · 보증금 10% · 취등록세 포함 총 매입원가 계산
+- [나라장터 소액수의 · 적격심사 투찰가 계산기](https://bid.fruitsbasket.kr): 낙찰하한율(87.745%·88%) 기반 예비가격 -2%~+2% 사정률 구간별 최적 투찰금액 계산
+- [알바 주휴수당 · 야간 · 퇴직금 계산기](https://alba.fruitsbasket.kr): 2026 최저시급 10,320원 · 주 15시간 주휴수당 · 5인 미만 가산수당 적용 시급/월급 계산
+- [카페 · 식당 · 무인매장 손익분기점(BEP) 계산기](https://area.fruitsbasket.kr): 임대료·인건비·원가율·배달비 반영 일 목표 매출 · 잔수 · 권리금 회수 개월수 계산
+- [국가기술자격 CBT 필기 과락 · 합격점수 계산기](https://exam.fruitsbasket.kr): 기사·산업기사·기능사 과목별 40점 과락 · 평균 60점 판독 및 빈출 공식 암기장
+- [학교장터(S2B) · 국방조달(D2B) 수의계약 한도 계산기](https://s2b.fruitsbasket.kr): 2천만·5천만·1억원 구간별 1인/2인 수의견적 · 소액수의 낙찰하한율 88%/90% 판독
+- [심야 · 휴일 응급실 · 달빛어린이병원 · 야간약국 계산기](https://medi.fruitsbasket.kr): 권역응급실 경증 90% 본인부담금 vs 달빛어린이병원 · 휴일지킴이약국 가산 진찰료 비교
+- [국립자연휴양림 숲나들e 추첨일정 · 감면 계산기](https://camp.fruitsbasket.kr): 매월 4일 추첨 신청일 · 성수기/비수기 객실료 및 다자녀·보훈·장애인 감면 계산
+- [업종별 창업 생존율 · 폐업 철거지원금 계산기](https://survive.fruitsbasket.kr): 외식·소매·서비스 업종별 1·3·5년 생존율 비교 및 희망리턴패키지 최대 400만원 지원금 계산
+- [농약 희석배수 · 물량 · 살포면적 계산기](https://nongyak.fruitsbasket.kr): 500배·1000배·2000배 희석 시 물 20L(1말)·500L(드럼)당 정밀 약제 투입량(mL/g) 계산
+- [예비 · 초기창업패키지 자부담 · 사업비 매칭 계산기](https://startup.fruitsbasket.kr): 정부지원금 70% 기준 창업기업 현금 10% · 현물 20% 총사업비 역산 및 K-Startup 일정 조회
+- [정통 만세력 · 사주팔자 · 오늘의 일진 계산기](https://fortune.fruitsbasket.kr): 절기·진태양시 보정 사주 8글자(년·월·일·시주) · 오행 분포 · 십성 · 대운 정밀 조회
+- [아파트 실거래 부대비용 · 중개보수 · 취득세 계산기](https://deal.fruitsbasket.kr): 매매·전세 법정 상한 중개수수료 · 6~9억 구간 취득세율 · 국민주택채권 총 부대비용 계산
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.
