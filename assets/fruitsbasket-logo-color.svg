@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>후르츠바스켓 02 — 곡선 개선안</title><desc>Four abstract modular shapes redrawn from concept 02 using broad curves. Transparent background.</desc><g transform="translate(32 32) scale(3.428571428571)"><path id="green" fill="#314F40" d="M 0,0 H 77 C 109,0 130,22 130,54 V 153 C 109,130 92,127 55,127 C 18,127 0,106 0,74 Z"/>
+<path id="orange" fill="#FC4C02" d="M 194,0 H 280 V 144 C 241,140 224,119 224,74 C 187,74 161,99 148,130 V 59 C 148,22 165,0 194,0 Z"/>
+<path id="coral" fill="#F2545B" d="M 0,201 C 0,171 19,151 48,151 H 78 C 111,151 130,173 130,211 C 76,209 64,251 96,280 H 0 Z"/>
+<path id="yellow" fill="#FFC247" d="M 213,145 C 253,145 280,176 280,215 V 280 H 214 C 174,280 148,253 148,215 C 148,175 174,145 213,145 Z"/></g></svg>
