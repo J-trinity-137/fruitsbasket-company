@@ -2,16 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/**
- * Automated Cloudflare Zone Analytics -> `ranking.json` + Static HTML Leaderboard Updater
- *
- * Usage:
- *   1) Live Cloudflare GraphQL fetch (GitHub Actions daily cron or manual CLI):
- *      CLOUDFLARE_API_TOKEN=... node scripts/update-rankings.mjs
- *   2) Offline / deterministic rebuild from current `ranking.json`:
- *      node scripts/update-rankings.mjs --from-existing
- */
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const rankingJsonPath = path.join(rootDir, 'ranking.json');
@@ -20,116 +10,153 @@ const indexHtmlPath = path.join(rootDir, 'index.html');
 const ZONE_TAG = process.env.CF_ZONE_TAG || '4308e1b9c247d2f9b5db0f7c7cf7e3b5';
 const MIN_DISPLAY_VIEWS = 1_000;
 
+/**
+ * 9 Official Active Services (`mango` purged; `inhouse` kept minimal monochrome)
+ * Each with its dedicated signature banner color palette + `[Name + Catchphrase]`.
+ */
 const SERVICES = [
   {
-    id: 'calc',
-    category: 'finance',
-    badgeBg: '#1d4ed8',
-    badgeFg: '#ffffff',
-    iconShortKo: '실수령',
-    nameKo: '실수령 · 세금 계산기',
-    domain: 'calc.fruitsbasket.kr',
-    url: 'https://calc.fruitsbasket.kr',
-    hosts: ['calc.fruitsbasket.kr'],
-  },
-  {
-    id: 'procut',
-    category: 'education',
-    badgeBg: '#1e3a8a',
-    badgeFg: '#ffffff',
-    iconShortKo: '입결컷',
-    nameKo: '간호 · 보건 · 전문대 입결 등급컷 검색기',
-    domain: 'procut.fruitsbasket.kr',
-    url: 'https://procut.fruitsbasket.kr',
-    hosts: ['procut.fruitsbasket.kr', 'ipsi.fruitsbasket.kr'],
-  },
-  {
-    id: 'susi',
-    category: 'education',
-    badgeBg: '#1e3a8a',
-    badgeFg: '#ffffff',
-    iconShortKo: '수시컷',
-    nameKo: '전국 대학 수시 수능최저 · 내신 등급컷 검색기',
-    domain: 'susi.fruitsbasket.kr',
-    url: 'https://susi.fruitsbasket.kr',
-    hosts: ['susi.fruitsbasket.kr', 'mincut.fruitsbasket.kr'],
-  },
-  {
-    id: 'jeongsi',
-    category: 'education',
-    badgeBg: '#1e3a8a',
-    badgeFg: '#ffffff',
-    iconShortKo: '정시컷',
-    nameKo: '전국 대학 정시 백분위 등급컷 · 충원율 검색기',
-    domain: 'jeongsi.fruitsbasket.kr',
-    url: 'https://jeongsi.fruitsbasket.kr',
-    hosts: ['jeongsi.fruitsbasket.kr'],
-  },
-  {
-    id: 'special',
-    category: 'education',
-    badgeBg: '#1e3a8a',
-    badgeFg: '#ffffff',
-    iconShortKo: '특별전형',
-    nameKo: '전국 대입 특별전형 자격 · 등급컷 검색기',
-    domain: 'special.fruitsbasket.kr',
-    url: 'https://special.fruitsbasket.kr',
-    hosts: ['special.fruitsbasket.kr'],
-  },
-  {
     id: 'idaeum',
-    category: 'education',
-    badgeBg: '#314f40',
-    badgeFg: '#ffffff',
-    iconShortKo: '다문화',
-    nameKo: '다문화 · 외국인 초중고 · 대입 특별전형 검색기',
+    nameKo: '이다음',
+    taglineKo: '이주배경 · 다문화 학생 초중고 · 대입 특별전형 진학지도',
+    ctaKo: '진학 자격 조회',
     domain: 'idaeum.fruitsbasket.kr',
     url: 'https://idaeum.fruitsbasket.kr',
     hosts: ['idaeum.fruitsbasket.kr'],
+    bg: '#eefaf3',
+    border: '#b7e6cd',
+    accent: '#16533b',
+    badgeBg: '#1f5e45',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3.1a15.6 15.6 0 0 0-1.2-5A8.03 8.03 0 0 1 18.9 11zM12 4.2c.9 1.3 1.6 3.9 1.8 6.8h-3.6c.2-2.9.9-5.5 1.8-6.8zM9.4 6a15.6 15.6 0 0 0-1.2 5H5.1A8.03 8.03 0 0 1 9.4 6zM5.1 13h3.1c.2 1.8.6 3.5 1.2 5A8.03 8.03 0 0 1 5.1 13zm6.9 6.8c-.9-1.3-1.6-3.9-1.8-6.8h3.6c-.2 2.9-.9 5.5-1.8 6.8zm2.6-1.8c.6-1.5 1-3.2 1.2-5h3.1a8.03 8.03 0 0 1-4.3 5z',
+  },
+  {
+    id: 'calc',
+    nameKo: '실수령 · 세금 계산기',
+    taglineKo: '2026 연봉 실수령액 · 퇴직금 · 주휴수당 · 주택 취득세 법령 산식',
+    ctaKo: '실수령액 계산',
+    domain: 'calc.fruitsbasket.kr',
+    url: 'https://calc.fruitsbasket.kr',
+    hosts: ['calc.fruitsbasket.kr'],
+    bg: '#f1f6ff',
+    border: '#c4d8ff',
+    accent: '#1e40af',
+    badgeBg: '#1d4ed8',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 3v3h10V6H7zm0 6v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v6h2v-6h-2zm-8 4v2h2v-2H7zm4 0v2h2v-2h-2z',
+  },
+  {
+    id: 'jeongsi',
+    nameKo: '전국 정시 백분위 컷 검색기',
+    taglineKo: '가·나·다군 대학별 70% 백분위 컷 · 반영비율 · 추합 충원율 비교',
+    ctaKo: '정시 등급컷 조회',
+    domain: 'jeongsi.fruitsbasket.kr',
+    url: 'https://jeongsi.fruitsbasket.kr',
+    hosts: ['jeongsi.fruitsbasket.kr'],
+    bg: '#f3f2ff',
+    border: '#cfcbff',
+    accent: '#3730a3',
+    badgeBg: '#4338ca',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M4 19h16v2H4v-2zm2-8h3v6H6v-6zm5-4h3v10h-3V7zm5-4h3v14h-3V3z',
+  },
+  {
+    id: 'susi',
+    nameKo: '전국 수시 수능최저 검색기',
+    taglineKo: '모평·수능 6개 영역 등급으로 의치한약수·인서울·국립대 최저 판독',
+    ctaKo: '수능최저 판독',
+    domain: 'susi.fruitsbasket.kr',
+    url: 'https://susi.fruitsbasket.kr',
+    hosts: ['susi.fruitsbasket.kr', 'mincut.fruitsbasket.kr'],
+    bg: '#eefcfa',
+    border: '#b2ece4',
+    accent: '#0f766e',
+    badgeBg: '#0f766e',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 2l8 3.5v5.5c0 5.25-3.4 10.15-8 11.5-4.6-1.35-8-6.25-8-11.5V5.5L12 2zm-1.2 13.2l5.3-5.3-1.4-1.4-3.9 3.9-2.1-2.1-1.4 1.4 3.5 3.5z',
+  },
+  {
+    id: 'procut',
+    nameKo: '간호 · 보건 · 전문대 입결컷 검색기',
+    taglineKo: '전국 전문대 전 학과 및 4년제 간호·보건계열 평균·최저등급 비교',
+    ctaKo: '입결 등급컷 조회',
+    domain: 'procut.fruitsbasket.kr',
+    url: 'https://procut.fruitsbasket.kr',
+    hosts: ['procut.fruitsbasket.kr', 'ipsi.fruitsbasket.kr'],
+    bg: '#fff2f5',
+    border: '#fecdd6',
+    accent: '#9f1239',
+    badgeBg: '#be123c',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm5 4v4H7v2h4v4h2v-4h4v-2h-4V7h-2z',
+  },
+  {
+    id: 'special',
+    nameKo: '전국 대입 특별전형 검색기',
+    taglineKo: '농어촌 · 기초차상위 · 장애인 · 특성화고 · 재직자 · 보훈 전형 비교',
+    ctaKo: '특별전형 조회',
+    domain: 'special.fruitsbasket.kr',
+    url: 'https://special.fruitsbasket.kr',
+    hosts: ['special.fruitsbasket.kr'],
+    bg: '#f7f3ff',
+    border: '#ddd0ff',
+    accent: '#5b21b6',
+    badgeBg: '#6d28d9',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.9 6.1l-2.3 5.5-5.5 2.3 2.3-5.5 5.5-2.3z',
   },
   {
     id: 'imyong',
-    category: 'education',
-    badgeBg: '#1e3a8a',
-    badgeFg: '#ffffff',
-    iconShortKo: '임용',
-    nameKo: '교원임용 시험 기출 · 구조화 학습',
+    nameKo: '초등임용 기출 · 백지암기',
+    taglineKo: '2022 개정 교육과정 · 교원임용 기출 분석 및 핵심 인출 학습',
+    ctaKo: '기출 학습 시작',
     domain: 'imyong.fruitsbasket.kr',
     url: 'https://imyong.fruitsbasket.kr',
     hosts: ['imyong.fruitsbasket.kr'],
+    bg: '#fff6ee',
+    border: '#fdd5b1',
+    accent: '#9a3412',
+    badgeBg: '#c2410c',
+    badgeFg: '#ffffff',
+    iconPathD:
+      'M3 5a2 2 0 0 1 2-2h5.5a3.5 3.5 0 0 1 1.5.35A3.5 3.5 0 0 1 13.5 3H19a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1h-6.2a2 2 0 0 0-1.8 1.1A2 2 0 0 0 10.2 19H4a1 1 0 0 1-1-1V5zm8 1.5A1.5 1.5 0 0 0 9.5 5H5v12h4.8c.45 0 .88.1 1.2.28V6.5zm2 10.78c.32-.18.75-.28 1.2-.28H19V5h-4.5A1.5 1.5 0 0 0 13 6.5v10.78z',
   },
   {
     id: 'tarot',
-    category: 'fortune',
-    badgeBg: '#141416',
-    badgeFg: '#f59e0b',
-    iconShortKo: '타로78',
-    nameKo: '무료 타로 · 78장 카드 해석 백과',
+    nameKo: '무료 타로 · 78장 카드 해석',
+    taglineKo: '1909 원화 리마스터 원카드·쓰리카드 뽑기 & 속마음·재물 해석 백과',
+    ctaKo: '무료 타로 뽑기',
     domain: 'tarot.fruitsbasket.kr',
     url: 'https://tarot.fruitsbasket.kr',
     hosts: ['tarot.fruitsbasket.kr'],
-  },
-  {
-    id: 'mango',
-    category: 'fortune',
-    badgeBg: '#f59e0b',
-    badgeFg: '#09090b',
-    iconShortKo: '사주',
-    nameKo: '무료 만세력 · 사주 명리 풀이 (망고사주)',
-    domain: 'mango.fruitsbasket.kr',
-    url: 'https://mango.fruitsbasket.kr',
-    hosts: ['mango.fruitsbasket.kr'],
+    bg: '#fffbeb',
+    border: '#f5d47a',
+    accent: '#92400e',
+    badgeBg: '#18181b',
+    badgeFg: '#f59e0b',
+    iconPathD:
+      'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 4.5l1.6 3.9 3.9 1.6-3.9 1.6L12 17.5l-1.6-3.9L6.5 12l3.9-1.6L12 6.5z',
   },
   {
     id: 'inhouse',
-    category: 'fortune',
-    badgeBg: '#141416',
-    badgeFg: '#f59e0b',
-    iconShortKo: '운세',
-    nameKo: '만세력 사주 · 운세 리포트 (IN–HOUSE)',
+    nameKo: 'IN–HOUSE',
+    taglineKo: '절기 만세력으로 읽는 사주 · 오늘의 일진 에디토리얼 리포트',
+    ctaKo: '일진 리포트 보기',
     domain: 'inhouse.fruitsbasket.kr',
     url: 'https://inhouse.fruitsbasket.kr',
     hosts: ['inhouse.fruitsbasket.kr'],
+    bg: '#f6f6f7',
+    border: '#dcdce0',
+    accent: '#27272a',
+    badgeBg: '#18181b',
+    badgeFg: '#ffffff',
+    iconPathD: 'M4 4h16v16H4V4zm3 3v10h10V7H7zm3 3h4v4h-4v-4z',
   },
 ];
 
@@ -187,9 +214,7 @@ async function fetchCloudflareTraffic(apiToken) {
     }),
   });
 
-  if (!res.ok) {
-    throw new Error(`Cloudflare GraphQL HTTP ${res.status}`);
-  }
+  if (!res.ok) throw new Error(`Cloudflare GraphQL HTTP ${res.status}`);
   const json = await res.json();
   if (json.errors?.length) {
     throw new Error(`Cloudflare GraphQL error: ${JSON.stringify(json.errors)}`);
@@ -236,6 +261,26 @@ async function fetchCloudflareTraffic(apiToken) {
   }));
 }
 
+function renderBannerGridHtml() {
+  return SERVICES.map(
+    (svc) => `        <li class="palette-banner-item">
+          <a class="palette-banner" href="${svc.url}" style="--svc-bg:${svc.bg};--svc-border:${svc.border};--svc-accent:${svc.accent};--svc-badge-bg:${svc.badgeBg};--svc-badge-fg:${svc.badgeFg}">
+            <div class="palette-banner-top">
+              <span class="palette-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="${svc.iconPathD}"/></svg>
+              </span>
+              <span class="palette-cta-pill">${svc.ctaKo} →</span>
+            </div>
+            <div class="palette-banner-body">
+              <strong class="palette-name">${svc.nameKo}</strong>
+              <p class="palette-tagline">${svc.taglineKo}</p>
+            </div>
+            <span class="palette-domain">${svc.domain}</span>
+          </a>
+        </li>`,
+  ).join('\n');
+}
+
 function renderStaticRankingRowsHtml(rankings) {
   const svcMap = new Map(SERVICES.map((s) => [s.id, s]));
   return rankings
@@ -248,10 +293,12 @@ function renderStaticRankingRowsHtml(rankings) {
             <a class="rank-row" href="${svc.url}">
               <span class="rank-left">
                 <span class="rank-num${isTop3 ? ' rank-num--top' : ''}">${r.rank}</span>
-                <span class="rank-mini-badge" style="background:${svc.badgeBg};color:${svc.badgeFg}" aria-hidden="true">${svc.iconShortKo}</span>
+                <span class="rank-mini-badge" style="background:${svc.badgeBg};color:${svc.badgeFg}" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="${svc.iconPathD}"/></svg>
+                </span>
                 <span class="rank-titles">
                   <strong class="rank-name">${svc.nameKo}</strong>
-                  <span class="rank-domain">${svc.domain}</span>
+                  <span class="rank-tagline">${svc.taglineKo}</span>
                 </span>
               </span>
               <span class="rank-metric">${metric}</span>
@@ -260,6 +307,20 @@ function renderStaticRankingRowsHtml(rankings) {
     })
     .filter(Boolean)
     .join('\n');
+}
+
+function replaceBlock(html, startMarker, endMarker, innerHtml, indent = '        ') {
+  const sIdx = html.indexOf(startMarker);
+  const eIdx = html.indexOf(endMarker);
+  if (sIdx < 0 || eIdx <= sIdx) return html;
+  return (
+    html.slice(0, sIdx + startMarker.length) +
+    '\n' +
+    innerHtml +
+    '\n' +
+    indent +
+    html.slice(eIdx)
+  );
 }
 
 async function main() {
@@ -284,24 +345,24 @@ async function main() {
 
   fs.writeFileSync(rankingJsonPath, `${JSON.stringify(nextFeed, null, 2)}\n`, 'utf8');
 
-  const html = fs.readFileSync(indexHtmlPath, 'utf8');
-  const startMarker = '<!-- RANKING_LIST_START -->';
-  const endMarker = '<!-- RANKING_LIST_END -->';
-  const sIdx = html.indexOf(startMarker);
-  const eIdx = html.indexOf(endMarker);
+  let html = fs.readFileSync(indexHtmlPath, 'utf8');
+  html = replaceBlock(
+    html,
+    '<!-- BANNER_GRID_START -->',
+    '<!-- BANNER_GRID_END -->',
+    renderBannerGridHtml(),
+    '      ',
+  );
+  html = replaceBlock(
+    html,
+    '<!-- RANKING_LIST_START -->',
+    '<!-- RANKING_LIST_END -->',
+    renderStaticRankingRowsHtml(rankings),
+    '        ',
+  );
+  fs.writeFileSync(indexHtmlPath, html, 'utf8');
 
-  if (sIdx >= 0 && eIdx > sIdx) {
-    const rendered = renderStaticRankingRowsHtml(rankings);
-    const updatedHtml =
-      html.slice(0, sIdx + startMarker.length) +
-      '\n' +
-      rendered +
-      '\n          ' +
-      html.slice(eIdx);
-    fs.writeFileSync(indexHtmlPath, updatedHtml, 'utf8');
-  }
-
-  console.log(`Updated ranking.json & index.html static TOP ${rankings.length} leaderboard (${updatedAt}).`);
+  console.log(`Generated ${SERVICES.length} color-paletted banners + TOP ${rankings.length} leaderboard.`);
 }
 
 main().catch((err) => {
