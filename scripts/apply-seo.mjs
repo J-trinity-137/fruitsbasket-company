@@ -67,10 +67,16 @@ for (const page of STATIC_PAGES) {
   fs.writeFileSync(filePath, updatedHtml, 'utf8');
 }
 
+const howtoRoutesPath = path.join(__dirname, 'howto-routes.json');
+const howtoRoutes = fs.existsSync(howtoRoutesPath)
+  ? JSON.parse(fs.readFileSync(howtoRoutesPath, 'utf8'))
+  : [];
+
 fs.writeFileSync(
   path.join(rootDir, 'sitemap.xml'),
   buildSitemapXml([
     { loc: 'https://fruitsbasket.kr/', lastmod: TODAY },
+    ...howtoRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
     { loc: 'https://fruitsbasket.kr/salgu', lastmod: TODAY },
     { loc: 'https://fruitsbasket.kr/privacy', lastmod: TODAY },
     { loc: 'https://fruitsbasket.kr/terms', lastmod: TODAY },
@@ -119,8 +125,13 @@ fs.writeFileSync(
       {
         url: 'https://fruitsbasket.kr/',
         title: '후르츠 바스켓 공식 서비스 허브 및 월간 순위표',
-        summary: '58대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리',
+        summary: '58대 무료 국내 웹 유틸리티, 서울 로컬 하우투 가이드 및 글로벌 앱 공식 디렉토리',
       },
+      ...howtoRoutes.map((r) => ({
+        url: r.url,
+        title: r.title,
+        summary: r.summary,
+      })),
       ...FRUITS_BASKET_FAMILY_SERVICES.map((s) => ({
         url: s.url,
         title: s.nameKo,
