@@ -189,6 +189,38 @@ const SERVICES = [
     "svgInner": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />"
   },
   {
+    "id": "silup",
+    "cat": "tax",
+    "icon": "briefcase-business",
+    "nameKo": "2026 실업급여(구직급여) · 육아휴직급여 계산기",
+    "taglineKo": "고용보험 120~270일 구직급여 총액 및 사후지급금 폐지 반영 최대 450만 육아휴직급여",
+    "domain": "silup.fruitsbasket.kr",
+    "hosts": [
+      "silup.fruitsbasket.kr"
+    ],
+    "keywords": "실업급여 구직급여 육아휴직급여 6+6 부모육아휴직 고용보험 사후지급금 폐지",
+    "url": "https://silup.fruitsbasket.kr",
+    "catLabel": "세금 · 금융",
+    "catInk": "#1d4ed8",
+    "svgInner": "<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />"
+  },
+  {
+    "id": "yeoncha",
+    "cat": "tax",
+    "icon": "calendar-check-2",
+    "nameKo": "연차유급휴가 발생개수 · 미사용 연차수당 · 통상임금 계산기",
+    "taglineKo": "근로기준법 제60·61조 · 365일 vs 366일 퇴사 판례 · 대법원 정기상여 통상임금 반영",
+    "domain": "yeoncha.fruitsbasket.kr",
+    "hosts": [
+      "yeoncha.fruitsbasket.kr"
+    ],
+    "keywords": "연차 계산기 연차수당 통상임금 정기상여금 1년만근 26개 11개 연차사용촉진",
+    "url": "https://yeoncha.fruitsbasket.kr",
+    "catLabel": "세금 · 금융",
+    "catInk": "#1d4ed8",
+    "svgInner": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <path d=\"M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\" /> <path d=\"M3 10h18\" /> <path d=\"m16 20 2 2 4-4\" />"
+  },
+  {
     "id": "apt",
     "cat": "housing",
     "icon": "building-2",
@@ -251,6 +283,38 @@ const SERVICES = [
     "catLabel": "부동산 · 주거",
     "catInk": "#0f766e",
     "svgInner": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />"
+  },
+  {
+    "id": "yangdo",
+    "cat": "housing",
+    "icon": "receipt-text",
+    "nameKo": "부동산 양도소득세 · 장기보유특별공제 계산기",
+    "taglineKo": "1세대1주택 12억 비과세 고가주택 안분 · 보유·거주 장특공제 80% · 부부 공동명의 비교",
+    "domain": "yangdo.fruitsbasket.kr",
+    "hosts": [
+      "yangdo.fruitsbasket.kr"
+    ],
+    "keywords": "양도소득세 계산기 1세대1주택 12억 비과세 장기보유특별공제 80% 부부 공동명의",
+    "url": "https://yangdo.fruitsbasket.kr",
+    "catLabel": "부동산 · 주거",
+    "catInk": "#0f766e",
+    "svgInner": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M13 16H8\" />"
+  },
+  {
+    "id": "dsr",
+    "cat": "housing",
+    "icon": "landmark",
+    "nameKo": "스트레스 DSR · 주택담보대출 한도 · 중도상환수수료 계산기",
+    "taglineKo": "은행 DSR 40%·50% 한도 역산 · 5년 주기형/혼합형/변동형 비교 · 실비용 중도상환수수료",
+    "domain": "dsr.fruitsbasket.kr",
+    "hosts": [
+      "dsr.fruitsbasket.kr"
+    ],
+    "keywords": "스트레스 DSR 계산기 주택담보대출 한도 주기형 혼합형 변동금리 중도상환수수료 마이너스통장",
+    "url": "https://dsr.fruitsbasket.kr",
+    "catLabel": "부동산 · 주거",
+    "catInk": "#0f766e",
+    "svgInner": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />"
   },
   {
     "id": "idaeum",
@@ -397,6 +461,22 @@ const SERVICES = [
     "catLabel": "입시 · 자격 · 교육",
     "catInk": "#4338ca",
     "svgInner": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />"
+  },
+  {
+    "id": "teacher",
+    "cat": "edu",
+    "icon": "school",
+    "nameKo": "2026 초등교사 · 중등교사 호봉표 · 실수령액 계산기",
+    "taglineKo": "공무원보수규정 [별표 11] 8~40호봉 · 담임20만/보직15만 · 공무원연금 9%·교직원공제회",
+    "domain": "teacher.fruitsbasket.kr",
+    "hosts": [
+      "teacher.fruitsbasket.kr"
+    ],
+    "keywords": "초등교사 중등교사 호봉표 실수령액 교원 봉급표 담임수당 보직교사 공무원연금 교직원공제회",
+    "url": "https://teacher.fruitsbasket.kr",
+    "catLabel": "입시 · 자격 · 교육",
+    "catInk": "#4338ca",
+    "svgInner": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />"
   },
   {
     "id": "text",
