@@ -43,11 +43,13 @@
       </a>
       <nav class="ht-nav" aria-label="하우투 탐색">
         <a href="/howto/">하우투 홈</a>
-        <a href="/howto/20s-seoul-hotspots/">20대 서울 핫플</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
         <a href="/howto/seoul-popups/" class="is-active">팝업 일정</a>
-        <a href="/howto/couple-date-courses/">2030 데이트 코스</a>
-        <a href="/howto/hangang-picnic/">한강 피크닉</a>
-        <a href="/">계산기 58종</a>
+        <a href="/howto/couple-date-courses/">데이트 코스</a>
+        <a href="/howto/oliveyoung-guide/">올리브영</a>
+        <a href="/howto/head-spa-guide/">헤드스파</a>
+        <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/">계산기</a>
       </nav>
       <div class="lang-pill" aria-label="Language switch">
         <a href="/howto/seoul-popups/" class="is-on">KR</a>
@@ -56,11 +58,13 @@
     </div>
     <nav class="ht-mob-subnav" aria-label="모바일 섹션 이동">
       <a href="/howto/">하우투 홈</a>
-        <a href="/howto/20s-seoul-hotspots/">20대 서울 핫플</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
         <a href="/howto/seoul-popups/" class="is-active">팝업 일정</a>
-        <a href="/howto/couple-date-courses/">2030 데이트 코스</a>
-        <a href="/howto/hangang-picnic/">한강 피크닉</a>
-        <a href="/">계산기 58종</a>
+        <a href="/howto/couple-date-courses/">데이트 코스</a>
+        <a href="/howto/oliveyoung-guide/">올리브영</a>
+        <a href="/howto/head-spa-guide/">헤드스파</a>
+        <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/">계산기</a>
     </nav>
   </header>
 <main id="main" class="ht-wrap">
@@ -404,6 +408,76 @@
     });
     peopleEl.addEventListener('change', update);
     update();
+  });
+
+  // Korean Clothing / Shoe / Ring Size Converter
+  var CLOTH_MAP = {
+    '44': { out: 'US 0–2 · UK 4–6 · EU 32–34', ko: '가슴 80cm · 허리 61cm · 힙 86cm (XXS–XS)', en: 'Bust 80cm (31.5") · Waist 61cm (24") · XXS–XS' },
+    '55': { out: 'US 4 · UK 8 · EU 36', ko: '가슴 85cm · 허리 66cm · 힙 91cm (표준 S)', en: 'Bust 85cm (33.5") · Waist 66cm (26") · Standard S' },
+    '55.5': { out: 'US 4–6 · UK 8–10 · EU 36–38', ko: '가슴 88cm · 허리 69cm · 힙 94cm (여유 S–M)', en: 'Bust 88cm (34.6") · Waist 69cm (27") · Relaxed S–M' },
+    '66': { out: 'US 6–8 · UK 10–12 · EU 38–40', ko: '가슴 91cm · 허리 72cm · 힙 97cm (표준 M)', en: 'Bust 91cm (35.8") · Waist 72cm (28.3") · Standard M' },
+    '77': { out: 'US 10 · UK 14 · EU 42', ko: '가슴 97cm · 허리 78cm · 힙 102cm (표준 L)', en: 'Bust 97cm (38.2") · Waist 78cm (30.7") · Standard L' },
+    '88': { out: 'US 12–14 · UK 16–18 · EU 44–46', ko: '가슴 103cm · 허리 84cm · 힙 108cm (XL)', en: 'Bust 103cm (40.5") · Waist 84cm (33") · Standard XL' },
+    'free': { out: 'US 2–6 · UK 6–10 · EU 34–38', ko: '한국 Free(원사이즈)는 보통 55~마른 66 기준 (오버핏 상의는 77까지)', en: 'Korean "Free Size" usually fits US 2–6 (XS–M); oversized knits fit up to US 8–10' }
+  };
+  var SHOE_MAP = {
+    220: { w: '5', m: '4', eu: '35', uk: '3' },
+    225: { w: '5.5', m: '4.5', eu: '35.5', uk: '3.5' },
+    230: { w: '6', m: '5', eu: '36', uk: '4' },
+    235: { w: '6.5', m: '5.5', eu: '37', uk: '4.5' },
+    240: { w: '7', m: '6', eu: '38', uk: '5' },
+    245: { w: '7.5', m: '6.5', eu: '38.5', uk: '5.5' },
+    250: { w: '8', m: '7', eu: '39', uk: '6' },
+    255: { w: '8.5', m: '7.5', eu: '40', uk: '6.5' },
+    260: { w: '9', m: '8', eu: '41', uk: '7' },
+    265: { w: '9.5', m: '8.5', eu: '41.5', uk: '7.5' },
+    270: { w: '10', m: '9', eu: '42.5', uk: '8' },
+    275: { w: '10.5', m: '9.5', eu: '43', uk: '8.5' },
+    280: { w: '11', m: '10', eu: '44', uk: '9' },
+    285: { w: '11.5', m: '10.5', eu: '44.5', uk: '9.5' },
+    290: { w: '12', m: '11', eu: '45', uk: '10' }
+  };
+  var RING_MAP = {
+    7: { mm: 50, us: '5.25' },
+    9: { mm: 52, us: '6' },
+    11: { mm: 54, us: '6.75' },
+    13: { mm: 56, us: '7.5' },
+    15: { mm: 58, us: '8.25' },
+    17: { mm: 60, us: '9' },
+    19: { mm: 62, us: '9.75' },
+    21: { mm: 64, us: '10.5' },
+    23: { mm: 66, us: '11.25' }
+  };
+  document.querySelectorAll('[data-tool="size"]').forEach(function(card){
+    var cEl = card.querySelector('[data-size-cloth]');
+    var cOut = card.querySelector('[data-size-cloth-out]');
+    var cSub = card.querySelector('[data-size-cloth-sub]');
+    var sEl = card.querySelector('[data-size-shoe]');
+    var sOut = card.querySelector('[data-size-shoe-out]');
+    var sSub = card.querySelector('[data-size-shoe-sub]');
+    var rEl = card.querySelector('[data-size-ring]');
+    var rOut = card.querySelector('[data-size-ring-out]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateSize(){
+      var c = CLOTH_MAP[cEl.value] || CLOTH_MAP['55'];
+      cOut.textContent = c.out;
+      cSub.textContent = isKo ? c.ko : c.en;
+      var mm = parseInt(sEl.value, 10) || 240;
+      var s = SHOE_MAP[mm] || SHOE_MAP[240];
+      sOut.textContent = 'US W ' + s.w + ' · US M ' + s.m + ' · EU ' + s.eu;
+      sSub.textContent = isKo
+        ? ('UK ' + s.uk + ' · 발길이 ' + (mm / 10).toFixed(1) + 'cm 기준')
+        : ('UK ' + s.uk + ' · Foot length ' + (mm / 10).toFixed(1) + ' cm');
+      var rk = parseInt(rEl.value, 10) || 11;
+      var r = RING_MAP[rk] || RING_MAP[11];
+      rOut.textContent = isKo
+        ? ('KS ' + rk + '호 = 안쪽 둘레 ' + r.mm + 'mm · 미국 US ' + r.us)
+        : ('KR ' + rk + ' (KS) = ' + r.mm + 'mm circumference · US ' + r.us);
+    }
+    cEl.addEventListener('change', updateSize);
+    sEl.addEventListener('change', updateSize);
+    rEl.addEventListener('change', updateSize);
+    updateSize();
   });
 
   // Pop-Up Schedule Filter

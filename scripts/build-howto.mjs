@@ -52,6 +52,66 @@ function renderToolCard(tool, prefixId) {
       </div>`;
   }
 
+  if (tool.kind === 'size') {
+    const isKo = tool.lang === 'ko';
+    return `
+      <div class="tool-card" data-tool="size">
+        <div class="tool-head">
+          <span class="tool-title">${isKo ? '한국 의류·신발·반지 사이즈 변환기' : 'Korean Size Converter'}</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-kr-cloth">${isKo ? '여성 의류 (한국 사이즈)' : 'Women’s Clothing (KR Size)'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-kr-cloth" data-size-cloth>
+              <option value="44">KR 44 (XXS–XS)</option>
+              <option value="55" selected>KR 55 (S · Standard)</option>
+              <option value="55.5">KR 55.5 (S–M)</option>
+              <option value="66">KR 66 (M)</option>
+              <option value="77">KR 77 (L)</option>
+              <option value="88">KR 88 (XL)</option>
+              <option value="free">KR Free / One Size</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="tool-out-lbl">${isKo ? '해외 의류 변환 결과' : 'US / UK / EU Equivalent'}</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:20px;" data-size-cloth-out>US 4 · UK 8 · EU 36</span>
+          </div>
+          <div class="tool-out-sub" data-size-cloth-sub>${isKo ? '가슴 85cm · 허리 66cm · 힙 91cm 기준' : 'Bust 85cm (33.5") · Waist 66cm (26")'}</div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-kr-shoe">${isKo ? '신발 사이즈 (한국 mm)' : 'Shoes (Korean mm)'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-kr-shoe" data-size-shoe>
+              ${[220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290]
+                .map((mm) => `<option value="${mm}"${mm === 240 ? ' selected' : ''}>${mm} mm</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="tool-out-lbl">${isKo ? '신발 변환 결과' : 'Converted Shoe Size'}</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:19px;" data-size-shoe-out>US W 7 · US M 6 · EU 38</span>
+          </div>
+          <div class="tool-out-sub" data-size-shoe-sub>${isKo ? 'UK 5 · 발길이 24.0cm 기준' : 'UK 5 · Foot length 24.0 cm'}</div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-kr-ring">${isKo ? '반지 호수 (KS 신규격)' : 'Ring Size (Korean KS Standard)'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-kr-ring" data-size-ring>
+              ${[7, 9, 11, 13, 15, 17, 19, 21, 23]
+                .map((r) => `<option value="${r}"${r === 11 ? ' selected' : ''}>${isKo ? `KS ${r}호` : `KR ${r}`}</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>
+        <div class="tool-foot" data-size-ring-out>${isKo ? 'KS 11호 = 안쪽 둘레 54mm · 미국 US 6.75' : 'KR 11 (KS) = 54mm circumference · US 6.75'}</div>
+      </div>`;
+  }
+
   // Budget / Split calculator (Hangang / 20s Hotspots / Couple Date)
   const isKo = tool.lang === 'ko';
   const defTotal = tool.defaultTotal ?? 110000;
@@ -171,6 +231,76 @@ const INTERACTIVE_SCRIPT = `<script>
     update();
   });
 
+  // Korean Clothing / Shoe / Ring Size Converter
+  var CLOTH_MAP = {
+    '44': { out: 'US 0–2 · UK 4–6 · EU 32–34', ko: '가슴 80cm · 허리 61cm · 힙 86cm (XXS–XS)', en: 'Bust 80cm (31.5") · Waist 61cm (24") · XXS–XS' },
+    '55': { out: 'US 4 · UK 8 · EU 36', ko: '가슴 85cm · 허리 66cm · 힙 91cm (표준 S)', en: 'Bust 85cm (33.5") · Waist 66cm (26") · Standard S' },
+    '55.5': { out: 'US 4–6 · UK 8–10 · EU 36–38', ko: '가슴 88cm · 허리 69cm · 힙 94cm (여유 S–M)', en: 'Bust 88cm (34.6") · Waist 69cm (27") · Relaxed S–M' },
+    '66': { out: 'US 6–8 · UK 10–12 · EU 38–40', ko: '가슴 91cm · 허리 72cm · 힙 97cm (표준 M)', en: 'Bust 91cm (35.8") · Waist 72cm (28.3") · Standard M' },
+    '77': { out: 'US 10 · UK 14 · EU 42', ko: '가슴 97cm · 허리 78cm · 힙 102cm (표준 L)', en: 'Bust 97cm (38.2") · Waist 78cm (30.7") · Standard L' },
+    '88': { out: 'US 12–14 · UK 16–18 · EU 44–46', ko: '가슴 103cm · 허리 84cm · 힙 108cm (XL)', en: 'Bust 103cm (40.5") · Waist 84cm (33") · Standard XL' },
+    'free': { out: 'US 2–6 · UK 6–10 · EU 34–38', ko: '한국 Free(원사이즈)는 보통 55~마른 66 기준 (오버핏 상의는 77까지)', en: 'Korean "Free Size" usually fits US 2–6 (XS–M); oversized knits fit up to US 8–10' }
+  };
+  var SHOE_MAP = {
+    220: { w: '5', m: '4', eu: '35', uk: '3' },
+    225: { w: '5.5', m: '4.5', eu: '35.5', uk: '3.5' },
+    230: { w: '6', m: '5', eu: '36', uk: '4' },
+    235: { w: '6.5', m: '5.5', eu: '37', uk: '4.5' },
+    240: { w: '7', m: '6', eu: '38', uk: '5' },
+    245: { w: '7.5', m: '6.5', eu: '38.5', uk: '5.5' },
+    250: { w: '8', m: '7', eu: '39', uk: '6' },
+    255: { w: '8.5', m: '7.5', eu: '40', uk: '6.5' },
+    260: { w: '9', m: '8', eu: '41', uk: '7' },
+    265: { w: '9.5', m: '8.5', eu: '41.5', uk: '7.5' },
+    270: { w: '10', m: '9', eu: '42.5', uk: '8' },
+    275: { w: '10.5', m: '9.5', eu: '43', uk: '8.5' },
+    280: { w: '11', m: '10', eu: '44', uk: '9' },
+    285: { w: '11.5', m: '10.5', eu: '44.5', uk: '9.5' },
+    290: { w: '12', m: '11', eu: '45', uk: '10' }
+  };
+  var RING_MAP = {
+    7: { mm: 50, us: '5.25' },
+    9: { mm: 52, us: '6' },
+    11: { mm: 54, us: '6.75' },
+    13: { mm: 56, us: '7.5' },
+    15: { mm: 58, us: '8.25' },
+    17: { mm: 60, us: '9' },
+    19: { mm: 62, us: '9.75' },
+    21: { mm: 64, us: '10.5' },
+    23: { mm: 66, us: '11.25' }
+  };
+  document.querySelectorAll('[data-tool="size"]').forEach(function(card){
+    var cEl = card.querySelector('[data-size-cloth]');
+    var cOut = card.querySelector('[data-size-cloth-out]');
+    var cSub = card.querySelector('[data-size-cloth-sub]');
+    var sEl = card.querySelector('[data-size-shoe]');
+    var sOut = card.querySelector('[data-size-shoe-out]');
+    var sSub = card.querySelector('[data-size-shoe-sub]');
+    var rEl = card.querySelector('[data-size-ring]');
+    var rOut = card.querySelector('[data-size-ring-out]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateSize(){
+      var c = CLOTH_MAP[cEl.value] || CLOTH_MAP['55'];
+      cOut.textContent = c.out;
+      cSub.textContent = isKo ? c.ko : c.en;
+      var mm = parseInt(sEl.value, 10) || 240;
+      var s = SHOE_MAP[mm] || SHOE_MAP[240];
+      sOut.textContent = 'US W ' + s.w + ' · US M ' + s.m + ' · EU ' + s.eu;
+      sSub.textContent = isKo
+        ? ('UK ' + s.uk + ' · 발길이 ' + (mm / 10).toFixed(1) + 'cm 기준')
+        : ('UK ' + s.uk + ' · Foot length ' + (mm / 10).toFixed(1) + ' cm');
+      var rk = parseInt(rEl.value, 10) || 11;
+      var r = RING_MAP[rk] || RING_MAP[11];
+      rOut.textContent = isKo
+        ? ('KS ' + rk + '호 = 안쪽 둘레 ' + r.mm + 'mm · 미국 US ' + r.us)
+        : ('KR ' + rk + ' (KS) = ' + r.mm + 'mm circumference · US ' + r.us);
+    }
+    cEl.addEventListener('change', updateSize);
+    sEl.addEventListener('change', updateSize);
+    rEl.addEventListener('change', updateSize);
+    updateSize();
+  });
+
   // Pop-Up Schedule Filter
   var filterRoot = document.querySelector('[data-popup-filter]');
   if(filterRoot){
@@ -226,19 +356,22 @@ function renderPageHtml(cfg) {
   const navItems = isKo
     ? [
         { href: '/howto/', label: '하우투 홈', key: 'hub' },
-        { href: '/howto/20s-seoul-hotspots/', label: '20대 서울 핫플', key: 'hotspots' },
+        { href: '/howto/20s-seoul-hotspots/', label: '20대 핫플', key: 'hotspots' },
         { href: '/howto/seoul-popups/', label: '팝업 일정', key: 'popups' },
-        { href: '/howto/couple-date-courses/', label: '2030 데이트 코스', key: 'couple' },
-        { href: '/howto/hangang-picnic/', label: '한강 피크닉', key: 'hangang' },
-        { href: '/', label: '계산기 58종', key: 'calc' },
+        { href: '/howto/couple-date-courses/', label: '데이트 코스', key: 'couple' },
+        { href: '/howto/oliveyoung-guide/', label: '올리브영', key: 'oliveyoung' },
+        { href: '/howto/head-spa-guide/', label: '헤드스파', key: 'headspa' },
+        { href: '/howto/korea-size-converter/', label: '사이즈 변환', key: 'size' },
+        { href: '/', label: '계산기', key: 'calc' },
       ]
     : [
-        { href: '/seoul/', label: 'Seoul Guides', key: 'hub' },
-        { href: '/seoul/where-korean-20s-hang-out/', label: '20s Hotspots', key: 'hotspots' },
-        { href: '/seoul/seoul-popup-stores/', label: 'Pop-Up Calendar', key: 'popups' },
-        { href: '/seoul/korean-couple-date-courses/', label: 'Couple Dates', key: 'couple' },
-        { href: '/seoul/hangang-picnic-guide/', label: 'Hangang Picnic', key: 'hangang' },
-        { href: '/', label: 'Tools (KR)', key: 'calc' },
+        { href: '/seoul/', label: 'Seoul Home', key: 'hub' },
+        { href: '/seoul/where-korean-20s-hang-out/', label: '20s Spots', key: 'hotspots' },
+        { href: '/seoul/seoul-popup-stores/', label: 'Pop-Ups', key: 'popups' },
+        { href: '/seoul/korean-couple-date-courses/', label: 'Dates', key: 'couple' },
+        { href: '/seoul/oliveyoung-shopping-guide/', label: 'Olive Young', key: 'oliveyoung' },
+        { href: '/seoul/korean-head-spa-guide/', label: 'Head Spa', key: 'headspa' },
+        { href: '/seoul/korean-clothing-size-converter/', label: 'Size Chart', key: 'size' },
       ];
 
   const navHtml = navItems
@@ -704,7 +837,7 @@ const PAGES = [
 
       <div class="sec-head" style="margin-top:8px;">
         <span class="sec-num">01</span>
-        <h2 class="sec-title">지금 많이 찾는 서울 하우투 4선</h2>
+        <h2 class="sec-title">서울 로컬 하우투 · 쇼핑 · 뷰티 가이드 7선</h2>
       </div>
 
       <div class="hub-grid">
@@ -746,6 +879,36 @@ const PAGES = [
           <h3 class="hub-card-title">한강 피크닉 완벽 가이드: 배달존 · 한강라면 · 돗자리 대여 총정리</h3>
           <p class="hub-card-desc">여의도·뚝섬·반포 3대 공원 분위기 비교, 배달앱 주소 찍는 법, 편의점 한강라면 조리 순서, 일몰 골든아워 타임테이블을 한 장에 압축했습니다.</p>
           <div class="hub-card-foot"><span>공원 비교표 · 예산 계산기 · 4분 읽기</span><span class="hub-card-arrow">가이드 보기 →</span></div>
+        </a>
+
+        <a class="hub-card" href="/howto/oliveyoung-guide/">
+          <div class="hub-card-top">
+            <span class="olive-tag">K-BEAUTY 쇼핑</span>
+            <span class="cat-tag">기획세트 · 올영세일</span>
+          </div>
+          <h3 class="hub-card-title">올리브영 기획세트 · 1+1 공략 &amp; 즉시환급(Tax-Free) 계산기</h3>
+          <p class="hub-card-desc">단품 정가 대신 리필·미니가 붙은 기획세트 고르는 법, 올영세일 주기, 성수 N·강남타운 매장별 차이, 외국인 즉시환급 계산기를 정리했습니다.</p>
+          <div class="hub-card-foot"><span>즉시환급 계산기 내장 · 4분 읽기</span><span class="hub-card-arrow">가이드 보기 →</span></div>
+        </a>
+
+        <a class="hub-card" href="/howto/head-spa-guide/">
+          <div class="hub-card-top">
+            <span class="olive-tag">미용 · 헤드스파</span>
+            <span class="cat-tag">성수 · 청담 · 홍대</span>
+          </div>
+          <h3 class="hub-card-title">서울 헤드스파 · K-미용실 예약 &amp; 15단계 코스 시세 가이드</h3>
+          <p class="hub-card-desc">비의료 미용업 기준 두피 스케일링·15단계 헤드스파·청담/성수 헤어클리닉 가격 비교, 예약 앱, 시술 전 확인 체크리스트를 정리했습니다.</p>
+          <div class="hub-card-foot"><span>예산 계산기 · 비교표 · 4분 읽기</span><span class="hub-card-arrow">가이드 보기 →</span></div>
+        </a>
+
+        <a class="hub-card" href="/howto/korea-size-converter/">
+          <div class="hub-card-top">
+            <span class="olive-tag">실시간 변환기</span>
+            <span class="cat-tag">44·55·66 · mm · 반지</span>
+          </div>
+          <h3 class="hub-card-title">한국 의류(44·55·66·Free) · 신발(mm) · 반지 사이즈 변환기</h3>
+          <p class="hub-card-desc">한국 여성 의류(44~88·Free) ↔ US/UK/EU, 신발 mm ↔ US/EU, KS 반지 호수 실시간 변환기와 성수·홍대 옷가게 피팅 에티켓을 담았습니다.</p>
+          <div class="hub-card-foot"><span>실시간 변환기 내장 · 3분 읽기</span><span class="hub-card-arrow">변환기 열기 →</span></div>
         </a>
       </div>
 
@@ -1390,6 +1553,36 @@ const PAGES = [
           <p class="hub-card-desc">Compare Yeouido, Ttukseom, Banpo, and Mangwon parks, learn how the outdoor ramen machines work, and use Korean phrase cards to rent a picnic mat effortlessly.</p>
           <div class="hub-card-foot"><span>Korean Staff Cards + Budget Tool · 4 min</span><span class="hub-card-arrow">Read guide →</span></div>
         </a>
+
+        <a class="hub-card" href="/seoul/oliveyoung-shopping-guide/">
+          <div class="hub-card-top">
+            <span class="olive-tag">K-Beauty</span>
+            <span class="cat-tag">1+1 Sets · Tax-Free</span>
+          </div>
+          <h3 class="hub-card-title">How to Shop at Olive Young Like a Real Korean Local</h3>
+          <p class="hub-card-desc">Spot real “기획 (Special Set)” bonus boxes instead of full-price single bottles, choose Olive Young N Seongsu over Myeongdong, and claim instant VAT refunds.</p>
+          <div class="hub-card-foot"><span>Live Instant Tax Refund Tool · 4 min</span><span class="hub-card-arrow">Read guide →</span></div>
+        </a>
+
+        <a class="hub-card" href="/seoul/korean-head-spa-guide/">
+          <div class="hub-card-top">
+            <span class="olive-tag">Head Spa &amp; Salon</span>
+            <span class="cat-tag">Seongsu · Gangnam · Hongdae</span>
+          </div>
+          <h3 class="hub-card-title">Korean 15-Step Head Spa &amp; Hair Salon Booking Guide</h3>
+          <p class="hub-card-desc">What actually happens in a viral Seoul scalp scaling head spa, realistic KRW/USD prices across neighborhoods, booking without a Korean phone, and salon request cards.</p>
+          <div class="hub-card-foot"><span>Price Table + Korean Cards · 4 min</span><span class="hub-card-arrow">Read guide →</span></div>
+        </a>
+
+        <a class="hub-card" href="/seoul/korean-clothing-size-converter/">
+          <div class="hub-card-top">
+            <span class="olive-tag">Live Converter</span>
+            <span class="cat-tag">KR 44–88 · mm · Rings</span>
+          </div>
+          <h3 class="hub-card-title">Korean Clothing (44/55/66/Free), Shoe (mm) &amp; Ring Size Converter</h3>
+          <p class="hub-card-desc">Instant interactive converter for Korean women’s sizes, millimeter shoes, and KS ring sizes — plus what “Free Size” really means in Seongsu and Hongdae boutiques.</p>
+          <div class="hub-card-foot"><span>Interactive Size Converter · 3 min</span><span class="hub-card-arrow">Open converter →</span></div>
+        </a>
       </div>
     `,
     faqs: [
@@ -2000,6 +2193,886 @@ const PAGES = [
         ],
         'sec-faq',
         '02',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
+
+  /* ======================= 11. KO OLIVEYOUNG GUIDE ======================= */
+  {
+    lang: 'ko',
+    navKey: 'oliveyoung',
+    route: 'howto/oliveyoung-guide',
+    koRoute: 'howto/oliveyoung-guide',
+    enRoute: 'seoul/oliveyoung-shopping-guide',
+    crumb: '올리브영 기획세트 공략',
+    kicker: 'K-BEAUTY SHOPPING · OLIVE YOUNG MANUAL',
+    h1: '올리브영 기획세트 · 1+1 공략 & 외국인 즉시환급(Tax-Free) 총정리',
+    lead: '단품 정가를 그대로 사지 않고 리필·미니가 붙은 “기획세트”를 고르는 법, 올영세일 분기 일정, 성수 N·명동타운 매장별 차이, 즉시환급 계산기까지 한 번에 정리했습니다.',
+    readTime: '4분 읽기',
+    title: '올리브영 기획세트 · 1+1 공략법 & 즉시환급(Tax-Free) 계산기 | 후르츠 바스켓',
+    description:
+      '올리브영 단품 대신 1+1·리필 기획세트 고르는 법, 연 4회 올영세일 주기, 성수 N·강남타운·명동타운 매장 비교표, 실시간 즉시환급(Tax-Free) 계산기를 제공합니다.',
+    tool: { kind: 'tax', lang: 'ko' },
+    toc: [
+      { id: 'sec-rules', label: '01 · 한국 로컬이 올리브영에서 덜 쓰는 4가지 공식' },
+      { id: 'sec-stores', label: '02 · 성수 N · 강남 · 명동 대형 매장 비교표' },
+      { id: 'sec-faq', label: '03 · 자주 묻는 질문' },
+    ],
+    related: [
+      { href: '/howto/head-spa-guide/', kicker: 'HEAD SPA · 4분', title: '서울 헤드스파 · K-미용실 예약 & 코스 시세 가이드' },
+      { href: '/howto/korea-size-converter/', kicker: 'SIZE TOOL · 3분', title: '한국 의류(44·55·66·Free)·신발·반지 사이즈 변환기' },
+      { href: '/howto/seoul-popups/', kicker: 'POP-UP · 4분', title: '성수·더현대·한남 팝업 일정 & 공략표' },
+    ],
+    faqs: [
+      {
+        question: '올리브영 기획세트와 일반 단품은 가격 차이가 있나요?',
+        answer: '대부분의 올리브영 단독 기획세트는 일반 단품 1개 가격과 동일하거나 오히려 할인된 가격에 리필 파우치·여행용 미니·증정 굿즈가 함께 들어 있습니다.',
+      },
+      {
+        question: '올리브영 정기 빅세일(올영세일)은 보통 언제 열리나요?',
+        answer: '통상 3월, 6월, 9월, 12월 초 연 4회 약 7일간 진행되며, 이외에도 매월 말 올영데이(25~27일)와 매일 바뀌는 오늘의 특가(오특)를 활용하면 좋습니다.',
+      },
+      {
+        question: '외국인 친구와 같이 가면 매장 즉시환급 조건이 어떻게 되나요?',
+        answer: '단일 영수증 15,000원 이상(1회 100만 원, 1인 총 500만 원 한도) 결제 시 실물 여권을 계산대에 먼저 제시하면 부가세 환급액이 즉시 차감됩니다.',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('30초 핵심 요약 · 올리브영 현지인 쇼핑 공식', [
+        { lead: '단품 대신 “기획” 박스 확인:', body: '같은 브랜드라도 투명 상자나 “어워즈 한정기획 · 1+1 · 리필 증정” 스티커가 붙은 박스가 체감 25~40% 저렴합니다.' },
+        { lead: '재고·체험은 성수 N·강남타운:', body: '명동 소형 매장은 인기 토너패드·선크림 기획 재고가 빨리 빠집니다. 체험·재고는 성수 N 또는 강남타운이 유리합니다.' },
+        { lead: '올영세일(3·6·9·12월) + 오특:', body: '정기 빅세일 기간 외에도 앱 “오늘의 특가”로 단품 24시간 할인을 먼저 확인하고 매장에 들어가세요.' },
+      ])}
+
+      <div class="sec-head" id="sec-rules">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">한국 2030이 실제로 쓰는 올리브영 4대 쇼핑 공식</h2>
+      </div>
+      ${renderRankCards([
+        {
+          rank: '01',
+          tag: 'SPECIAL SET',
+          area: '진열대 체크',
+          title: '“기획(리필+본품)”과 “더블기획(1+1)” 박스를 먼저 찾기',
+          tip: '토너패드·수분크림·선크림·클렌징오일은 본품 단독보다 리필 1팩이나 1+1 듀오 세트가 상시 진열됩니다. 매대에 없어도 직원에게 기획 재고 여부를 물으면 창고에서 꺼내 주는 경우가 많습니다.',
+          facts: ['<strong>핵심 키워드</strong> 기획 · 1+1 · 어워즈 한정', '<strong>체감 절약</strong> 25~40%'],
+        },
+        {
+          rank: '02',
+          tag: 'TESTER ZONE',
+          area: '발색 · 제형',
+          title: '립틴트·쿠션은 손등 대신 손목 안쪽 테스트 후 60초 대기',
+          tip: '글로우 립틴트는 바른 직후와 1분 뒤 착색 톤이 달라집니다. 매장 조명 아래서 바로 고르지 말고 60초 기다린 뒤 자연광 쪽에서 확인하면 실패가 줄어듭니다.',
+          facts: ['<strong>추천 시간</strong> 평일 10:30~13:00', '<strong>테스터</strong> 면봉·화장솜·리무버 구비'],
+        },
+        {
+          rank: '03',
+          tag: 'CATEGORY PICKS',
+          area: '재구매 4대 품목',
+          title: '현지인 재구매 비중이 가장 높은 4대 카테고리',
+          tip: '① 진정 토너패드(본품+리필 기획) ② 백탁 없는 수분 선크림(1+1 듀오) ③ 모델링 팩·시트마스크 10매 번들 ④ 워터 글로우 립틴트 순으로 가성비와 만족도가 높습니다.',
+          facts: ['<strong>평균 단가</strong> ₩13,000~28,000', '<strong>무게 팁</strong> 팩·리필은 지퍼백 분리 포장'],
+        },
+        {
+          rank: '04',
+          tag: 'TAX-FREE',
+          area: '외국인 동행 시',
+          title: '결제 전 실물 여권 먼저 제시 → 계산대 즉시 부가세 차감',
+          tip: '결제가 끝난 뒤에는 즉시환급 소급이 번거롭습니다. 카드를 탭하기 전에 실물 여권(사진/사본 불가)을 먼저 건네면 우측 계산기 금액만큼 바로 빠져 결제됩니다.',
+          facts: ['<strong>최소 금액</strong> 영수증당 ₩15,000+', '<strong>1회 한도</strong> ₩1,000,000'],
+        },
+      ])}
+
+      <div class="sec-head" id="sec-stores">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">서울 주요 올리브영 대형 매장 비교표</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>매장 · 위치</th>
+              <th>특징</th>
+              <th>추천 목적</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>올리브영 N 성수</strong><span class="sub-note">성수역 4번 출구 바로 앞</span></td>
+              <td>1~5층 플래그십 · 피부/두피 진단 · 웰니스·니치향수</td>
+              <td>체험형 쇼핑 · 최신 브랜드 큐레이션</td>
+            </tr>
+            <tr>
+              <td><strong>올리브영 강남타운</strong><span class="sub-note">강남역 10번 출구 도보 4분</span></td>
+              <td>대형 다층 구조 · 색조 테스터존 넓음</td>
+              <td>기획세트 대량 재고 · 평일 쾌적</td>
+            </tr>
+            <tr>
+              <td><strong>올리브영 명동타운</strong><span class="sub-note">명동역 6·8번 출구 도보 5분</span></td>
+              <td>외국어 표기 완비 · 즉시환급 전용 라인</td>
+              <td>관광 동선 중 빠른 택스프리 결제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${renderFaqHtml(
+        [
+          {
+            question: '올리브영 기획세트와 일반 단품은 가격 차이가 있나요?',
+            answer: '대부분의 올리브영 단독 기획세트는 일반 단품 1개 가격과 동일하거나 오히려 할인된 가격에 리필 파우치·여행용 미니·증정 굿즈가 함께 들어 있습니다.',
+          },
+          {
+            question: '올리브영 정기 빅세일(올영세일)은 보통 언제 열리나요?',
+            answer: '통상 3월, 6월, 9월, 12월 초 연 4회 약 7일간 진행되며, 이외에도 매월 말 올영데이(25~27일)와 매일 바뀌는 오늘의 특가(오특)를 활용하면 좋습니다.',
+          },
+          {
+            question: '외국인 친구와 같이 가면 매장 즉시환급 조건이 어떻게 되나요?',
+            answer: '단일 영수증 15,000원 이상(1회 100만 원, 1인 총 500만 원 한도) 결제 시 실물 여권을 계산대에 먼저 제시하면 부가세 환급액이 즉시 차감됩니다.',
+          },
+        ],
+        'sec-faq',
+        '03',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 12. EN OLIVEYOUNG GUIDE ======================= */
+  {
+    lang: 'en',
+    navKey: 'oliveyoung',
+    route: 'seoul/oliveyoung-shopping-guide',
+    koRoute: 'howto/oliveyoung-guide',
+    enRoute: 'seoul/oliveyoung-shopping-guide',
+    crumb: 'Olive Young Guide',
+    kicker: 'SEOUL K-BEAUTY · OLIVE YOUNG PLAYBOOK',
+    h1: 'How to Shop at Olive Young Like a Real Korean Local (1+1 Sets & Tax-Free)',
+    lead: 'Skip overpriced tourist gift bundles in Myeongdong. Here is the exact system Korean 20s–30s women use to spot “기획 (Special Set)” bonus boxes, choose the right flagship branch, and claim instant VAT refunds at checkout.',
+    readTime: '4 min read',
+    title: 'How to Shop at Olive Young Like a Korean Local — 1+1 Sets & Instant Tax-Free Calculator',
+    description:
+      'Local Korean Olive Young shopping guide: spotting Special Set (기획) refill boxes, Olive Young N Seongsu vs Myeongdong comparison, Korean staff phrase cards, and live Instant Tax Refund calculator.',
+    tool: { kind: 'tax', lang: 'en' },
+    toc: [
+      { id: 'sec-rules', label: '01 · 4 rules Korean locals shop by' },
+      { id: 'sec-stores', label: '02 · Best Seoul flagship branches' },
+      { id: 'sec-phrases', label: '03 · Korean cards to show staff' },
+      { id: 'sec-faq', label: '04 · Frequently asked questions' },
+    ],
+    related: [
+      { href: '/seoul/korean-head-spa-guide/', kicker: 'HEAD SPA · 4 MIN', title: 'Korean 15-Step Head Spa & Hair Salon Booking Guide' },
+      { href: '/seoul/korean-clothing-size-converter/', kicker: 'SIZE CONVERTER · 3 MIN', title: 'Korean Clothing (44/55/66/Free), Shoe & Ring Size Converter' },
+      { href: '/seoul/seoul-popup-stores/', kicker: 'POP-UPS · 4 MIN', title: 'Seoul Pop-Up Store Calendar & Waiting Guide' },
+    ],
+    faqs: [
+      {
+        question: 'What does “기획 (Special Set)” mean on Olive Young boxes?',
+        answer: 'It marks an Olive Young-exclusive value box that costs the same (or less) as a single bottle while bundling a full refill pouch, travel mini, or 1+1 twin pack inside.',
+      },
+      {
+        question: 'When are Olive Young’s biggest quarterly sales?',
+        answer: 'Major week-long Olive Young Big Sales run four times a year in early March, June, September, and December, alongside daily 24-hour flash deals.',
+      },
+      {
+        question: 'Can I show a photo of my passport for Instant Tax-Free at Olive Young?',
+        answer: 'No — Korean customs rules require your physical passport book at the register before you tap your card (minimum ₩15,000 per receipt).',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('IN 30 SECONDS · HOW LOCALS SHOP OLIVE YOUNG', [
+        { lead: 'Never grab solo bottles first:', body: 'Scan shelves for “기획 (Special Set)” or “1+1” boxes — same price as a single item with a refill pouch or twin tube included.' },
+        { lead: 'Pick the right flagship:', body: 'Visit Olive Young N Seongsu or Gangnam Town on weekday mornings instead of packed Myeongdong alleys that sell out fast.' },
+        { lead: 'Instant Tax-Free at register:', body: 'Spend ₩15,000+ and hand over your physical passport BEFORE paying — use the live tool to check your instant deduction.' },
+      ])}
+
+      <div class="sec-head" id="sec-rules">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">4 Rules Korean 20s–30s Women Shop By</h2>
+      </div>
+      ${renderRankCards([
+        {
+          rank: '01',
+          tag: '1+1 & REFILLS',
+          area: 'Shelf Hack',
+          title: 'Look for “기획 (Special Set)” & “더블기획 (Twin Pack)” boxes',
+          tip: 'Calming toner pads, moisturizing sunscreens, and cleansing oils almost always have an Olive Young-exclusive bonus box with a refill pouch or second full-size tube at roughly 25–40% better value per ml.',
+          facts: ['<strong>Look For</strong> 기획 · 1+1 · Awards Edition', '<strong>Avg. Savings</strong> 25–40%'],
+        },
+        {
+          rank: '02',
+          tag: 'SHADE CHECK',
+          area: 'Tester Etiquette',
+          title: 'Swatch lip tints on your inner wrist and wait 60 seconds',
+          tip: 'Korean glossy water tints oxidize slightly warmer or deeper after a minute. Test on your inner wrist, wait 60 seconds, and step near natural window light before picking your shade.',
+          facts: ['<strong>Best Hours</strong> Weekdays 10:30–13:00', '<strong>Free Supplies</strong> Swabs, pads & remover at every aisle'],
+        },
+        {
+          rank: '03',
+          tag: 'TOP 4 CATEGORIES',
+          area: 'Local Repurchases',
+          title: 'The 4 categories that actually beat overseas prices by 30–50%',
+          tip: '① Calming toner pad + refill sets (₩22k–26k) ② Zero-white-cast essence SPF50+ twin packs (₩24k–28k) ③ Sheet mask / modeling pack bundles ④ Sheer glow water lip tints (₩12k–15k).',
+          facts: ['<strong>Sweet Spot</strong> ₩13,000–28,000 (~$9.50–20)', '<strong>Packing Tip</strong> Remove bulky outer cartons for luggage'],
+        },
+        {
+          rank: '04',
+          tag: 'INSTANT VAT REFUND',
+          area: 'Checkout Rule',
+          title: 'Hand over your physical passport BEFORE tapping your card',
+          tip: 'Instant tax-free deducts roughly 5–7% right on the spot for single receipts from ₩15,000 up to ₩1,000,000 (₩5,000,000 per trip). No airport refund queue needed for instant-deducted receipts.',
+          facts: ['<strong>Minimum</strong> ₩15,000 / receipt', '<strong>Required</strong> Physical passport (no photos)'],
+        },
+      ])}
+
+      <div class="sec-head" id="sec-stores">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Best Seoul Olive Young Flagships Compared</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Branch &amp; Subway Exit</th>
+              <th>Strength</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Olive Young N Seongsu</strong><span class="sub-note">Seongsu Station Exit 4</span></td>
+              <td>5-floor concept flagship · Skin scan kiosks · Niche scents</td>
+              <td>Experiences, newest indie K-beauty &amp; curation</td>
+            </tr>
+            <tr>
+              <td><strong>Olive Young Gangnam Town</strong><span class="sub-note">Gangnam Station Exit 10 (4 min)</span></td>
+              <td>Huge multi-floor stock · Wide makeup tester islands</td>
+              <td>Deep inventory of 1+1 special sets without tour buses</td>
+            </tr>
+            <tr>
+              <td><strong>Olive Young Myeongdong Town</strong><span class="sub-note">Myeongdong Exit 6 or 8</span></td>
+              <td>Multilingual labels · Dedicated tax-free lanes</td>
+              <td>Fast last-minute gift run if staying nearby</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Show These Korean Cards to Store Staff</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Asking for Bonus / 1+1 Set Stock',
+            kr: '혹시 이 제품 기획 세트나 1+1 재고 있나요?',
+            sub: 'Hoksi i jepum gihwaek seteu-na won-peul-won jaego innayo? — “Do you have the bonus set or 1+1 pack in stock?”',
+          },
+          {
+            label: 'Requesting Instant Tax-Free at Register',
+            kr: '여권 여기 있어요. 계산할 때 즉시 환급(택스프리) 해주세요.',
+            sub: 'Yeogwon yeogi isseoyo. Gyesan-hal ttae jeuksi hwangeup haejuseyo. — “Here is my passport. Please apply instant tax-free at checkout.”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'What does “기획 (Special Set)” mean on Olive Young boxes?',
+            answer: 'It marks an Olive Young-exclusive value box that costs the same (or less) as a single bottle while bundling a full refill pouch, travel mini, or 1+1 twin pack inside.',
+          },
+          {
+            question: 'When are Olive Young’s biggest quarterly sales?',
+            answer: 'Major week-long Olive Young Big Sales run four times a year in early March, June, September, and December, alongside daily 24-hour flash deals.',
+          },
+          {
+            question: 'Can I show a photo of my passport for Instant Tax-Free at Olive Young?',
+            answer: 'No — Korean customs rules require your physical passport book at the register before you tap your card (minimum ₩15,000 per receipt).',
+          },
+        ],
+        'sec-faq',
+        '04',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
+
+  /* ======================= 13. KO HEAD SPA GUIDE ======================= */
+  {
+    lang: 'ko',
+    navKey: 'headspa',
+    route: 'howto/head-spa-guide',
+    koRoute: 'howto/head-spa-guide',
+    enRoute: 'seoul/korean-head-spa-guide',
+    crumb: '서울 헤드스파 · 미용실 가이드',
+    kicker: 'BEAUTY SALON & SCALP CARE · SEOUL',
+    h1: '서울 헤드스파 · K-미용실 예약 & 15단계 코스 시세 총정리',
+    lead: '두피 진단 카메라 촬영부터 스팀 미스트·아로마 스케일링·워터폴 헹굼까지 이어지는 한국식 헤드스파와 성수·청담·홍대 헤어살롱 예약 방법, 평균 시세, 방문 전 체크리스트를 정리했습니다.',
+    readTime: '4분 읽기',
+    title: '서울 헤드스파 · K-미용실 15단계 코스 시세 & 예약 가이드 | 후르츠 바스켓',
+    description:
+      '공중위생관리법상 일반 미용업 기준 서울 헤드스파 15단계 코스 시세 비교표, 네이버 예약·카카오헤어샵 예약 팁, 성수·청담·홍대 권역별 특징과 1인 예산 계산기를 제공합니다.',
+    tool: {
+      kind: 'split',
+      lang: 'ko',
+      title: '헤드스파 · 헤어살롱 예산 계산기',
+      defaultTotal: 140000,
+      defaultPeople: 2,
+      footnote: '1인 기준 기본 두피 스케일링(6~9만), 15단계 풀 헤드스파(11~18만), 청담 컷+클리닉(12~22만 원) 선입니다.',
+    },
+    toc: [
+      { id: 'sec-menu', label: '01 · 코스별 소요 시간 · 평균 시세 비교표' },
+      { id: 'sec-flow', label: '02 · 15단계 헤드스파 실제 진행 순서 & 예약 팁' },
+      { id: 'sec-faq', label: '03 · 자주 묻는 질문' },
+    ],
+    related: [
+      { href: '/howto/oliveyoung-guide/', kicker: 'OLIVE YOUNG · 4분', title: '올리브영 기획세트 · 1+1 공략 & 즉시환급 계산기' },
+      { href: '/howto/korea-size-converter/', kicker: 'SIZE TOOL · 3분', title: '한국 의류(44·55·66·Free)·신발·반지 사이즈 변환기' },
+      { href: '/howto/20s-seoul-hotspots/', kicker: '20S HOTSPOTS · 5분', title: '20대 여자 서울 놀거리 코스 TOP 3 (한강·성수·홍대)' },
+    ],
+    faqs: [
+      {
+        question: '헤드스파는 피부과(병원) 시술인가요, 일반 미용 관리인가요?',
+        answer: '헤드스파와 두피 스케일링은 「공중위생관리법」상 의료기기나 의약품을 사용하지 않는 일반 미용업(두피 손질·힐링 케어)입니다. 탈모·두피 질환 치료가 목적이라면 미용 스파가 아닌 전문 의료기관 진료를 받아야 합니다.',
+      },
+      {
+        question: '예약은 며칠 전에 하는 게 안전한가요?',
+        answer: '성수·명동·강남 인기 1인실 헤드스파는 주말 기준 최소 1~2주 전 네이버 예약 또는 카카오헤어샵으로 잡는 것이 안전합니다. 평일 오전 10~12시 타임은 2~3일 전에도 여유가 있습니다.',
+      },
+      {
+        question: '방문 직전에 머리를 감고 가야 하나요?',
+        answer: '아니요. 두피 현미경 진단 시 평소 피지·각질 상태를 정확히 보기 위해 당일 아침 가볍게 감거나 평소 상태 그대로 방문하고, 왁스·헤어스프레이만 피하는 것이 좋습니다.',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('30초 핵심 요약 · 실패 없는 서울 헤드스파 선택법', [
+        { lead: '15단계 풀코스 시세:', body: '60~90분 기준 1인 ₩110,000~180,000 선(기본 스케일링 45분은 ₩60,000~90,000). 추가금(기장 추가·드라이 별도) 여부를 예약 전 꼭 확인하세요.' },
+        { lead: '권역별 차이:', body: '성수·홍대는 1인 프라이빗 룸·트렌디한 아로마 스파가 많고, 청담·압구정은 헤어 컷+클리닉+스타일링 결합 코스가 강합니다.' },
+        { lead: '비의료 미용 서비스 구분:', body: '헤드스파는 휴식·두피 세정 위주의 미용 관리이며, 의료적 진단·처방·치료 서비스가 아닙니다.' },
+      ])}
+
+      <div class="sec-head" id="sec-menu">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">서울 헤드스파 · 헤어살롱 코스별 시세 비교표</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>코스 유형</th>
+              <th>소요 시간</th>
+              <th>평균 1인 시세</th>
+              <th>포함 구성 체크</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>기본 두피 스케일링</strong></td>
+              <td style="white-space:nowrap;">40~50분</td>
+              <td class="num-col">₩60,000~90,000</td>
+              <td>두피 진단 + 각질 연화 + 샴푸 + 기본 드라이</td>
+            </tr>
+            <tr>
+              <td><strong>15단계 풀 헤드스파</strong></td>
+              <td style="white-space:nowrap;">70~90분</td>
+              <td class="num-col">₩110,000~180,000</td>
+              <td>현미경 전·후 비교 + 아로마 + 미스트 + 워터폴 + 목·어깨 릴랙스</td>
+            </tr>
+            <tr>
+              <td><strong>K-헤어 컷 + 클리닉</strong></td>
+              <td style="white-space:nowrap;">90~120분</td>
+              <td class="num-col">₩100,000~220,000</td>
+              <td>얼굴형 맞춤 컷(레이어드·시스루뱅) + 단백질 클리닉 + 스타일링</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-flow">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">예약 · 방문 전 꼭 챙길 3가지 체크포인트</h2>
+      </div>
+      ${renderRankCards([
+        {
+          rank: '01',
+          tag: 'PRICE CHECK',
+          area: '추가금 확인',
+          title: '예약 메뉴에 “기장 추가 · 스타일링 드라이” 포함 여부 확인',
+          tip: '일부 살롱은 헤드스파 가격에 셀프 드라이 또는 기본 말리기만 포함하고, C컬/물결 스타일링은 2~3만 원이 추가됩니다. 네이버 예약 상세 옵션에 “기장 추가 없음” 문구를 먼저 확인하세요.',
+          facts: ['<strong>주요 앱</strong> 네이버 예약 · 카카오헤어샵', '<strong>팁 문화</strong> 한국 미용실은 별도 팁 없음'],
+        },
+        {
+          rank: '02',
+          tag: 'TIMING',
+          area: '일정 배치',
+          title: '야외 일정(한강·성수 산책) 뒤 오후 4~6시 예약이 가장 만족도 높음',
+          tip: '스파 직후 두피가 개운하고 드라이가 깔끔하게 잡혀 있으므로, 저녁 식사나 데이트 직전 타임에 배치하면 하루 피로가 풀리고 헤어 스타일도 저녁까지 유지됩니다.',
+          facts: ['<strong>소요 여유</strong> 상담 포함 최소 90분 확보', '<strong>준비물</strong> 목 파인 편한 상의 추천'],
+        },
+        {
+          rank: '03',
+          tag: 'NON-MEDICAL',
+          area: '안전 기준',
+          title: '미용 헤드스파와 의료 피부과는 목적이 다릅니다',
+          tip: '헤드스파는 각질·피지 세정과 릴랙싱을 돕는 일반 미용 서비스입니다. 염증·상처·심한 두피 질환이 있다면 미용 스파 대신 전문 의료기관에서 먼저 확인받으세요.',
+          facts: ['<strong>근거 법령</strong> 공중위생관리법상 일반미용업', '<strong>예약 취소</strong> 보통 24시간 전까지 무료'],
+        },
+      ])}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: '헤드스파는 피부과(병원) 시술인가요, 일반 미용 관리인가요?',
+            answer: '헤드스파와 두피 스케일링은 「공중위생관리법」상 의료기기나 의약품을 사용하지 않는 일반 미용업(두피 손질·힐링 케어)입니다. 탈모·두피 질환 치료가 목적이라면 미용 스파가 아닌 전문 의료기관 진료를 받아야 합니다.',
+          },
+          {
+            question: '예약은 며칠 전에 하는 게 안전한가요?',
+            answer: '성수·명동·강남 인기 1인실 헤드스파는 주말 기준 최소 1~2주 전 네이버 예약 또는 카카오헤어샵으로 잡는 것이 안전합니다. 평일 오전 10~12시 타임은 2~3일 전에도 여유가 있습니다.',
+          },
+          {
+            question: '방문 직전에 머리를 감고 가야 하나요?',
+            answer: '아니요. 두피 현미경 진단 시 평소 피지·각질 상태를 정확히 보기 위해 당일 아침 가볍게 감거나 평소 상태 그대로 방문하고, 왁스·헤어스프레이만 피하는 것이 좋습니다.',
+          },
+        ],
+        'sec-faq',
+        '03',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 14. EN HEAD SPA GUIDE ======================= */
+  {
+    lang: 'en',
+    navKey: 'headspa',
+    route: 'seoul/korean-head-spa-guide',
+    koRoute: 'howto/head-spa-guide',
+    enRoute: 'seoul/korean-head-spa-guide',
+    crumb: 'Korean Head Spa Guide',
+    kicker: 'SEOUL BEAUTY RITUAL · HEAD SPA & SALONS',
+    h1: 'Korean 15-Step Head Spa & Hair Salon Guide (Realistic Prices & Booking Without Korean ID)',
+    lead: 'Seoul’s viral 15-step scalp scaling head spas are licensed beauty-salon rituals — not medical clinics. Learn what actually happens during the 75-minute session, real KRW/USD prices across Seongsu, Gangnam, and Hongdae, and how foreigners book easily.',
+    readTime: '4 min read',
+    title: 'Korean 15-Step Head Spa & Hair Salon Booking Guide (Seoul Prices & Phrases)',
+    description:
+      'Complete Seoul head spa and Korean hair salon guide for international visitors: realistic 2026 prices, booking without a Korean phone number, tipping etiquette, and Korean phrase cards.',
+    tool: {
+      kind: 'split',
+      lang: 'en',
+      title: 'Head Spa Budget (KRW ↔ USD)',
+      defaultTotal: 140000,
+      defaultPeople: 1,
+      footnote: 'Typical Seoul pricing: Express scalp scaling ₩60k–90k ($43–65); Full 15-step head spa ₩110k–180k ($80–130). Zero tipping in Korea.',
+    },
+    toc: [
+      { id: 'sec-menu', label: '01 · Head spa & salon price chart' },
+      { id: 'sec-book', label: '02 · How foreigners book without Korean phone' },
+      { id: 'sec-phrases', label: '03 · Korean salon request cards' },
+      { id: 'sec-faq', label: '04 · Frequently asked questions' },
+    ],
+    related: [
+      { href: '/seoul/oliveyoung-shopping-guide/', kicker: 'OLIVE YOUNG · 4 MIN', title: 'How to Shop at Olive Young Like a Korean Local' },
+      { href: '/seoul/korean-clothing-size-converter/', kicker: 'SIZE CONVERTER · 3 MIN', title: 'Korean Clothing (44/55/66/Free), Shoe & Ring Size Converter' },
+      { href: '/seoul/where-korean-20s-hang-out/', kicker: '20S HOTSPOTS · 5 MIN', title: 'Where Korean Women in Their 20s Actually Hang Out' },
+    ],
+    faqs: [
+      {
+        question: 'Is a Korean head spa a medical treatment?',
+        answer: 'No. Korean head spas and scalp scaling studios are non-medical beauty salon services focused on deep cleansing, steam mist, aroma exfoliation, and relaxation.',
+      },
+      {
+        question: 'Do I need to tip at Korean head spas or hair salons?',
+        answer: 'No. South Korea is strictly a non-tipping culture — the listed price on the menu (plus any disclosed long-hair surcharge) is the exact total you pay.',
+      },
+      {
+        question: 'How do foreigners book a Seoul head spa without a Korean phone number?',
+        answer: 'Book via English-friendly platforms (Creatrip, Klook, Trazy) or DM the studio’s official Instagram handle in short English 1–2 weeks in advance.',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('IN 30 SECONDS · WHAT TO KNOW BEFORE BOOKING', [
+        { lead: 'Realistic price range:', body: 'Expect ₩110,000–180,000 (~$80–130) for a full 70–90 min 15-step head spa with waterfall rinse & microscopic before/after scalp check.' },
+        { lead: 'No Korean phone needed:', body: 'Skip Korean-ID-only Naver Booking — use official salon Instagram DMs or English booking portals 1–2 weeks ahead.' },
+        { lead: 'Zero tipping & non-medical:', body: 'Never tip in Korea. Note that head spas are relaxing licensed beauty services, not medical dermatology treatments.' },
+      ])}
+
+      <div class="sec-head" id="sec-menu">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Seoul Head Spa &amp; Salon Price Chart</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service Tier</th>
+              <th>Duration</th>
+              <th>Realistic Price</th>
+              <th>What Is Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Basic Scalp Scaling</strong></td>
+              <td style="white-space:nowrap;">40–50 min</td>
+              <td class="num-col">₩60k–90k ($43–65)</td>
+              <td>Scalp camera check + exfoliation + wash + basic blow-dry</td>
+            </tr>
+            <tr>
+              <td><strong>15-Step Signature Head Spa</strong></td>
+              <td style="white-space:nowrap;">70–90 min</td>
+              <td class="num-col">₩110k–180k ($80–130)</td>
+              <td>Before/after micro-camera + aroma oil + mist + waterfall halo + neck massage</td>
+            </tr>
+            <tr>
+              <td><strong>K-Salon Cut + Hair Clinic</strong></td>
+              <td style="white-space:nowrap;">90–120 min</td>
+              <td class="num-col">₩100k–220k ($72–160)</td>
+              <td>Face-framing Korean cut (layered / wispy bangs) + protein clinic + styling</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-book">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">3 Practical Booking &amp; Prep Rules</h2>
+      </div>
+      ${renderRankCards([
+        {
+          rank: '01',
+          tag: 'BOOKING HACK',
+          area: 'No Korean ID?',
+          title: 'Book 1–2 weeks early via Instagram DM or English portals',
+          tip: 'Many top Seongsu and Gangnam studios use Naver Booking for locals, which requires Korean phone verification. Send a concise Instagram DM with your date, party size, and course name — most reply in English within 24 hours.',
+          facts: ['<strong>Best Slots</strong> Tue–Thu 10:00–13:00', '<strong>Deposit</strong> Some ask card hold'],
+        },
+        {
+          rank: '02',
+          tag: 'HIDDEN FEE CHECK',
+          area: 'Menu Detail',
+          title: 'Confirm whether blow-dry styling or long-hair length fees apply',
+          tip: 'Ask upfront if the quoted price includes a finished blow-dry or basic towel/rough dry only, and whether waist-length hair adds ₩10,000–20,000.',
+          facts: ['<strong>Tipping</strong> ₩0 (not expected in Korea)', '<strong>Payment</strong> Visa / Mastercard accepted'],
+        },
+        {
+          rank: '03',
+          tag: 'PREP TIP',
+          area: 'Before Arrival',
+          title: 'Skip heavy wax/dry shampoo & wear an open-neck top',
+          tip: 'You do not need to wash right before — light natural oil gives the most accurate scalp microscope reading. Avoid turtlenecks so neck and shoulder massage stays comfortable.',
+          facts: ['<strong>Schedule Tip</strong> Book 16:00–18:00 right before dinner', '<strong>Scope</strong> Non-medical beauty wellness'],
+        },
+      ])}
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Show These Korean Cards at the Salon</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Confirming Total Price & Blow-Dry',
+            kr: '기장 추가나 드라이 비용까지 포함해서 총 금액이 얼마인가요?',
+            sub: 'Gijang chuga-na deurai biyong-kkaji poham-haeseo chong geumaegi eolma-ingayo? — “What is the total price including any length fee or blow-dry?”',
+          },
+          {
+            label: 'Adjusting Water Temp & Massage Pressure',
+            kr: '물 온도는 미지근하게, 두피 마사지는 시원하게 해주세요.',
+            sub: 'Mul ondo-neun mijigeun-hage, dupi masaji-neun siwon-hage haejuseyo. — “Please keep the water lukewarm and use firm, refreshing scalp massage pressure.”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'Is a Korean head spa a medical treatment?',
+            answer: 'No. Korean head spas and scalp scaling studios are non-medical beauty salon services focused on deep cleansing, steam mist, aroma exfoliation, and relaxation.',
+          },
+          {
+            question: 'Do I need to tip at Korean head spas or hair salons?',
+            answer: 'No. South Korea is strictly a non-tipping culture — the listed price on the menu (plus any disclosed long-hair surcharge) is the exact total you pay.',
+          },
+          {
+            question: 'How do foreigners book a Seoul head spa without a Korean phone number?',
+            answer: 'Book via English-friendly platforms (Creatrip, Klook, Trazy) or DM the studio’s official Instagram handle in short English 1–2 weeks in advance.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
+
+  /* ======================= 15. KO SIZE CONVERTER ======================= */
+  {
+    lang: 'ko',
+    navKey: 'size',
+    route: 'howto/korea-size-converter',
+    koRoute: 'howto/korea-size-converter',
+    enRoute: 'seoul/korean-clothing-size-converter',
+    crumb: '한국 의류·신발·반지 사이즈 변환기',
+    kicker: 'LIVE SIZE CONVERTER · KOREA SHOPPING',
+    h1: '한국 의류(44·55·66·Free) · 신발(mm) · 반지 사이즈 변환 계산기',
+    lead: '해외 직구하거나 외국인 친구와 성수·홍대 옷가게 쇼핑할 때 바로 쓰는 한국 여성 의류(44~88·Free), 신발(mm), KS 반지 호수 실시간 변환기와 한눈에 보는 대조표입니다.',
+    readTime: '3분 읽기',
+    title: '한국 의류(44·55·66·Free) · 신발(mm) · 반지 사이즈 변환 계산기 | 후르츠 바스켓',
+    description:
+      '한국 44·55·66·77·Free 여성 의류 ↔ 미국(US)·영국(UK)·유럽(EU) 변환, 신발 mm ↔ US/EU, KS 반지 호수 실시간 계산기와 전체 대조표를 무료로 제공합니다.',
+    tool: { kind: 'size', lang: 'ko' },
+    toc: [
+      { id: 'sec-cloth', label: '01 · 여성 의류 44·55·66·Free ↔ US/UK/EU 대조표' },
+      { id: 'sec-shoe', label: '02 · 신발 mm ↔ US/EU/UK 대조표' },
+      { id: 'sec-faq', label: '03 · 자주 묻는 질문' },
+    ],
+    related: [
+      { href: '/howto/oliveyoung-guide/', kicker: 'OLIVE YOUNG · 4분', title: '올리브영 기획세트 · 1+1 공략 & 즉시환급 계산기' },
+      { href: '/howto/20s-seoul-hotspots/', kicker: '20S HOTSPOTS · 5분', title: '20대 여자 서울 놀거리 코스 TOP 3 (성수·홍대/연남)' },
+      { href: '/howto/head-spa-guide/', kicker: 'HEAD SPA · 4분', title: '서울 헤드스파 · K-미용실 예약 & 시세 가이드' },
+    ],
+    faqs: [
+      {
+        question: '한국 쇼핑몰의 “Free(원사이즈)”는 해외 사이즈로 몇 번인가요?',
+        answer: '한국 여성복의 Free(F) 사이즈는 보통 국내 55~마른 66(미국 US 2~6, S~M)을 기준으로 제작됩니다. 오버핏 니트나 아우터는 77(US 8~10)까지도 여유 있게 맞습니다.',
+      },
+      {
+        question: '한국 신발 240mm는 미국(US)·유럽(EU) 몇 사이즈인가요?',
+        answer: '표준 환산 기준 한국 240mm는 미국 여성 US 7, 미국 남성 US 6, 유럽 EU 38, 영국 UK 5에 해당합니다(브랜드 발볼에 따라 반 치수 차이 발생).',
+      },
+      {
+        question: 'KS 신규격 반지 호수와 옛날(구규격) 호수는 다른가요?',
+        answer: '2019년 이후 표준화된 KS 신규격은 안쪽 둘레(mm)를 기준으로 하며, 구규격 대비 약 0.5~1호 정도 차이가 날 수 있으므로 1mm 단위 안쪽 둘레를 함께 확인하는 것이 정확합니다.',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('30초 핵심 요약 · 한국 사이즈 핵심 기준', [
+        { lead: '의류 55 = US 4 / EU 36:', body: '한국 44(XS), 55(S), 66(M), 77(L), 88(XL) 순으로 11씩 올라갑니다. 한국 “Free”는 보통 US 2~6 기준입니다.' },
+        { lead: '신발은 발길이 mm 그대로:', body: '한국 240mm = 발길이 24.0cm = US 여성 7 / EU 38. 5mm 단위로 정밀하게 표기됩니다.' },
+        { lead: '즉석 변환기 활용:', body: '우측(모바일 상단) 변환기에서 한국 사이즈를 고르면 US·UK·EU와 cm 치수가 바로 바뀝니다.' },
+      ])}
+
+      <div class="sec-head" id="sec-cloth">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">한국 여성 의류 (44·55·66·77·Free) 국제 대조표</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>한국 (KR)</th>
+              <th>국제 표기</th>
+              <th>미국 (US)</th>
+              <th>유럽 (EU)</th>
+              <th>가슴 / 허리 (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>44</strong></td><td>XXS–XS</td><td>0–2</td><td>32–34</td><td>80 / 61</td></tr>
+            <tr><td><strong>55</strong></td><td>S</td><td>4</td><td>36</td><td>85 / 66</td></tr>
+            <tr><td><strong>66</strong></td><td>M</td><td>6–8</td><td>38–40</td><td>91 / 72</td></tr>
+            <tr><td><strong>77</strong></td><td>L</td><td>10</td><td>42</td><td>97 / 78</td></tr>
+            <tr><td><strong>88</strong></td><td>XL</td><td>12–14</td><td>44–46</td><td>103 / 84</td></tr>
+            <tr><td><strong>Free (원사이즈)</strong></td><td>XS–M 기준</td><td>2–6</td><td>34–38</td><td>브랜드·오버핏별 상이</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-shoe">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">신발 mm ↔ US · EU · UK 주요 대조표</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>한국 (mm)</th>
+              <th class="num-col">US 여성</th>
+              <th class="num-col">US 남성</th>
+              <th class="num-col">EU</th>
+              <th class="num-col">UK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>230 mm</strong></td><td class="num-col">6</td><td class="num-col">5</td><td class="num-col">36</td><td class="num-col">4</td></tr>
+            <tr><td><strong>235 mm</strong></td><td class="num-col">6.5</td><td class="num-col">5.5</td><td class="num-col">37</td><td class="num-col">4.5</td></tr>
+            <tr><td><strong>240 mm</strong></td><td class="num-col">7</td><td class="num-col">6</td><td class="num-col">38</td><td class="num-col">5</td></tr>
+            <tr><td><strong>245 mm</strong></td><td class="num-col">7.5</td><td class="num-col">6.5</td><td class="num-col">38.5</td><td class="num-col">5.5</td></tr>
+            <tr><td><strong>250 mm</strong></td><td class="num-col">8</td><td class="num-col">7</td><td class="num-col">39</td><td class="num-col">6</td></tr>
+            <tr><td><strong>260 mm</strong></td><td class="num-col">9</td><td class="num-col">8</td><td class="num-col">41</td><td class="num-col">7</td></tr>
+            <tr><td><strong>270 mm</strong></td><td class="num-col">10</td><td class="num-col">9</td><td class="num-col">42.5</td><td class="num-col">8</td></tr>
+            <tr><td><strong>280 mm</strong></td><td class="num-col">11</td><td class="num-col">10</td><td class="num-col">44</td><td class="num-col">9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${renderFaqHtml(
+        [
+          {
+            question: '한국 쇼핑몰의 “Free(원사이즈)”는 해외 사이즈로 몇 번인가요?',
+            answer: '한국 여성복의 Free(F) 사이즈는 보통 국내 55~마른 66(미국 US 2~6, S~M)을 기준으로 제작됩니다. 오버핏 니트나 아우터는 77(US 8~10)까지도 여유 있게 맞습니다.',
+          },
+          {
+            question: '한국 신발 240mm는 미국(US)·유럽(EU) 몇 사이즈인가요?',
+            answer: '표준 환산 기준 한국 240mm는 미국 여성 US 7, 미국 남성 US 6, 유럽 EU 38, 영국 UK 5에 해당합니다(브랜드 발볼에 따라 반 치수 차이 발생).',
+          },
+          {
+            question: 'KS 신규격 반지 호수와 옛날(구규격) 호수는 다른가요?',
+            answer: '2019년 이후 표준화된 KS 신규격은 안쪽 둘레(mm)를 기준으로 하며, 구규격 대비 약 0.5~1호 정도 차이가 날 수 있으므로 1mm 단위 안쪽 둘레를 함께 확인하는 것이 정확합니다.',
+          },
+        ],
+        'sec-faq',
+        '03',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 16. EN SIZE CONVERTER ======================= */
+  {
+    lang: 'en',
+    navKey: 'size',
+    route: 'seoul/korean-clothing-size-converter',
+    koRoute: 'howto/korea-size-converter',
+    enRoute: 'seoul/korean-clothing-size-converter',
+    crumb: 'Korean Size Converter',
+    kicker: 'LIVE SIZE CONVERTER · SEOUL SHOPPING',
+    h1: 'Korean Clothing (44/55/66/Free), Shoe (mm) & Ring Size Converter',
+    lead: 'Confused by Korean 44/55/66 labels, “Free Size” tags in Seongsu boutiques, or 240mm shoe boxes? Convert Korean women’s clothing, millimeter shoes, and KS ring sizes to US, UK, and EU instantly — plus boutique fitting-room etiquette.',
+    readTime: '3 min read',
+    title: 'Korean Clothing (44/55/66/Free), Shoe (mm) & Ring Size Converter | Fruits Basket',
+    description:
+      'Instant interactive Korean size converter: KR 44/55/66/77/Free clothing to US/UK/EU, Korean mm shoes to US Women/Men/EU, KS ring sizes, and Seoul boutique fitting rules.',
+    tool: { kind: 'size', lang: 'en' },
+    toc: [
+      { id: 'sec-cloth', label: '01 · Women’s 44–88 & “Free Size” chart' },
+      { id: 'sec-shoe', label: '02 · Korean mm shoes to US / EU / UK' },
+      { id: 'sec-phrases', label: '03 · Korean cards for Seoul boutiques' },
+      { id: 'sec-faq', label: '04 · Frequently asked questions' },
+    ],
+    related: [
+      { href: '/seoul/oliveyoung-shopping-guide/', kicker: 'OLIVE YOUNG · 4 MIN', title: 'How to Shop at Olive Young Like a Korean Local' },
+      { href: '/seoul/where-korean-20s-hang-out/', kicker: '20S HOTSPOTS · 5 MIN', title: 'Where Korean Women in Their 20s Actually Hang Out' },
+      { href: '/seoul/korean-head-spa-guide/', kicker: 'HEAD SPA · 4 MIN', title: 'Korean 15-Step Head Spa & Hair Salon Booking Guide' },
+    ],
+    faqs: [
+      {
+        question: 'What US size is Korean “Free Size” (One Size)?',
+        answer: 'In independent Seongsu, Hongdae, and Gangnam underground boutiques, Korean “Free Size” usually equals US 2–6 (XS–M, KR 55–slim 66). Oversized knits and boxy blazers often fit comfortably up to US 8–10.',
+      },
+      {
+        question: 'Why don’t some small Korean clothing shops let you try on white tops?',
+        answer: 'Many independent boutiques prohibit trying on white or light-colored tops and knitwear to prevent makeup/foundation transfer. Flagship brands (Musinsa Standard, 29CM, Zara, Uniqlo, EQL) provide full fitting rooms with face covers.',
+      },
+      {
+        question: 'How do Korean millimeter (mm) shoe sizes work?',
+        answer: 'Korean shoe sizes equal foot length in millimeters in 5mm steps — 240mm equals 24.0cm, roughly US Women’s 7 / EU 38 / UK 5.',
+      },
+    ],
+    bodyHtml: `
+      ${renderTldr('IN 30 SECONDS · SEOUL SHOPPING SIZE REALITY CHECK', [
+        { lead: 'KR 55 = US 4 / EU 36:', body: 'Korean women’s sizing climbs by 11s: 44 (XS), 55 (S), 66 (M), 77 (L), 88 (XL). “Free Size” normally fits US 2–6.' },
+        { lead: 'Shoes use exact millimeters:', body: '240mm = US Women 7 / EU 38. If you have wide feet, size up +5mm in Korean loafers and flat shoes.' },
+        { lead: 'Fitting room rule:', body: 'Small Hongdae/Express Bus Terminal stalls often skip fitting rooms for white tops; Seongsu flagships (Musinsa, EQL) have full rooms.' },
+      ])}
+
+      <div class="sec-head" id="sec-cloth">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Korean Women’s Clothing Size Chart (44–88 &amp; Free)</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Korea (KR)</th>
+              <th>Alpha</th>
+              <th>US</th>
+              <th>UK</th>
+              <th>EU</th>
+              <th>Bust / Waist (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>44</strong></td><td>XXS–XS</td><td>0–2</td><td>4–6</td><td>32–34</td><td>80 / 61</td></tr>
+            <tr><td><strong>55</strong></td><td>S</td><td>4</td><td>8</td><td>36</td><td>85 / 66</td></tr>
+            <tr><td><strong>66</strong></td><td>M</td><td>6–8</td><td>10–12</td><td>38–40</td><td>91 / 72</td></tr>
+            <tr><td><strong>77</strong></td><td>L</td><td>10</td><td>14</td><td>42</td><td>97 / 78</td></tr>
+            <tr><td><strong>88</strong></td><td>XL</td><td>12–14</td><td>16–18</td><td>44–46</td><td>103 / 84</td></tr>
+            <tr><td><strong>Free (F)</strong></td><td>XS–M</td><td>2–6</td><td>6–10</td><td>34–38</td><td>Varies by oversized cut</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-shoe">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Korean Shoe Size (mm) to US · EU · UK</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Korea (mm)</th>
+              <th class="num-col">US Women</th>
+              <th class="num-col">US Men</th>
+              <th class="num-col">EU</th>
+              <th class="num-col">UK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>230 mm</strong></td><td class="num-col">6</td><td class="num-col">5</td><td class="num-col">36</td><td class="num-col">4</td></tr>
+            <tr><td><strong>235 mm</strong></td><td class="num-col">6.5</td><td class="num-col">5.5</td><td class="num-col">37</td><td class="num-col">4.5</td></tr>
+            <tr><td><strong>240 mm</strong></td><td class="num-col">7</td><td class="num-col">6</td><td class="num-col">38</td><td class="num-col">5</td></tr>
+            <tr><td><strong>245 mm</strong></td><td class="num-col">7.5</td><td class="num-col">6.5</td><td class="num-col">38.5</td><td class="num-col">5.5</td></tr>
+            <tr><td><strong>250 mm</strong></td><td class="num-col">8</td><td class="num-col">7</td><td class="num-col">39</td><td class="num-col">6</td></tr>
+            <tr><td><strong>260 mm</strong></td><td class="num-col">9</td><td class="num-col">8</td><td class="num-col">41</td><td class="num-col">7</td></tr>
+            <tr><td><strong>270 mm</strong></td><td class="num-col">10</td><td class="num-col">9</td><td class="num-col">42.5</td><td class="num-col">8</td></tr>
+            <tr><td><strong>280 mm</strong></td><td class="num-col">11</td><td class="num-col">10</td><td class="num-col">44</td><td class="num-col">9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Korean Cards for Seoul Clothing &amp; Shoe Shops</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Asking to Try On',
+            kr: '혹시 이거 입어봐도 될까요?',
+            sub: 'Hoksi igeo ibeobwado doelkkayo? — “Excuse me, may I try this on?”',
+          },
+          {
+            label: 'Asking for One Size Up (Shoes / Clothes)',
+            kr: '이거 한 치수 큰 사이즈 재고 있나요?',
+            sub: 'Igeo han chisu keun saijeu jaego innayo? — “Do you have this in one size up?”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'What US size is Korean “Free Size” (One Size)?',
+            answer: 'In independent Seongsu, Hongdae, and Gangnam underground boutiques, Korean “Free Size” usually equals US 2–6 (XS–M, KR 55–slim 66). Oversized knits and boxy blazers often fit comfortably up to US 8–10.',
+          },
+          {
+            question: 'Why don’t some small Korean clothing shops let you try on white tops?',
+            answer: 'Many independent boutiques prohibit trying on white or light-colored tops and knitwear to prevent makeup/foundation transfer. Flagship brands (Musinsa Standard, 29CM, Zara, Uniqlo, EQL) provide full fitting rooms with face covers.',
+          },
+          {
+            question: 'How do Korean millimeter (mm) shoe sizes work?',
+            answer: 'Korean shoe sizes equal foot length in millimeters in 5mm steps — 240mm equals 24.0cm, roughly US Women’s 7 / EU 38 / UK 5.',
+          },
+        ],
+        'sec-faq',
+        '04',
         'Frequently Asked Questions',
       )}
     `,

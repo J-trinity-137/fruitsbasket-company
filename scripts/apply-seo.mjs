@@ -9,7 +9,6 @@ import { FRUITS_BASKET_FAMILY_SERVICES } from '../../app-kit/packages/core/src/f
 import {
   buildLlmsTxt,
   buildRobotsTxt,
-  buildSitemapIndexXml,
   buildSitemapXml,
   injectSeoIntoHtmlTemplate,
 } from '../../app-kit/packages/core/src/seoEngine.ts';
@@ -84,27 +83,10 @@ fs.writeFileSync(
   'utf8',
 );
 
-const subdomainSitemaps = FRUITS_BASKET_FAMILY_SERVICES.map(
-  (s) => `${s.url.replace(/\/+$/, '')}/sitemap.xml`,
-);
-
-fs.writeFileSync(
-  path.join(rootDir, 'sitemap-all.xml'),
-  buildSitemapIndexXml([
-    { loc: 'https://fruitsbasket.kr/sitemap.xml', lastmod: TODAY },
-    ...subdomainSitemaps.map((loc) => ({ loc, lastmod: TODAY })),
-  ]),
-  'utf8',
-);
-
 fs.writeFileSync(
   path.join(rootDir, 'robots.txt'),
   buildRobotsTxt({
     siteOrigin: SITE_ORIGIN,
-    extraSitemapUrls: [
-      'https://fruitsbasket.kr/sitemap-all.xml',
-      ...subdomainSitemaps,
-    ],
   }),
   'utf8',
 );
@@ -148,5 +130,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Applied full SEO head tags, sitemap.xml, sitemap-all.xml (${subdomainSitemaps.length + 1} sitemaps), robots.txt, and llms.txt to fruitsbasket-company.`,
+  'Applied full SEO head tags, sitemap.xml, robots.txt, and llms.txt to fruitsbasket-company.',
 );
