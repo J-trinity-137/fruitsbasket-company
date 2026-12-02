@@ -1,13 +1,13 @@
 # 후르츠 바스켓 · FRUITS BASKET
 
-> 누구나 2번의 터치 안에 이해할 수 있는 무료 웹·모바일 유틸리티로 만드는 대한민국의 앱·웹서비스 개발 사업체입니다.
+> 세금·금융, 대학 입시(정시·수시·전문대·특별전형), 정통 만세력·신토정비결·78장 타로 등 58종 무료 웹·모바일 유틸리티 스튜디오입니다.
 
 - Official Origin: https://fruitsbasket.kr/
 - Publisher: 후르츠 바스켓 (FRUITS BASKET, https://fruitsbasket.kr)
 - Sitemap: https://fruitsbasket.kr/sitemap.xml
 
 ## Key Pages & Tools
-- [후르츠 바스켓 공식 서비스 허브 및 월간 순위표](https://fruitsbasket.kr/): 10대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리
+- [후르츠 바스켓 공식 서비스 허브 및 월간 순위표](https://fruitsbasket.kr/): 58대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리
 - [이다음](https://idaeum.fruitsbasket.kr): 이주배경 · 다문화 학생 초중고 · 대입 특별전형 진학지도
 - [실수령 · 세금 계산기](https://calc.fruitsbasket.kr): 2026 연봉 실수령액 · 퇴직금 · 주휴수당 · 주택 취득세 법령 산식
 - [3.3% 프리랜서 종합소득세 환급 계산기](https://freelance.fruitsbasket.kr): 업종별 단순·기준경비율 적용 · 수수료 없이 5월 예상 환급액 계산
@@ -65,4 +65,5 @@
 - [스트레스 DSR · 주택담보대출 한도 · 중도상환수수료 계산기](https://dsr.fruitsbasket.kr): DSR 40%·50% 한도 역산 · 5년 주기형/혼합형/변동형 비교 · 실비용 중도상환수수료
 - [연차유급휴가 발생개수 · 미사용 연차수당 · 통상임금 계산기](https://yeoncha.fruitsbasket.kr): 근로기준법 제60·61조 · 365일 vs 366일 퇴사 판례 · 대법원 정기상여 통상임금 반영
 - [2026 공무원 봉급표 · 호봉 · 실수령액 계산기](https://gongmuwon.fruitsbasket.kr): 일반직 9~4급 · 경찰·소방 · 군인 호봉표(2026.1.2 개정) · 급식비 16만 · 연금 반영
+- [무료 신토정비결 · 144괘 총운 · 월별대조](https://tojeong.fruitsbasket.kr): 선천수·중천수 144괘 원문 작괘 · 1~12월 달력 · 3개년 흐름 · 2인 대조
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.

@@ -866,17 +866,33 @@ const SERVICES = [
     "id": "fortune",
     "cat": "life",
     "icon": "sun-moon",
-    "nameKo": "무료 정통 만세력 사주팔자 · 오행 · 오늘의 일진",
-    "taglineKo": "24절기 입춘·진태양시 반영 연·월·일·시주 8글자, 오행 균형 및 행동 가이드",
+    "nameKo": "무료 정통 만세력 · 평생사주 · 2인 궁합",
+    "taglineKo": "24절기 진태양시 8글자 · 대운·세운 · 길일택일 · 2인 궁합 종합감정서",
     "domain": "fortune.fruitsbasket.kr",
     "hosts": [
       "fortune.fruitsbasket.kr"
     ],
-    "keywords": "무료 만세력 사주팔자 오행 일주 오늘의운세 신년운세",
+    "keywords": "무료 만세력 사주팔자 평생사주 궁합 택일 오행 일주 오늘의운세 신년운세",
     "url": "https://fortune.fruitsbasket.kr",
     "catLabel": "시세 · 생활 · 문화",
     "catInk": "#b45309",
     "svgInner": "<path d=\"M12 2v2\" /> <path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\" /> <path d=\"M16 12a4 4 0 0 0-4-4\" /> <path d=\"m19 5-1.256 1.256\" /> <path d=\"M20 12h2\" />"
+  },
+  {
+    "id": "tojeong",
+    "cat": "life",
+    "icon": "book-open",
+    "nameKo": "무료 신토정비결 · 144괘 총운 · 월별대조",
+    "taglineKo": "선천수·중천수 144괘 원문 작괘 · 1~12월 달력 · 3개년 흐름 · 2인 대조",
+    "domain": "tojeong.fruitsbasket.kr",
+    "hosts": [
+      "tojeong.fruitsbasket.kr"
+    ],
+    "keywords": "무료 토정비결 신토정비결 2027 토정비결 144괘 신년운세 월별운세 궁합",
+    "url": "https://tojeong.fruitsbasket.kr",
+    "catLabel": "시세 · 생활 · 문화",
+    "catInk": "#9a3412",
+    "svgInner": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />"
   },
   {
     "id": "medi",

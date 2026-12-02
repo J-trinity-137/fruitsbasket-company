@@ -1,10 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  FRUITS_BASKET_ADSENSE_CLIENT,
+  buildGoogleAdsTxt,
+} from '../../app-kit/packages/core/src/businessInfo.ts';
 import { FRUITS_BASKET_FAMILY_SERVICES } from '../../app-kit/packages/core/src/familyDirectory.ts';
 import {
   buildLlmsTxt,
   buildRobotsTxt,
+  buildSitemapIndexXml,
   buildSitemapXml,
   injectSeoIntoHtmlTemplate,
 } from '../../app-kit/packages/core/src/seoEngine.ts';
@@ -21,9 +26,9 @@ const STATIC_PAGES = [
     file: 'index.html',
     route: '',
     title:
-      '후르츠 바스켓 · FRUITS BASKET — 무료 웹·모바일 계산기·입시·자격증·타로 유틸리티 허브',
+      '후르츠 바스켓 · FRUITS BASKET — 무료 계산기 · 입시 · 사주 · 토정비결 · 타로 58종 허브',
     description:
-      '후르츠 바스켓(FRUITS BASKET)은 누구나 2번의 터치 안에 이해할 수 있는 무료 웹·모바일 유틸리티로 만드는 대한민국의 앱·웹서비스 개발 사업체입니다.',
+      '후르츠 바스켓(FRUITS BASKET)은 세금·금융, 정시·수시·전문대 입시, 정통 사주 만세력·신토정비결·78장 타로까지 회원가입 없이 바로 쓰는 58종 무료 웹·모바일 유틸리티 허브입니다.',
   },
   {
     file: 'salgu.html',
@@ -73,16 +78,35 @@ fs.writeFileSync(
   'utf8',
 );
 
+const subdomainSitemaps = FRUITS_BASKET_FAMILY_SERVICES.map(
+  (s) => `${s.url.replace(/\/+$/, '')}/sitemap.xml`,
+);
+
+fs.writeFileSync(
+  path.join(rootDir, 'sitemap-all.xml'),
+  buildSitemapIndexXml([
+    { loc: 'https://fruitsbasket.kr/sitemap.xml', lastmod: TODAY },
+    ...subdomainSitemaps.map((loc) => ({ loc, lastmod: TODAY })),
+  ]),
+  'utf8',
+);
+
 fs.writeFileSync(
   path.join(rootDir, 'robots.txt'),
   buildRobotsTxt({
     siteOrigin: SITE_ORIGIN,
-    extraSitemapUrls: FRUITS_BASKET_FAMILY_SERVICES.map(
-      (s) => `${s.url.replace(/\/+$/, '')}/sitemap.xml`,
-    ),
+    extraSitemapUrls: [
+      'https://fruitsbasket.kr/sitemap-all.xml',
+      ...subdomainSitemaps,
+    ],
   }),
   'utf8',
 );
+
+const adsTxtContent = buildGoogleAdsTxt(FRUITS_BASKET_ADSENSE_CLIENT);
+if (adsTxtContent) {
+  fs.writeFileSync(path.join(rootDir, 'ads.txt'), adsTxtContent, 'utf8');
+}
 
 fs.writeFileSync(
   path.join(rootDir, 'llms.txt'),
@@ -90,12 +114,12 @@ fs.writeFileSync(
     siteName: SITE_NAME,
     siteOrigin: SITE_ORIGIN,
     tagline:
-      '누구나 2번의 터치 안에 이해할 수 있는 무료 웹·모바일 유틸리티로 만드는 대한민국의 앱·웹서비스 개발 사업체입니다.',
+      '세금·금융, 대학 입시(정시·수시·전문대·특별전형), 정통 만세력·신토정비결·78장 타로 등 58종 무료 웹·모바일 유틸리티 스튜디오입니다.',
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
         title: '후르츠 바스켓 공식 서비스 허브 및 월간 순위표',
-        summary: '10대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리',
+        summary: '58대 무료 국내 웹 유틸리티 및 글로벌 앱 공식 디렉토리',
       },
       ...FRUITS_BASKET_FAMILY_SERVICES.map((s) => ({
         url: s.url,
@@ -112,4 +136,6 @@ fs.writeFileSync(
   'utf8',
 );
 
-console.log('Applied full SEO head tags, sitemap.xml, robots.txt, and llms.txt to fruitsbasket-company.');
+console.log(
+  `Applied full SEO head tags, sitemap.xml, sitemap-all.xml (${subdomainSitemaps.length + 1} sitemaps), robots.txt, and llms.txt to fruitsbasket-company.`,
+);

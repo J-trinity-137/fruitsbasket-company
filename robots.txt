@@ -20,6 +20,7 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://fruitsbasket.kr/sitemap.xml
+Sitemap: https://fruitsbasket.kr/sitemap-all.xml
 Sitemap: https://idaeum.fruitsbasket.kr/sitemap.xml
 Sitemap: https://calc.fruitsbasket.kr/sitemap.xml
 Sitemap: https://freelance.fruitsbasket.kr/sitemap.xml
@@ -77,3 +78,4 @@ Sitemap: https://yangdo.fruitsbasket.kr/sitemap.xml
 Sitemap: https://dsr.fruitsbasket.kr/sitemap.xml
 Sitemap: https://yeoncha.fruitsbasket.kr/sitemap.xml
 Sitemap: https://gongmuwon.fruitsbasket.kr/sitemap.xml
+Sitemap: https://tojeong.fruitsbasket.kr/sitemap.xml
