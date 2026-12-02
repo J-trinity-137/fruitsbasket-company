@@ -76,3 +76,4 @@ Sitemap: https://silup.fruitsbasket.kr/sitemap.xml
 Sitemap: https://yangdo.fruitsbasket.kr/sitemap.xml
 Sitemap: https://dsr.fruitsbasket.kr/sitemap.xml
 Sitemap: https://yeoncha.fruitsbasket.kr/sitemap.xml
+Sitemap: https://gongmuwon.fruitsbasket.kr/sitemap.xml

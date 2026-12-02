@@ -64,4 +64,5 @@
 - [부동산 양도소득세 · 장기보유특별공제 계산기](https://yangdo.fruitsbasket.kr): 1세대1주택 12억 비과세 초과분 안분 · 보유40%+거주40% 장특공제 · 공동명의 비교
 - [스트레스 DSR · 주택담보대출 한도 · 중도상환수수료 계산기](https://dsr.fruitsbasket.kr): DSR 40%·50% 한도 역산 · 5년 주기형/혼합형/변동형 비교 · 실비용 중도상환수수료
 - [연차유급휴가 발생개수 · 미사용 연차수당 · 통상임금 계산기](https://yeoncha.fruitsbasket.kr): 근로기준법 제60·61조 · 365일 vs 366일 퇴사 판례 · 대법원 정기상여 통상임금 반영
+- [2026 공무원 봉급표 · 호봉 · 실수령액 계산기](https://gongmuwon.fruitsbasket.kr): 일반직 9~4급 · 경찰·소방 · 군인 호봉표(2026.1.2 개정) · 급식비 16만 · 연금 반영
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.

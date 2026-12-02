@@ -29,6 +29,22 @@ const SERVICES = [
     "svgInner": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />"
   },
   {
+    "id": "gongmuwon",
+    "cat": "tax",
+    "icon": "building",
+    "nameKo": "2026 공무원 봉급표 · 호봉 · 실수령액 계산기",
+    "taglineKo": "일반직 9~4급 · 경찰·소방 · 군인 원문 호봉표(2026.1.2 개정) · 급식비 16만 · 연금 반영",
+    "domain": "gongmuwon.fruitsbasket.kr",
+    "hosts": [
+      "gongmuwon.fruitsbasket.kr"
+    ],
+    "keywords": "공무원 호봉표 봉급표 9급 7급 경찰 소방 순경 소방사 하사 병장 월급 실수령액 정액급식비 16만원",
+    "url": "https://gongmuwon.fruitsbasket.kr",
+    "catLabel": "세금 · 금융",
+    "catInk": "#1d4ed8",
+    "svgInner": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M9 22v-4h6v4\" /> <path d=\"M8 6h.01\" /> <path d=\"M16 6h.01\" /> <path d=\"M12 6h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 10h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M8 14h.01\" />"
+  },
+  {
     "id": "freelance",
     "cat": "tax",
     "icon": "hand-coins",
