@@ -6,9 +6,13 @@ import {
   FRUITS_BASKET_BUSINESS,
 } from '../../app-kit/packages/core/src/businessInfo.ts';
 import { injectSeoIntoHtmlTemplate } from '../../app-kit/packages/core/src/seoEngine.ts';
+import { renderOliveYoungCatalogHtml } from './oliveyoung-affiliate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
+const OLIVE_YOUNG_CATALOG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'oliveyoung-picks.json'), 'utf8'),
+);
 const SITE_ORIGIN = 'https://fruitsbasket.kr';
 const OG_IMAGE = 'https://fruitsbasket.kr/assets/og-image.png';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -334,6 +338,77 @@ const INTERACTIVE_SCRIPT = `<script>
       });
     });
   }
+
+  // Olive Young Curated Picks Filter + Live Tax-Free Bag Sync
+  document.querySelectorAll('[data-oy-catalog]').forEach(function(catRoot){
+    var isKo = document.documentElement.lang === 'ko';
+    var cards = Array.from(catRoot.querySelectorAll('[data-oy-card]'));
+    var selected = new Map();
+    var countEl = catRoot.querySelector('[data-oy-bag-count]');
+    var totalEl = catRoot.querySelector('[data-oy-bag-total]');
+    var resetBtn = catRoot.querySelector('[data-oy-bag-reset]');
+
+    function syncBag(){
+      var sum = 0;
+      selected.forEach(function(v){ sum += v; });
+      if(countEl) countEl.textContent = String(selected.size);
+      if(totalEl) totalEl.textContent = '₩' + fmt(sum);
+      if(resetBtn) resetBtn.hidden = selected.size === 0;
+      if(sum > 0){
+        document.querySelectorAll('[data-tool="tax"] [data-tax-input]').forEach(function(inp){
+          inp.value = String(sum);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }
+    }
+
+    catRoot.querySelectorAll('[data-oy-filter]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var k = btn.getAttribute('data-oy-filter');
+        catRoot.querySelectorAll('[data-oy-filter]').forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(function(c){
+          var show = k === 'all' || c.getAttribute('data-oy-cat') === k;
+          c.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    catRoot.querySelectorAll('[data-oy-toggle]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var card = btn.closest('[data-oy-card]');
+        var id = btn.getAttribute('data-oy-toggle');
+        var price = parseNum(card && card.getAttribute('data-oy-price'));
+        if(selected.has(id)){
+          selected.delete(id);
+          btn.classList.remove('is-picked');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = isKo ? '+ 택스프리 장바구니 담기' : '+ Add to Tax-Free Bag';
+        } else {
+          selected.set(id, price);
+          btn.classList.add('is-picked');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = isKo ? '✓ 장바구니 담김' : '✓ Added to Bag';
+        }
+        syncBag();
+      });
+    });
+
+    if(resetBtn){
+      resetBtn.addEventListener('click', function(){
+        selected.clear();
+        catRoot.querySelectorAll('[data-oy-toggle]').forEach(function(btn){
+          btn.classList.remove('is-picked');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = isKo ? '+ 택스프리 장바구니 담기' : '+ Add to Tax-Free Bag';
+        });
+        syncBag();
+      });
+    }
+  });
 
   // Copy buttons
   document.querySelectorAll('[data-copy-text]').forEach(function(btn){
@@ -2216,8 +2291,9 @@ const PAGES = [
     tool: { kind: 'tax', lang: 'ko' },
     toc: [
       { id: 'sec-rules', label: '01 · 한국 로컬이 올리브영에서 덜 쓰는 4가지 공식' },
-      { id: 'sec-stores', label: '02 · 성수 N · 강남 · 명동 대형 매장 비교표' },
-      { id: 'sec-faq', label: '03 · 자주 묻는 질문' },
+      { id: 'sec-picks', label: '02 · 현지인 재구매 TOP 6 기획세트 (택스프리 합산)' },
+      { id: 'sec-stores', label: '03 · 성수 N · 강남 · 명동 대형 매장 비교표' },
+      { id: 'sec-faq', label: '04 · 자주 묻는 질문' },
     ],
     related: [
       { href: '/howto/head-spa-guide/', kicker: 'HEAD SPA · 4분', title: '서울 헤드스파 · K-미용실 예약 & 코스 시세 가이드' },
@@ -2284,8 +2360,14 @@ const PAGES = [
         },
       ])}
 
-      <div class="sec-head" id="sec-stores">
+      <div class="sec-head" id="sec-picks">
         <span class="sec-num">02</span>
+        <h2 class="sec-title">현지인 재구매 TOP 6 기획세트 · 택스프리 장바구니 합산</h2>
+      </div>
+      ${renderOliveYoungCatalogHtml(OLIVE_YOUNG_CATALOG, 'ko')}
+
+      <div class="sec-head" id="sec-stores">
+        <span class="sec-num">03</span>
         <h2 class="sec-title">서울 주요 올리브영 대형 매장 비교표</h2>
       </div>
       <div class="data-table-wrap">
@@ -2333,7 +2415,7 @@ const PAGES = [
           },
         ],
         'sec-faq',
-        '03',
+        '04',
         '자주 묻는 질문',
       )}
     `,
@@ -2357,9 +2439,10 @@ const PAGES = [
     tool: { kind: 'tax', lang: 'en' },
     toc: [
       { id: 'sec-rules', label: '01 · 4 rules Korean locals shop by' },
-      { id: 'sec-stores', label: '02 · Best Seoul flagship branches' },
-      { id: 'sec-phrases', label: '03 · Korean cards to show staff' },
-      { id: 'sec-faq', label: '04 · Frequently asked questions' },
+      { id: 'sec-picks', label: '02 · Top 6 Olive Young bestseller sets' },
+      { id: 'sec-stores', label: '03 · Best Seoul flagship branches' },
+      { id: 'sec-phrases', label: '04 · Korean cards to show staff' },
+      { id: 'sec-faq', label: '05 · Frequently asked questions' },
     ],
     related: [
       { href: '/seoul/korean-head-spa-guide/', kicker: 'HEAD SPA · 4 MIN', title: 'Korean 15-Step Head Spa & Hair Salon Booking Guide' },
@@ -2426,8 +2509,14 @@ const PAGES = [
         },
       ])}
 
-      <div class="sec-head" id="sec-stores">
+      <div class="sec-head" id="sec-picks">
         <span class="sec-num">02</span>
+        <h2 class="sec-title">Top 6 Olive Young Local Bestseller Sets (Tap to Estimate Tax-Free)</h2>
+      </div>
+      ${renderOliveYoungCatalogHtml(OLIVE_YOUNG_CATALOG, 'en')}
+
+      <div class="sec-head" id="sec-stores">
+        <span class="sec-num">03</span>
         <h2 class="sec-title">Best Seoul Olive Young Flagships Compared</h2>
       </div>
       <div class="data-table-wrap">
@@ -2460,7 +2549,7 @@ const PAGES = [
       </div>
 
       <div class="sec-head" id="sec-phrases">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title">Show These Korean Cards to Store Staff</h2>
       </div>
       ${renderPhrases(
@@ -2495,7 +2584,7 @@ const PAGES = [
           },
         ],
         'sec-faq',
-        '04',
+        '05',
         'Frequently Asked Questions',
       )}
     `,
