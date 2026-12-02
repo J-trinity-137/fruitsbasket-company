@@ -1162,3 +1162,125 @@ input:focus-visible {
     padding: 20px;
   }
 }
+
+/* Omni Calculator Home Category Icon Tile Grid (2026-12-02) */
+.hero-section--omni {
+  padding: 36px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-omni-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 960px) {
+  .hero-omni-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .hero-omni-copy {
+    flex: 1 1 auto;
+  }
+
+  .hero-omni-top .search-shell {
+    margin-top: 0;
+    flex: 0 1 32rem;
+    width: 100%;
+  }
+}
+
+.hero-omni-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.hero-omni-accent {
+  color: var(--focus-ring);
+}
+
+.omni-cat-tiles {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .omni-cat-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .omni-cat-tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.omni-tile.cat-chip {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: 16px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  white-space: normal;
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+
+.omni-tile.cat-chip::after {
+  display: none;
+}
+
+.omni-tile.cat-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--soft);
+}
+
+.omni-tile.cat-chip--active {
+  padding: 15px 11px;
+  border: 2px solid var(--focus-ring);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.omni-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--focus-ring);
+}
+
+.omni-tile-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.omni-tile-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}

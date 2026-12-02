@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261202b">
+  <link rel="stylesheet" href="/styles.css?v=20261202c">
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
       <title>후르츠 바스켓 · FRUITS BASKET — 무료 계산기 · 입시 · 사주 · 토정비결 · 타로 58종 허브</title>
@@ -51,60 +51,99 @@
   </header>
 
   <main id="main" class="wrap">
-    <section class="hero-section" aria-labelledby="company-title">
-      <div class="hero-meta-row">
-        <span class="hero-studio-tag">대한민국 무료 웹·모바일 유틸리티 스튜디오 · 58종 운영 중</span>
+    <section class="hero-section hero-section--omni" aria-labelledby="company-title">
+      <div class="hero-omni-top">
+        <div class="hero-omni-copy">
+          <span class="hero-omni-kicker">후르츠 바스켓 무료 웹·모바일 유틸리티 플랫폼</span>
+          <h1 id="company-title">
+            일상의 모든 계산과 조회,<br class="hero-br">
+            <span class="hero-omni-accent">58개의 무료 도구</span>로 한 번에
+          </h1>
+        </div>
+        <div class="search-shell">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+            </span>
+            <input
+              id="svc-search"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              aria-label="무료 유틸리티 검색"
+              placeholder="연봉 실수령액, 양도세, 물때표, 정시, 사주, 타로 검색..."
+            />
+            <kbd id="svc-search-kbd" class="search-kbd" aria-hidden="true">/</kbd>
+            <button type="button" id="svc-search-clear" class="search-clear" hidden>지우기</button>
+          </div>
+          <div class="quick-links" aria-label="자주 찾는 유틸리티 바로가기">
+            <span class="quick-links-label">추천</span>
+            <a href="https://calc.fruitsbasket.kr">연봉 실수령액</a>
+            <a href="https://dsr.fruitsbasket.kr">스트레스 DSR</a>
+            <a href="https://ocean.fruitsbasket.kr">전국 물때표</a>
+            <a href="https://jeongsi.fruitsbasket.kr">정시 배치표</a>
+            <a href="https://contest.fruitsbasket.kr">공모전 일정</a>
+            <a href="https://fortune.fruitsbasket.kr">무료 사주·만세력</a>
+            <a href="https://tojeong.fruitsbasket.kr">2026 토정비결</a>
+            <a href="https://tarot.fruitsbasket.kr">무료 타로 78장</a>
+          </div>
+        </div>
       </div>
-      <h1 id="company-title">복잡한 법령·세금·입시 계산을<br class="hero-br"> 두 번의 터치로 끝내세요</h1>
-      <p class="hero-lead">후르츠 바스켓은 회원가입이나 앱 설치 없이 바로 쓰는 계산기와 실시간 공공데이터 조회 도구를 만듭니다. 모든 결과 옆에 현행 법령 산식과 공식 출처를 함께 공개해요.</p>
 
-      <div class="search-shell">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+      <div class="omni-cat-tiles" role="group" aria-label="분야별 무료 도구 카테고리">
+        <button type="button" class="cat-chip omni-tile cat-chip--active" data-filter="all" aria-pressed="true">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5" /><rect width="7" height="7" x="14" y="3" rx="1.5" /><rect width="7" height="7" x="14" y="14" rx="1.5" /><rect width="7" height="7" x="3" y="14" rx="1.5" /></svg>
           </span>
-          <input
-            id="svc-search"
-            class="search-input"
-            type="search"
-            autocomplete="off"
-            aria-label="무료 유틸리티 검색"
-            placeholder="연봉 실수령액, 정시 백분위, 수시 최저, 사주 만세력, 토정비결, 타로 검색"
-          />
-          <kbd id="svc-search-kbd" class="search-kbd" aria-hidden="true">/</kbd>
-          <button type="button" id="svc-search-clear" class="search-clear" hidden>지우기</button>
-        </div>
-        <div class="quick-links" aria-label="자주 찾는 유틸리티 바로가기">
-          <span class="quick-links-label">자주 찾는 도구</span>
-          <a href="https://jeongsi.fruitsbasket.kr">정시 백분위</a>
-          <a href="https://susi.fruitsbasket.kr">수시 최저·70%컷</a>
-          <a href="https://procut.fruitsbasket.kr">간호·전문대 컷</a>
-          <a href="https://special.fruitsbasket.kr">대입 특별전형</a>
-          <a href="https://fortune.fruitsbasket.kr">정통 사주·궁합</a>
-          <a href="https://tojeong.fruitsbasket.kr">신토정비결 144괘</a>
-          <a href="https://tarot.fruitsbasket.kr">무료 타로 78장</a>
-          <a href="https://calc.fruitsbasket.kr">실수령액 계산</a>
-          <a href="https://contest.fruitsbasket.kr">공모전 레이더</a>
-        </div>
+          <strong class="omni-tile-name">전체 도구</strong>
+          <span class="omni-tile-count">58개 서비스</span>
+        </button>
+        <button type="button" class="cat-chip omni-tile" data-filter="tax" aria-pressed="false">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><path d="M16 14v4" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>
+          </span>
+          <strong class="omni-tile-name">세금 · 금융</strong>
+          <span class="omni-tile-count">14개 계산기</span>
+        </button>
+        <button type="button" class="cat-chip omni-tile" data-filter="housing" aria-pressed="false">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          </span>
+          <strong class="omni-tile-name">부동산 · 주거</strong>
+          <span class="omni-tile-count">6개 도구</span>
+        </button>
+        <button type="button" class="cat-chip omni-tile" data-filter="edu" aria-pressed="false">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+          </span>
+          <strong class="omni-tile-name">입시 · 자격 · 교육</strong>
+          <span class="omni-tile-count">13개 도구</span>
+        </button>
+        <button type="button" class="cat-chip omni-tile" data-filter="public" aria-pressed="false">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg>
+          </span>
+          <strong class="omni-tile-name">창업 · 공모 · 안전</strong>
+          <span class="omni-tile-count">10개 도구</span>
+        </button>
+        <button type="button" class="cat-chip omni-tile" data-filter="life" aria-pressed="false">
+          <span class="omni-tile-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></svg>
+          </span>
+          <strong class="omni-tile-name">물때 · 시세 · 사주</strong>
+          <span class="omni-tile-count">15개 도구</span>
+        </button>
       </div>
     </section>
 
     <section id="services" class="live-services" aria-labelledby="services-title">
+      <span id="catalog"></span>
       <div class="section-head">
         <div>
           <h2 id="services-title">전체 무료 웹 유틸리티</h2>
-          <p>분야를 고르거나 위 검색창에 키워드를 입력하면 원하는 계산기로 바로 이동해요.</p>
+          <p>위 카테고리 타일을 선택하거나 검색창에 키워드를 입력해 원하는 계산기·조회표로 바로 이동하세요.</p>
         </div>
         <span id="svc-count-label" class="svc-count-badge" aria-live="polite">총 58개</span>
-      </div>
-
-      <div class="cat-filter-bar" role="group" aria-label="분야별 유틸리티 필터">
-        <button type="button" class="cat-chip cat-chip--active" data-filter="all" aria-pressed="true">전체 <span class="cat-chip-num">58</span></button>
-        <button type="button" class="cat-chip" data-filter="tax" aria-pressed="false">세금 · 금융 <span class="cat-chip-num">14</span></button>
-        <button type="button" class="cat-chip" data-filter="housing" aria-pressed="false">부동산 · 주거 <span class="cat-chip-num">6</span></button>
-        <button type="button" class="cat-chip" data-filter="edu" aria-pressed="false">입시 · 자격 · 교육 <span class="cat-chip-num">13</span></button>
-        <button type="button" class="cat-chip" data-filter="public" aria-pressed="false">창업 · 공모 · 안전 <span class="cat-chip-num">10</span></button>
-        <button type="button" class="cat-chip" data-filter="life" aria-pressed="false">시세 · 생활 · 문화 <span class="cat-chip-num">15</span></button>
       </div>
 
       <ul id="svc-grid" class="palette-banner-grid svc-grid">
