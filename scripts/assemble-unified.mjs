@@ -126,11 +126,13 @@ const serviceById = new Map(FRUITS_BASKET_FAMILY_SERVICES.map((s) => [s.id, s]))
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// 2. Copy root company hub files + howto/ + seoul/ + assets/
+// 2. Copy root company hub files + howto/ + 7-language global guides + assets/
+//    (Legacy /seoul/* is intentionally omitted from static files so 301 -> /en/* fires cleanly!)
 const ROOT_FILES = [
   'index.html',
   'styles.css',
   'howto.css',
+  'global-tools.js',
   'salgu.html',
   'privacy.html',
   'terms.html',
@@ -142,12 +144,12 @@ for (const f of ROOT_FILES) {
   const src = path.join(COMPANY_DIR, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT_DIR, f));
 }
-for (const d of ['assets', 'howto', 'seoul']) {
+for (const d of ['assets', 'howto', 'en', 'ja', 'zh-hant', 'zh-hans', 'th', 'vi', 'id']) {
   const src = path.join(COMPANY_DIR, d);
   if (fs.existsSync(src)) copyDirRecursive(src, path.join(OUT_DIR, d));
 }
 
-// 3. Collect sitemap URLs starting with root + 16 How-To/Seoul + legal
+// 3. Collect sitemap URLs starting with root + Korean How-To (11) + 7-Language Global (77) + legal
 const sitemapMap = new Map();
 const addSitemapUrl = (loc) => {
   sitemapMap.set(loc, TODAY);
@@ -159,6 +161,13 @@ const howtoRoutes = fs.existsSync(howtoRoutesPath)
   ? JSON.parse(fs.readFileSync(howtoRoutesPath, 'utf8'))
   : [];
 for (const r of howtoRoutes) {
+  addSitemapUrl(r.url);
+}
+const globalRoutesPath = path.join(__dirname, 'global-routes.json');
+const globalRoutes = fs.existsSync(globalRoutesPath)
+  ? JSON.parse(fs.readFileSync(globalRoutesPath, 'utf8'))
+  : [];
+for (const r of globalRoutes) {
   addSitemapUrl(r.url);
 }
 addSitemapUrl('https://fruitsbasket.kr/salgu');
@@ -245,14 +254,15 @@ fs.writeFileSync(
     siteName: '후르츠 바스켓 · FRUITS BASKET',
     siteOrigin: SITE_ORIGIN,
     tagline:
-      '세금·금융, 대학 입시(정시·수시·전문대·특별전형·이다음·임용), 물때표·시세·공연, 정통 만세력·신토정비결·78장 타로 및 서울 로컬 하우투 7선을 단일 도메인(fruitsbasket.kr)에서 무료로 제공하는 유틸리티 플랫폼입니다.',
+      '세금·금융, 대학 입시(정시·수시·전문대·특별전형·이다음·임용), 물때표·시세·공연, 정통 만세력·신토정비결·78장 타로 및 7개 언어 방한 한국 여행 계산기·가이드를 단일 도메인(fruitsbasket.kr)에서 무료로 제공하는 유틸리티 플랫폼입니다.',
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
-        title: '후르츠 바스켓 공식 서비스 허브 (58종 무료 도구 + 서울 하우투)',
-        summary: '58대 무료 웹 유틸리티, 서울 로컬 하우투·팝업·올리브영·사이즈 변환기 통합 허브',
+        title: '후르츠 바스켓 무료 계산기 · 조회 도구 64선 허브',
+        summary: '64종 무료 국내 웹 유틸리티 및 7개 언어(en/ja/zh-hant/zh-hans/th/vi/id) 방한 한국 가이드 통합 허브',
       },
       ...howtoRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
+      ...globalRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
       ...FRUITS_BASKET_FAMILY_SERVICES.map((s) => ({
         url: s.url,
         title: s.nameKo,
@@ -263,9 +273,25 @@ fs.writeFileSync(
   'utf8',
 );
 
+const hasGlobalEn = fs.existsSync(path.join(OUT_DIR, 'en', 'index.html'));
+const langRedirects = hasGlobalEn
+  ? [
+      '# Legacy /seoul -> /en 301 permanent redirects (zero SEO loss)',
+      '/seoul /en/ 301',
+      '/seoul/ /en/ 301',
+      '/seoul/* /en/:splat 301',
+    ]
+  : [
+      '# Temporary /en -> /seoul bridge until 7-language Phase 2 static build deploys',
+      '/en /seoul/ 302',
+      '/en/ /seoul/ 302',
+    ];
+
 fs.writeFileSync(
   path.join(OUT_DIR, '_redirects'),
   [
+    ...langRedirects,
+    '',
     '# Per-app SPA fallbacks (Cloudflare Pages always serves existing static files first)',
     ...spaFallbacks,
     '',

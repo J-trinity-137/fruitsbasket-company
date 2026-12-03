@@ -1,35 +1,24 @@
 # 후르츠 바스켓 · FRUITS BASKET
 
-> 세금·금융, 대학 입시(정시·수시·전문대·특별전형), 정통 만세력·신토정비결·78장 타로 등 58종 무료 웹·모바일 유틸리티 스튜디오입니다.
+> 세금·금융, 대학 입시(정시·수시·전문대·특별전형), 전국 물때표, 서울·한국 교통 계산기, 정통 만세력·신토정비결·78장 타로 등 64종 무료 웹·모바일 유틸리티 스튜디오입니다.
 
 - Official Origin: https://fruitsbasket.kr/
 - Publisher: 후르츠 바스켓 (FRUITS BASKET, https://fruitsbasket.kr)
 - Sitemap: https://fruitsbasket.kr/sitemap.xml
 
 ## Key Pages & Tools
-- [후르츠 바스켓 공식 서비스 허브 및 월간 순위표](https://fruitsbasket.kr/): 58대 무료 국내 웹 유틸리티, 서울 로컬 하우투 가이드 및 글로벌 앱 공식 디렉토리
+- [후르츠 바스켓 무료 계산기 · 조회 도구 64선 허브](https://fruitsbasket.kr/): 64종 무료 국내 웹 유틸리티, 다국어 서울 여행 가이드 및 글로벌 앱 공식 디렉토리
 - [하우투 · 서울 로컬 가이드 — 20대 핫플 · 팝업 일정 · 2030 커플 데이트 코스 | 후르츠 바스켓](https://fruitsbasket.kr/howto): 20대 한국 여자들이 실제로 놀러 가는 한강·성수·홍대/연남 루틴, 성수·더현대 팝업스토어 일정 공략, 2030 커플 데이트 코스 시간표와 실시간 예산 계산기를 정리한 실용 하우투 허브입니다.
 - [20대 여자 서울 놀거리 코스 TOP 3 — 한강 · 성수동 · 홍대/연남 로컬 루틴 | 후르츠 바스켓](https://fruitsbasket.kr/howto/20s-seoul-hotspots): 20대 한국 여자들이 실제로 놀러 가는 한강 피크닉(여의도·뚝섬), 성수동 연무장길 팝업·카페, 홍대·연남동 경의선숲길 코스와 1인당 실비 예산 계산기를 정리했습니다.
 - [한강 피크닉 가이드 — 여의도·뚝섬·반포 배달존 · 한강라면 · 돗자리 대여 | 후르츠 바스켓](https://fruitsbasket.kr/howto/hangang-picnic): 여의도·뚝섬·반포 한강공원 피크닉 비교표, 배달존 주문 방법, 편의점 즉석 한강라면 조리 순서, 돗자리·피크닉 세트 대여 시세와 1/N 예산 계산기를 제공합니다.
 - [성수동 · 더현대 서울 · 한남 팝업스토어 일정 & 캐치테이블 웨이팅 공략표 | 후르츠 바스켓](https://fruitsbasket.kr/howto/seoul-popups): 성수 연무장길, 올리브영 N 성수, 더현대 서울 B2 아이코닉존, 한남동 팝업스토어 교체 주기·입장 방식 필터표와 캐치테이블·네이버 예약 성공 요령을 제공합니다.
 - [2030 한국인 커플 서울 데이트 코스 4선 — 성수·서촌·연남·한남 시간표 & 예산 | 후르츠 바스켓](https://fruitsbasket.kr/howto/couple-date-courses): 성수+서울숲, 서촌+을지로, 연남+망원한강, 한남+이태원 2030 한국인 커플 서울 데이트 코스 4선 시간표와 2인 실비·더치페이 예산 계산기를 제공합니다.
-- [Seoul Like a Real Korean Local — Hangang, Seongsu, Pop-Ups & Couple Dates | Fruits Basket](https://fruitsbasket.kr/seoul): Skip tourist traps in Myeongdong. Real local Seoul routines used by 20s–30s Koreans: Hangang ramen picnics, Seongsu pop-up calendars, Hongdae/Yeonnam nights, and couple date itineraries with live KRW calculators.
-- [Where Korean Women in Their 20s Actually Hang Out in Seoul (Hangang, Seongsu, Hongdae)](https://fruitsbasket.kr/seoul/where-korean-20s-hang-out): Discover the real Seoul hangout routine of Korean women in their 20s: Seongsu-dong flagships & pop-ups, Hangang River ramen picnics, and Yeonnam-dong evening spots, plus live Instant Tax Refund calculator.
-- [Hangang River Picnic Guide — Ramen Machines, Delivery Zones & Mat Rentals | Fruits Basket](https://fruitsbasket.kr/seoul/hangang-picnic-guide): Step-by-step guide to a real Hangang River picnic in Seoul: Yeouido vs Ttukseom vs Banpo comparison, convenience store ramen machines, mat rentals, Korean phrases, and live budget splitter.
-- [Seoul Pop-Up Store Calendar & Foreigner Waiting Guide (Seongsu · The Hyundai · Hannam)](https://fruitsbasket.kr/seoul/seoul-popup-stores): Filterable Seoul pop-up hub schedule for Seongsu-dong, The Hyundai Seoul B2, and Hannam-dong, plus CatchTable Global tips, foreigner walk-in workarounds, and Instant Tax Refund calculator.
-- [4 Real Korean 20s–30s Couple Date Courses in Seoul (Timed Itineraries & Costs)](https://fruitsbasket.kr/seoul/korean-couple-date-courses): Authentic Korean couple date itineraries in Seoul: Seongsu + Seoul Forest, Seochon + Euljiro, Yeonnam + Mangwon Hangang, and Hannam + Itaewon with 14:00–21:00 timelines and live KRW/USD budget splitter.
 - [올리브영 기획세트 · 1+1 공략법 & 즉시환급(Tax-Free) 계산기 | 후르츠 바스켓](https://fruitsbasket.kr/howto/oliveyoung-guide): 올리브영 단품 대신 1+1·리필 기획세트 고르는 법, 연 4회 올영세일 주기, 성수 N·강남타운·명동타운 매장 비교표, 실시간 즉시환급(Tax-Free) 계산기를 제공합니다.
-- [How to Shop at Olive Young Like a Korean Local — 1+1 Sets & Instant Tax-Free Calculator](https://fruitsbasket.kr/seoul/oliveyoung-shopping-guide): Local Korean Olive Young shopping guide: spotting Special Set (기획) refill boxes, Olive Young N Seongsu vs Myeongdong comparison, Korean staff phrase cards, and live Instant Tax Refund calculator.
 - [서울 헤드스파 · K-미용실 15단계 코스 시세 & 예약 가이드 | 후르츠 바스켓](https://fruitsbasket.kr/howto/head-spa-guide): 공중위생관리법상 일반 미용업 기준 서울 헤드스파 15단계 코스 시세 비교표, 네이버 예약·카카오헤어샵 예약 팁, 성수·청담·홍대 권역별 특징과 1인 예산 계산기를 제공합니다.
-- [Korean 15-Step Head Spa & Hair Salon Booking Guide (Seoul Prices & Phrases)](https://fruitsbasket.kr/seoul/korean-head-spa-guide): Complete Seoul head spa and Korean hair salon guide for international visitors: realistic 2026 prices, booking without a Korean phone number, tipping etiquette, and Korean phrase cards.
 - [한국 의류(44·55·66·Free) · 신발(mm) · 반지 사이즈 변환 계산기 | 후르츠 바스켓](https://fruitsbasket.kr/howto/korea-size-converter): 한국 44·55·66·77·Free 여성 의류 ↔ 미국(US)·영국(UK)·유럽(EU) 변환, 신발 mm ↔ US/EU, KS 반지 호수 실시간 계산기와 전체 대조표를 무료로 제공합니다.
-- [Korean Clothing (44/55/66/Free), Shoe (mm) & Ring Size Converter | Fruits Basket](https://fruitsbasket.kr/seoul/korean-clothing-size-converter): Instant interactive Korean size converter: KR 44/55/66/77/Free clothing to US/UK/EU, Korean mm shoes to US Women/Men/EU, KS ring sizes, and Seoul boutique fitting rules.
 - [서울 기후동행카드 단기권 vs 티머니 손익 계산기 (2026 지하철 1,550원 · 인천공항 하차 기준)](https://fruitsbasket.kr/howto/climate-card-calculator): 서울 기후동행카드 단기권(1·2·3·5·7일권)과 일반 티머니(1,550원) 손익분기 계산기. 2026년 30일권 종료 후 K-패스 전환 기준, 인천공항 하차 무료·승차 불가 규정과 이용 불가 노선까지 한눈에 정리했습니다.
-- [Seoul Climate Card vs T-money Calculator (2026 Fares, Break-Even & Incheon Airport Rule)](https://fruitsbasket.kr/seoul/seoul-climate-card-calculator): Interactive 2026 Seoul Climate Card short-term pass (1–7 day) vs T-money break-even calculator. Updated with ₩1,550 subway base fare, free Seoul-to-Incheon Airport drop-off rule, and excluded lines.
 - [인천공항 → 서울 교통비 비교 계산기 (AREX 직통·일반 · 공항리무진 · 택시 2026 요금)](https://fruitsbasket.kr/howto/incheon-airport-transport): 인천공항 T1·T2에서 홍대·서울역·명동·강남까지 AREX 일반열차(4,650~5,350원), 직통열차(11,000원), 공항리무진(17,000원), 중형택시(영종대교 통행료 3,200원 포함) 인원별·심야별 총비용을 실시간 비교합니다.
-- [Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Bus vs Taxi (2026 Fares)](https://fruitsbasket.kr/seoul/incheon-airport-to-seoul-calculator): Compare 2026 official fares and travel times from Incheon Airport T1/T2 to Hongdae, Myeongdong/Seoul Station, and Gangnam across AREX All-Stop, AREX Express, Airport Limousine Bus (₩17,000), and Taxi.
 - [KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)](https://fruitsbasket.kr/howto/ktx-srt-bus-calculator): 2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다.
-- [Korea KTX vs SRT vs Express Bus Cost & Time Calculator (Seoul to Busan, Gyeongju, Jeonju)](https://fruitsbasket.kr/seoul/korea-ktx-srt-bus-calculator): Interactive 2026 KTX, SRT, and Express Bus fare & duration calculator from Seoul to Busan, Gangneung, Gyeongju, Jeonju, Daegu, and Yeosu — plus Korail Pass break-even tips and Korean counter cards.
 - [이다음](https://fruitsbasket.kr/idaeum/): 이주배경 · 다문화 학생 초중고 · 대입 특별전형 진학지도
 - [실수령 · 세금 계산기](https://fruitsbasket.kr/calc/): 2026 연봉 실수령액 · 퇴직금 · 주휴수당 · 주택 취득세 법령 산식
 - [3.3% 프리랜서 종합소득세 환급 계산기](https://fruitsbasket.kr/freelance/): 업종별 단순·기준경비율 적용 · 수수료 없이 5월 예상 환급액 계산

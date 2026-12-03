@@ -25,9 +25,9 @@ const STATIC_PAGES = [
     file: 'index.html',
     route: '',
     title:
-      '후르츠 바스켓 · FRUITS BASKET — 무료 계산기 · 입시 · 사주 · 토정비결 · 타로 60종 허브',
+      '후르츠 바스켓 · FRUITS BASKET — 무료 계산기 · 입시 · 물때 · 교통 · 타로 64종 허브',
     description:
-      '후르츠 바스켓(FRUITS BASKET)은 세금·금융·건보·IRP, 정시·수시·전문대 입시, 정통 사주 만세력·신토정비결·78장 타로까지 회원가입 없이 바로 쓰는 60종 무료 웹·모바일 유틸리티 허브입니다.',
+      '후르츠 바스켓(FRUITS BASKET)은 세금·금융·건보·IRP, 정시·수시 입시, 전국 물때표, 기후동행카드·공항교통·KTX 계산기, 정통 사주·타로까지 회원가입 없이 바로 쓰는 64종 무료 웹 유틸리티 허브입니다.',
   },
   {
     file: 'salgu.html',
@@ -70,12 +70,17 @@ const howtoRoutesPath = path.join(__dirname, 'howto-routes.json');
 const howtoRoutes = fs.existsSync(howtoRoutesPath)
   ? JSON.parse(fs.readFileSync(howtoRoutesPath, 'utf8'))
   : [];
+const globalRoutesPath = path.join(__dirname, 'global-routes.json');
+const globalRoutes = fs.existsSync(globalRoutesPath)
+  ? JSON.parse(fs.readFileSync(globalRoutesPath, 'utf8'))
+  : [];
 
 fs.writeFileSync(
   path.join(rootDir, 'sitemap.xml'),
   buildSitemapXml([
     { loc: 'https://fruitsbasket.kr/', lastmod: TODAY },
     ...howtoRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
+    ...globalRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
     { loc: 'https://fruitsbasket.kr/salgu', lastmod: TODAY },
     { loc: 'https://fruitsbasket.kr/privacy', lastmod: TODAY },
     { loc: 'https://fruitsbasket.kr/terms', lastmod: TODAY },
@@ -102,12 +107,12 @@ fs.writeFileSync(
     siteName: SITE_NAME,
     siteOrigin: SITE_ORIGIN,
     tagline:
-      '세금·금융, 대학 입시(정시·수시·전문대·특별전형), 정통 만세력·신토정비결·78장 타로 등 58종 무료 웹·모바일 유틸리티 스튜디오입니다.',
+      '세금·금융, 대학 입시(정시·수시·전문대·특별전형), 전국 물때표, 서울·한국 교통 계산기, 정통 만세력·신토정비결·78장 타로 등 64종 무료 웹·모바일 유틸리티 스튜디오입니다.',
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
-        title: '후르츠 바스켓 공식 서비스 허브 및 월간 순위표',
-        summary: '58대 무료 국내 웹 유틸리티, 서울 로컬 하우투 가이드 및 글로벌 앱 공식 디렉토리',
+        title: '후르츠 바스켓 무료 계산기 · 조회 도구 64선 허브',
+        summary: '64종 무료 국내 웹 유틸리티, 다국어 서울 여행 가이드 및 글로벌 앱 공식 디렉토리',
       },
       ...howtoRoutes.map((r) => ({
         url: r.url,

@@ -533,13 +533,131 @@ input:focus-visible {
 .svc-desc {
   font-size: 12.5px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--muted);
   word-break: keep-all;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.svc-grid[data-collapsed="true"] .svc-card-item--extra {
+  display: none;
+}
+
+.svc-expand-wrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.svc-expand-btn {
+  width: 100%;
+  max-width: 340px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-expand-btn:hover {
+    border-color: var(--ink);
+    background: var(--soft);
+  }
+}
+
+.nav-global-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  white-space: nowrap;
+}
+
+.apps-section--slim {
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+.apps-grid--slim {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app-card--slim {
+  padding: 14px 16px !important;
+  border-radius: 10px !important;
+  gap: 0 !important;
+}
+
+.app-card-slim-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-card-slim-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-card-slim-copy .app-card-title {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.app-card-slim-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-card-slim-sub--dark {
+  color: rgba(250, 250, 250, 0.72);
+}
+
+.salgu-mini-icon {
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .apps-grid--slim {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .app-card--slim {
+    padding: 12px 14px !important;
+  }
+
+  .svc-expand-btn {
+    max-width: 100%;
+    min-height: 40px;
+    font-size: 13px;
+  }
 }
 
 /* Empty Search State */

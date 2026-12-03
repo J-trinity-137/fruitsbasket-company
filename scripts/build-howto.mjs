@@ -7,6 +7,11 @@ import {
 } from '../../app-kit/packages/core/src/businessInfo.ts';
 import { injectSeoIntoHtmlTemplate } from '../../app-kit/packages/core/src/seoEngine.ts';
 import { renderOliveYoungCatalogHtml } from './oliveyoung-affiliate.mjs';
+import {
+  SLUG_BY_KO,
+  buildHreflangHtml,
+  renderLangSwitcherHtml,
+} from './global-locales/meta.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -833,27 +838,23 @@ function renderPageHtml(cfg) {
     )
     .join('\n        ');
 
-  const hreflangTags = `
-  <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}/${cfg.koRoute}" />
-  <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}/${cfg.enRoute}" />
-  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/${cfg.enRoute}" />`;
+  const globalEntry = SLUG_BY_KO.get(cfg.koRoute);
+  const globalSlug = globalEntry ? globalEntry.globalSlug : '';
+  const hreflangTags = buildHreflangHtml(globalSlug);
 
   const headerHtml = `
   <a class="skip" href="#main">${isKo ? '본문 바로가기' : 'Skip to content'}</a>
   <header class="ht-hdr">
     <div class="ht-hdr-in">
-      <a class="ht-brand" href="${isKo ? '/howto/' : '/seoul/'}">
+      <a class="ht-brand" href="${isKo ? '/howto/' : '/en/'}">
         <span class="ht-wordmark">FRUITS BASKET</span>
         <span class="ht-slash">/</span>
-        <span class="ht-section">${isKo ? 'HOW-TO' : 'SEOUL'}</span>
+        <span class="ht-section">${isKo ? 'HOW-TO' : 'KOREA GUIDE'}</span>
       </a>
       <nav class="ht-nav" aria-label="${isKo ? '하우투 탐색' : 'Guide navigation'}">
         ${navHtml}
       </nav>
-      <div class="lang-pill" aria-label="Language switch">
-        <a href="/${cfg.koRoute}/"${isKo ? ' class="is-on"' : ''}>KR</a>
-        <a href="/${cfg.enRoute}/"${!isKo ? ' class="is-on"' : ''}>EN</a>
-      </div>
+      ${renderLangSwitcherHtml(isKo ? 'ko' : 'en', globalSlug)}
     </div>
     <nav class="ht-mob-subnav" aria-label="${isKo ? '모바일 섹션 이동' : 'Mobile sections'}">
       ${navHtml}
@@ -870,9 +871,9 @@ function renderPageHtml(cfg) {
           <span class="ht-section">${isKo ? '후르츠 바스켓' : 'SEOUL LOCAL DESK'}</span>
         </a>
         <nav class="ht-footer-links" aria-label="${isKo ? '법적 고지 및 바로가기' : 'Footer links'}">
-          <a href="/">${isKo ? '무료 계산기 60종' : '60 Free Calculators'}</a>
+          <a href="/">${isKo ? '무료 도구 64종' : '64 Free Tools'}</a>
           <a href="/howto/">${isKo ? '하우투 홈' : 'Korean How-To'}</a>
-          <a href="/seoul/">Seoul EN Guides</a>
+          <a href="/en/">Global Guides (7 Langs)</a>
           <a href="/privacy.html">${isKo ? '개인정보처리방침' : 'Privacy Policy'}</a>
           <a href="/terms.html">${isKo ? '이용약관' : 'Terms'}</a>
         </nav>
@@ -948,7 +949,7 @@ function renderPageHtml(cfg) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg" />
-  <link rel="stylesheet" href="/howto.css?v=20261203v4" />${hreflangTags}
+  <link rel="stylesheet" href="/howto.css?v=20261203v6" />
   <meta name="google-adsense-account" content="${FRUITS_BASKET_ADSENSE_CLIENT}" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${FRUITS_BASKET_ADSENSE_CLIENT}" crossorigin="anonymous"></script>
 </head>
@@ -969,7 +970,7 @@ ${INTERACTIVE_SCRIPT}
     ogImageUrl: OG_IMAGE,
     inLanguage: cfg.lang,
     faqs: cfg.faqs || [],
-  });
+  }).replace('</head>', `${hreflangTags}\n</head>`);
 }
 
 function renderTldr(eyebrow, bullets) {
@@ -4343,8 +4344,15 @@ const PAGES = [
   },
 ];
 
+// Remove legacy duplicate /seoul/ static output so Cloudflare Pages 301 redirects /seoul/* -> /en/*
+const legacySeoulDir = path.join(rootDir, 'seoul');
+if (fs.existsSync(legacySeoulDir)) {
+  fs.rmSync(legacySeoulDir, { recursive: true, force: true });
+}
+
+const KO_PAGES = PAGES.filter((p) => p.lang === 'ko');
 const routeManifest = [];
-for (const page of PAGES) {
+for (const page of KO_PAGES) {
   const outDir = path.join(rootDir, page.route);
   fs.mkdirSync(outDir, { recursive: true });
   const html = renderPageHtml(page);
@@ -4369,4 +4377,4 @@ fs.writeFileSync(
   'utf8',
 );
 
-console.log(`[PASS] Built ${PAGES.length} text-first v3 How-To & Seoul Local Guide pages (0 <img> tags verified)!`);
+console.log(`[PASS] Built ${KO_PAGES.length} Korean v3 How-To pages with 8-way hreflang (0 <img> tags verified; legacy /seoul/ retired to 301 -> /en/)!`);

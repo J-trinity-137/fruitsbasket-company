@@ -1,0 +1,464 @@
+[
+  {
+    "url": "https://fruitsbasket.kr/en",
+    "lang": "en",
+    "title": "Korea Travel Calculators & Seoul Local Guides (2026) | FRUITS BASKET",
+    "summary": "Live 2026 Korea travel calculators (Climate Card, Incheon Airport, KTX/SRT/Bus, Korean Size Converter) plus zero-fluff Seoul local guides for Olive Young, Seongsu pop-ups, Hangang, and head spas."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/seoul-climate-card-calculator",
+    "lang": "en",
+    "title": "Seoul Climate Card vs T-money Calculator (2026 Official Fares) | FRUITS BASKET",
+    "summary": "Calculate whether Seoul’s 1, 2, 3, 5, or 7-day Climate Card beats T-money in 2026. Includes ₩1,550 subway fare, free Seoul→Incheon Airport drop-off, and Sept 30 30-day pass update."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/incheon-airport-to-seoul-calculator",
+    "lang": "en",
+    "title": "Incheon Airport (T1/T2) to Seoul Transport Calculator (2026 Fares) | FRUITS BASKET",
+    "summary": "Compare 2026 fares and travel times from Incheon Airport Terminal 1 and Terminal 2 to Hongdae, Seoul Station, Myeongdong, and Gangnam across AREX, Limousine Bus, and Taxi."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/korea-ktx-srt-bus-calculator",
+    "lang": "en",
+    "title": "Korea KTX vs SRT vs Express Bus Fare Calculator (2026 Integrated Fares) | FRUITS BASKET",
+    "summary": "Compare 2026 KTX, SRT, and Express Bus fares and times from Seoul to Busan, Gangneung, Gyeongju, Jeonju, Daegu, and Yeosu with instant party & round-trip totals."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/korean-clothing-size-converter",
+    "lang": "en",
+    "title": "Korean Clothing (44–88), Shoe (mm) & Ring Size Converter | FRUITS BASKET",
+    "summary": "Instantly convert Korean women’s sizes (44, 55, 66, 77, Free Size), Korean shoe sizes (220–290mm), and Korean KS ring sizes to US, UK, and EU measurements."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/oliveyoung-shopping-guide",
+    "lang": "en",
+    "title": "Olive Young Shopping Guide (2026): Best 1+1 Sets & Instant Tax Refund | FRUITS BASKET",
+    "summary": "2026 Olive Young Korea shopping guide with live instant VAT tax-refund calculator, 6 verified 1+1 special-set bestsellers, and Seongsu/Myeongdong flagship strategy."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/seoul-popup-stores",
+    "lang": "en",
+    "title": "Seoul Pop-Up Stores Guide (2026): Seongsu, The Hyundai Seoul & Hannam | FRUITS BASKET",
+    "summary": "How to find and enter Seongsu-dong, The Hyundai Seoul B2, and Hannam-dong pop-up stores in 2026 without 2-hour queues—walk-in times, CatchTable, and tax-free tips."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/where-korean-20s-hang-out",
+    "lang": "en",
+    "title": "Where Korean 20s Actually Hang Out in Seoul (2026 Top 3 Local Areas) | FRUITS BASKET",
+    "summary": "Skip outdated tourist traps. Discover where Korean 20-somethings actually meet in 2026—Seongsu, Yeonnam/Mangwon, and Hangang—with real routes and café tips."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/korean-couple-date-courses",
+    "lang": "en",
+    "title": "4 Korean Couple Date Courses in Seoul (14:00–21:00 Local Timetables) | FRUITS BASKET",
+    "summary": "Follow 4 timed Korean couple date itineraries in Seongsu, Seochon, Yeonnam, and Hannam with exact walking flow, sunset spots, and a 2-person budget splitter."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/hangang-picnic-guide",
+    "lang": "en",
+    "title": "Hangang River Picnic Guide (2026): Delivery Zones, Ramen & Mat Rentals | FRUITS BASKET",
+    "summary": "Complete 2026 Hangang picnic guide comparing Yeouido, Ttukseom, Banpo, and Mangwon parks—mat rental prices, convenience-store ramen machines, and sunset timing."
+  },
+  {
+    "url": "https://fruitsbasket.kr/en/korean-head-spa-guide",
+    "lang": "en",
+    "title": "Korean 15-Step Head Spa Guide (2026): Real Prices & Booking Tips | FRUITS BASKET",
+    "summary": "Verified 2026 Korean scalp & head spa guide in Seoul—realistic prices (₩70,000–₩180,000), what 15-step scaling includes, and foreigner-friendly booking tips."
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja",
+    "lang": "ja",
+    "title": "韓国旅行 交通費計算機・ソウル現地ガイド10選（2026最新）| FRUITS BASKET",
+    "summary": "2026年最新の気候同行カード・仁川空港アクセス・KTX/SRT料金比較・韓国サイズ換算のリアルタイム計算機と、オリーブヤング・聖水ポップアップ・漢江ピクニック・ヘッドスパ現地ガイド。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/seoul-climate-card-calculator",
+    "lang": "ja",
+    "title": "ソウル気候同行カード vs T-money 損益計算機（2026年最新運賃）| FRUITS BASKET",
+    "summary": "ソウル気候同行カード1・2・3・5・7日短期券とT-moneyどちらがお得か即計算。地下鉄₩1,550、帰国時の仁川空港下車無料、2026年9月30日30日券終了情報まで網羅。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/incheon-airport-to-seoul-calculator",
+    "lang": "ja",
+    "title": "仁川空港（T1/T2）からソウル市内 交通費・時間比較計算機（2026最新）| FRUITS BASKET",
+    "summary": "仁川空港第1・第2ターミナルから弘大・ソウル駅・明洞・江南までのAREX一般・直通・リムジンバス・タクシー料金と所要時間を人数・深夜便別に自動計算。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/korea-ktx-srt-bus-calculator",
+    "lang": "ja",
+    "title": "韓国KTX・SRT・高速バス 料金比較計算機（釜山・江陵・慶州など6都市）| FRUITS BASKET",
+    "summary": "2026年9月KTX・SRT統合運賃対応。ソウルから釜山・江陵・慶州・全州・大邱・麗水までのKTX・SRT・高速バス料金と所要時間を人数・往復で即計算。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/korean-clothing-size-converter",
+    "lang": "ja",
+    "title": "韓国 服サイズ（44・55・66・77）・靴（mm）・指輪サイズ換算表 | FRUITS BASKET",
+    "summary": "韓国レディースサイズ44/55/66/77/FREE、靴220〜290mm、KS新規格指輪号数を日本・US・EUサイズに即換算。聖水・弘大・MUSINSAショッピング必携。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/oliveyoung-shopping-guide",
+    "lang": "ja",
+    "title": "オリーブヤング おすすめ2026：現地1+1企画セット6選＆即時免税計算機 | FRUITS BASKET",
+    "summary": "2026年韓国オリーブヤングで絶対に狙いたい1+1・リフィル企画セット6選と、レジ即時免税（Tax-Free）シミュレーター。聖水N・明洞タウン攻略付き。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/seoul-popup-stores",
+    "lang": "ja",
+    "title": "聖水（ソンス）・ザ現代ソウル ポップアップストア攻略（2026最新）| FRUITS BASKET",
+    "summary": "2026年ソウル聖水洞・ザ現代ソウルB2・漢南洞のポップアップストアの回り方。韓国電話番号なしでのウェイティング登録、平日狙い目時間、無料ギフト攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/where-korean-20s-hang-out",
+    "lang": "ja",
+    "title": "韓国20代が実際に遊ぶソウル最新エリアTOP3（2026現地版）| FRUITS BASKET",
+    "summary": "ガイドブックの定番だけでなく、2026年いま韓国の20代が週末に本当に集まる聖水・延南洞/望遠・乙支路/漢江のリアルな回り方と予算目安。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/korean-couple-date-courses",
+    "lang": "ja",
+    "title": "韓国カップル定番 ソウル半日デートコース4選（14:00〜21:00時間割）| FRUITS BASKET",
+    "summary": "西村・聖水・延南・漢南洞を14時から21時まで歩く韓国カップル定番のソウルデートコース4選。2人予算割り勘計算機と予約のコツ付き。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/hangang-picnic-guide",
+    "lang": "ja",
+    "title": "漢江ピクニック完全ガイド（2026）：レンタル・漢江ラーメン・4公園比較 | FRUITS BASKET",
+    "summary": "汝矣島・盤浦・トゥクソム・望遠の漢江公園4選を比較。レジャーシートレンタル相場、コンビニ自動ラーメン機の使い方、日没ゴールデンアワー攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/ja/korean-head-spa-guide",
+    "lang": "ja",
+    "title": "韓国15段階ヘッドスパ完全ガイド（2026相場・予約のコツ）| FRUITS BASKET",
+    "summary": "ソウルで人気の韓国15段階ヘッドスパ・頭皮スケーリングの2026年適正価格（₩7万〜18万）、施術内容、日本語・英語対応サロンの予約ポイントを整理。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant",
+    "lang": "zh-hant",
+    "title": "韓國自由行交通計算機＆首爾在地攻略10選（2026最新）| FRUITS BASKET",
+    "summary": "2026最新韓國氣候同行卡、仁川機場到首爾、KTX/SRT高鐵巴士、韓國服飾鞋碼即時計算機，以及 Olive Young 退稅清單、聖水洞快閃店、漢江野餐、韓國頭皮SPA實測攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/seoul-climate-card-calculator",
+    "lang": "zh-hant",
+    "title": "首爾氣候同行卡 vs T-money 划算計算機（2026最新票價）| FRUITS BASKET",
+    "summary": "輸入天數與每日搭車次數，立即計算首爾氣候同行卡1/2/3/5/7日券是否比T-money省錢，含回程仁川機場下車免費與2026年9月30日30日券停售資訊。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/incheon-airport-to-seoul-calculator",
+    "lang": "zh-hant",
+    "title": "仁川機場（T1/T2）到首爾市區交通費＆時間計算機（2026最新）| FRUITS BASKET",
+    "summary": "比較仁川機場第一/第二航廈到弘大、首爾站、明洞、江南的 AREX 普通車、直達車、₩17,000 機場巴士與計程車總價與每人分攤費。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/korea-ktx-srt-bus-calculator",
+    "lang": "zh-hant",
+    "title": "韓國 KTX・SRT・高速巴士票價比較計算機（釜山/慶州/江陵6城市）| FRUITS BASKET",
+    "summary": "反映2026年9月 KTX 與 SRT 整合降價！即時計算首爾往返釜山、江陵、慶州、全州、大邱、麗水的火車與高速巴士總費用與車程。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/korean-clothing-size-converter",
+    "lang": "zh-hant",
+    "title": "韓國服飾尺寸（44/55/66/77）・鞋碼（mm）・戒圍換算器 | FRUITS BASKET",
+    "summary": "一秒換算韓國女裝 44/55/66/77/Free Size、韓國鞋碼 220–290mm 與韓國 KS 戒圍成台灣、US、EU 尺寸，逛聖水洞與弘大不踩雷。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/oliveyoung-shopping-guide",
+    "lang": "zh-hant",
+    "title": "Olive Young 2026 必買推薦：韓國限定1+1企劃組＆現場退稅計算機 | FRUITS BASKET",
+    "summary": "2026 韓國 Olive Young 必買6大超值1+1企劃盒清單，內建結帳現場退稅計算機（滿₩15,000即退），以及聖水N、明洞旗艦店採購攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/seoul-popup-stores",
+    "lang": "zh-hant",
+    "title": "首爾快閃店攻略（2026）：聖水洞・現代百貨 The Hyundai・漢南洞 | FRUITS BASKET",
+    "summary": "2026 首爾聖水洞、汝矣島現代百貨 B2、漢南洞快閃店免排隊逛法：無韓國門號現場登記秘訣、平日黃金時段與贈品攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/where-korean-20s-hang-out",
+    "lang": "zh-hant",
+    "title": "韓國20代週末真正去的首爾TOP3商圈（2026在地版）| FRUITS BASKET",
+    "summary": "除了明洞之外，2026年首爾20多歲年輕人實際約會聚餐的3大熱區：聖水洞、延南/望遠與乙支路，附真實動線與預算參考。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/korean-couple-date-courses",
+    "lang": "zh-hant",
+    "title": "韓國情侶首爾半日約會路線4選（14:00–21:00時間表）| FRUITS BASKET",
+    "summary": "精選西村、聖水、延南、漢南洞4條韓國情侶最愛半日約會時間表，附2人預算分攤計算機、人生四格拍貼與晚餐訂位撇步。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/hangang-picnic-guide",
+    "lang": "zh-hant",
+    "title": "首爾漢江野餐指南（2026）：野餐墊租借・漢江拉麵・4大公園比較 | FRUITS BASKET",
+    "summary": "比較汝矣島、盤浦、纛島、望遠4大漢江公園特色與交通，整理野餐組租借價位、超商自動煮麵機操作與日落黃金時段。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hant/korean-head-spa-guide",
+    "lang": "zh-hant",
+    "title": "韓國15步驟頭皮SPA指南（2026行情價＆預約攻略）| FRUITS BASKET",
+    "summary": "首爾超人氣韓國15步驟頭皮SPA與深層清潔完整指南：2026合理價格（₩7萬–18萬）、流程拆解與明洞/江南/弘大外國人預約注意。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans",
+    "lang": "zh-hans",
+    "title": "韩国自由行交通计算器＆首尔本地攻略10选（2026最新）| FRUITS BASKET",
+    "summary": "2026最新韩国气候同行卡、仁川机场到首尔、KTX/SRT高铁大巴、韩国服装鞋码实时计算器，以及 Olive Young 退税清单、圣水洞快闪店、汉江野餐、韩国头皮SPA实测攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/seoul-climate-card-calculator",
+    "lang": "zh-hans",
+    "title": "首尔气候同行卡 vs T-money 划算计算器（2026最新票价）| FRUITS BASKET",
+    "summary": "输入天数与每日乘车次数，立即计算首尔气候同行卡1/2/3/5/7日券是否比T-money省钱，含返程仁川机场下车免费与2026年9月30日30日券停售说明。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/incheon-airport-to-seoul-calculator",
+    "lang": "zh-hans",
+    "title": "仁川机场（T1/T2）到首尔市区交通费＆时间计算器（2026最新）| FRUITS BASKET",
+    "summary": "对比仁川机场T1/T2航站楼到弘大、首尔站、明洞、江南的 AREX 普通车、直达车、₩17,000 机场大巴与出租车总价及人均费用。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/korea-ktx-srt-bus-calculator",
+    "lang": "zh-hans",
+    "title": "韩国 KTX・SRT・高速大巴票价对比计算器（釜山/庆州/江陵6城市）| FRUITS BASKET",
+    "summary": "同步2026年9月 KTX 与 SRT 整合降价！即时计算首尔往返釜山、江陵、庆州、全州、大邱、丽水的火车与高速大巴费用及车程。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/korean-clothing-size-converter",
+    "lang": "zh-hans",
+    "title": "韩国服装尺码（44/55/66/77）・鞋码（mm）・戒圈换算器 | FRUITS BASKET",
+    "summary": "一秒换算韩国女装 44/55/66/77/均码(Free)、韩国鞋码 220–290mm 与韩国 KS 戒圈成国内、US、EU 尺码，逛圣水洞与弘大必备。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/oliveyoung-shopping-guide",
+    "lang": "zh-hans",
+    "title": "Olive Young 2026 必买攻略：韩国限定1+1套装＆现场退税计算器 | FRUITS BASKET",
+    "summary": "2026 韩国 Olive Young 必买6大超值1+1企划盒清单，内置收银台即时退税计算器（满₩15,000立减），附圣水N、明洞旗舰店逛法。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/seoul-popup-stores",
+    "lang": "zh-hans",
+    "title": "首尔快闪店攻略（2026）：圣水洞・现代百货 The Hyundai・汉南洞 | FRUITS BASKET",
+    "summary": "2026 首尔圣水洞、汝矣岛现代百货 B2、汉南洞快闪店免排队逛法：无韩国手机号现场登记技巧、工作日黄金时段与小样攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/where-korean-20s-hang-out",
+    "lang": "zh-hans",
+    "title": "韩国20代周末真正逛的首尔TOP3商圈（2026本地版）| FRUITS BASKET",
+    "summary": "除了明洞之外，2026年首尔20多岁年轻人周末真正在逛的3大商圈：圣水洞、延南/望远与乙支路，附真实动线与人均预算。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/korean-couple-date-courses",
+    "lang": "zh-hans",
+    "title": "韩国情侣首尔半日约会路线4选（14:00–21:00时间表）| FRUITS BASKET",
+    "summary": "精选西村、圣水、延南、汉南洞4条韩国情侣最爱半日约会时间表，附双人预算AA计算器、人生四格拍贴与晚餐订位攻略。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/hangang-picnic-guide",
+    "lang": "zh-hans",
+    "title": "首尔汉江野餐攻略（2026）：野餐垫租借・汉江拉面・4大公园对比 | FRUITS BASKET",
+    "summary": "对比汝矣岛、盘浦、纛岛、望远4大汉江公园特色与交通，整理野餐套装租借价格、便利店自动煮面机操作与日落黄金时间。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/zh-hans/korean-head-spa-guide",
+    "lang": "zh-hans",
+    "title": "韩国15步头皮SPA攻略（2026行情价＆预约要点）| FRUITS BASKET",
+    "summary": "首尔人气韩国15步头皮SPA与深层清洁全攻略：2026合理价位（₩7万–18万）、步骤解析及明洞/江南/弘大游客预约贴士。"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th",
+    "lang": "th",
+    "title": "เครื่องคำนวณค่าเดินทางและคู่มือเที่ยวเกาหลี 2026 (10 คู่มือ) | FRUITS BASKET",
+    "summary": "เครื่องคำนวณเที่ยวเกาหลีอัปเดต 2026 (Climate Card, สนามบินอินชอน, KTX/SRT, แปลงไซส์เกาหลี) พร้อมคู่มือช้อป Olive Young, ป๊อปอัพซองซู, ปิกนิกฮันกัง และเฮดสปาเกาหลี"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/seoul-climate-card-calculator",
+    "lang": "th",
+    "title": "คำนวณ Climate Card vs T-money โซล (อัปเดตค่าโดยสาร 2026) | FRUITS BASKET",
+    "summary": "คำนวณทันทีว่าบัตร Climate Card โซลแบบ 1/2/3/5/7 วันคุ้มกว่า T-money หรือไม่ รวมสิทธิ์ลงสนามบินอินชอนฟรีและอัปเดตปี 2026"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/incheon-airport-to-seoul-calculator",
+    "lang": "th",
+    "title": "คำนวณค่าเดินทาง สนามบินอินชอน (T1/T2) → โซล (อัปเดต 2026) | FRUITS BASKET",
+    "summary": "เทียบค่ารถและเวลาเดินทางปี 2026 จากสนามบินอินชอน T1/T2 ไปฮงแด เมียงดง สถานีโซล และกังนัม ทั้ง AREX รถบัสลีมูซีน และแท็กซี่"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/korea-ktx-srt-bus-calculator",
+    "lang": "th",
+    "title": "เทียบราคา KTX · SRT · รถบัสด่วนเกาหลี 6 เมือง (อัปเดต 2026) | FRUITS BASKET",
+    "summary": "คำนวณค่าตั๋ว KTX, SRT และรถบัสด่วนจากโซลไปปูซาน คังนึง คยองจู ชอนจู แทกู และยอซู พร้อมอัปเดตราคาลดกันยายน 2026"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/korean-clothing-size-converter",
+    "lang": "th",
+    "title": "แปลงไซส์เสื้อผ้าเกาหลี (44–88) · รองเท้า (mm) · แหวน KS | FRUITS BASKET",
+    "summary": "ตารางและเครื่องแปลงไซส์เสื้อผ้าผู้หญิงเกาหลี 44/55/66/77/Free Size รองเท้า 220–290mm และแหวนมาตรฐาน KS เป็นไซส์ US/UK/EU ทันที"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/oliveyoung-shopping-guide",
+    "lang": "th",
+    "title": "คู่มือช้อป Olive Young 2026: เซ็ต 1+1 สุดคุ้ม & เครื่องคำนวณ Tax-Free | FRUITS BASKET",
+    "summary": "ลิสต์ 6 ไอเท็มเซ็ต 1+1 น่าซื้อที่ Olive Young เกาหลีปี 2026 พร้อมเครื่องคำนวณคืนภาษีที่แคชเชียร์ทันที และพิกัดสาขาใหญ่ซองซู/เมียงดง"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/seoul-popup-stores",
+    "lang": "th",
+    "title": "คู่มือป๊อปอัพสโตร์โซล 2026: ซองซู · The Hyundai Seoul · ฮันนัม | FRUITS BASKET",
+    "summary": "วิธีตะลุยป๊อปอัพสโตร์ย่านซองซู The Hyundai Seoul B2 และฮันนัมดงปี 2026 โดยไม่ต้องมีเบอร์เกาหลี พร้อมช่วงเวลาที่ไม่ต้องรอคิวนาน"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/where-korean-20s-hang-out",
+    "lang": "th",
+    "title": "3 ย่านโซลที่วัยรุ่นเกาหลีวัย 20s ไปเที่ยวจริงในปี 2026 | FRUITS BASKET",
+    "summary": "อัปเดต 2026: 3 ย่านโซลที่คนเกาหลีวัย 20s นัดเจอกันจริงอย่างซองซู ยอนนัม/มังวอน และอึลจิโร พร้อมงบและเวลาที่เหมาะสม"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/korean-couple-date-courses",
+    "lang": "th",
+    "title": "4 รูทเดทคู่รักสไตล์เกาหลีในโซล (ตาราง 14:00–21:00) | FRUITS BASKET",
+    "summary": "ตามรอย 4 รูทเดทคู่รักเกาหลีในซอชน ซองซู ยอนนัม และฮันนัม พร้อมตารางเวลา บาร์ดินเนอร์ และเครื่องคำนวณหารงบ 2 คน"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/hangang-picnic-guide",
+    "lang": "th",
+    "title": "คู่มือปิกนิกแม่น้ำฮัน 2026: เช่าเสื่อ · มาม่าฮันกัง · เทียบ 4 สวน | FRUITS BASKET",
+    "summary": "เทียบสวนริมแม่น้ำฮันทั้ง 4 แห่ง (ยออีโด บันโพ ตุ๊กซอม มังวอน) ราคาเช่าชุดปิกนิก วิธีต้มมาม่าที่ตู้ร้านสะดวกซื้อ และเวลาชมน้ำพุสายรุ้ง"
+  },
+  {
+    "url": "https://fruitsbasket.kr/th/korean-head-spa-guide",
+    "lang": "th",
+    "title": "คู่มือเฮดสปาเกาหลี 15 ขั้นตอน (ราคาจริง 2026 & วิธีจอง) | FRUITS BASKET",
+    "summary": "รีวิวราคาจริงเฮดสปาเกาหลีและสครับหนังศีรษะในโซลปี 2026 (₩70,000–₩180,000) พร้อมขั้นตอนการทำและทริคจองร้านรับชาวต่างชาติ"
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi",
+    "lang": "vi",
+    "title": "Công Cụ Tính Chi Phí & Cẩm Nang Du Lịch Hàn Quốc 2026 | FRUITS BASKET",
+    "summary": "Công cụ tính du lịch Hàn Quốc 2026 (Climate Card, Sân bay Incheon, KTX/SRT/Xe buýt, Đổi size Hàn) cùng cẩm nang Olive Young, Pop-up Seongsu, Picnic sông Hàn và Head Spa."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/seoul-climate-card-calculator",
+    "lang": "vi",
+    "title": "Tính Thẻ Climate Card vs T-money Seoul (Giá Vé 2026) | FRUITS BASKET",
+    "summary": "Tính ngay thẻ Climate Card 1/2/3/5/7 ngày hay T-money tiết kiệm hơn tại Seoul năm 2026. Gồm ưu đãi xuống Sân bay Incheon miễn phí và cập nhật gói 30 ngày."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/incheon-airport-to-seoul-calculator",
+    "lang": "vi",
+    "title": "Tính Chi Phí Sân Bay Incheon (T1/T2) → Seoul (Giá 2026) | FRUITS BASKET",
+    "summary": "So sánh chi phí và thời gian năm 2026 từ Sân bay Incheon T1/T2 về Hongdae, Ga Seoul, Myeongdong, Gangnam bằng AREX, xe buýt Limousine và Taxi."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/korea-ktx-srt-bus-calculator",
+    "lang": "vi",
+    "title": "So Sánh Vé KTX · SRT · Xe Buýt Cao Tốc Hàn Quốc (6 Thành Phố 2026) | FRUITS BASKET",
+    "summary": "So sánh giá vé và thời gian 2026 từ Seoul đi Busan, Gangneung, Gyeongju, Jeonju, Daegu và Yeosu với mức giá giảm tích hợp KTX–SRT tháng 9/2026."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/korean-clothing-size-converter",
+    "lang": "vi",
+    "title": "Quy Đổi Size Quần Áo (44–88), Giày (mm) & Nhẫn KS Hàn Quốc | FRUITS BASKET",
+    "summary": "Đổi nhanh size quần áo nữ Hàn Quốc 44/55/66/77/Free Size, size giày 220–290mm và size nhẫn KS sang US/UK/EU khi mua sắm tại Seoul."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/oliveyoung-shopping-guide",
+    "lang": "vi",
+    "title": "Kinh Nghiệm Mua Olive Young 2026: Top 6 Set 1+1 & Hoàn Thuế Ngay | FRUITS BASKET",
+    "summary": "Hướng dẫn mua sắm Olive Young Hàn Quốc 2026: 6 set 1+1 đáng mua nhất kèm máy tính hoàn thuế VAT trực tiếp tại quầy và cửa hàng flagship Seongsu."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/seoul-popup-stores",
+    "lang": "vi",
+    "title": "Săn Pop-up Store Seoul 2026: Seongsu, The Hyundai Seoul & Hannam | FRUITS BASKET",
+    "summary": "Kinh nghiệm đi Pop-up Store tại Seongsu, The Hyundai Seoul B2 và Hannam-dong năm 2026 không cần số điện thoại Hàn, tránh xếp hàng 2 tiếng."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/where-korean-20s-hang-out",
+    "lang": "vi",
+    "title": "Top 3 Khu Vực Giới Trẻ Hàn 20s Thật Sự Đi Chơi Ở Seoul (2026) | FRUITS BASKET",
+    "summary": "Bỏ qua lối mòn du lịch: 3 khu vực giới trẻ Seoul 20s thực sự tụ tập cuối tuần năm 2026 gồm Seongsu, Yeonnam/Mangwon và Euljiro."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/korean-couple-date-courses",
+    "lang": "vi",
+    "title": "4 Lịch Trình Hẹn Hò Kiểu Hàn Tại Seoul (14:00–21:00) | FRUITS BASKET",
+    "summary": "4 lịch trình đi bộ hẹn hò buổi chiều đến tối cho cặp đôi tại Seochon, Seongsu, Yeonnam và Hannam kèm máy tính chia ngân sách 2 người."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/hangang-picnic-guide",
+    "lang": "vi",
+    "title": "Cẩm Nang Picnic Sông Hàn 2026: Thuê Thảm, Mì Gói & 4 Công Viên | FRUITS BASKET",
+    "summary": "So sánh 4 công viên sông Hàn đẹp nhất (Yeouido, Banpo, Ttukseom, Mangwon), giá thuê set picnic, cách nấu mì tự động và giờ phun nước cầu Banpo."
+  },
+  {
+    "url": "https://fruitsbasket.kr/vi/korean-head-spa-guide",
+    "lang": "vi",
+    "title": "Cẩm Nang Head Spa 15 Bước Hàn Quốc (Giá 2026 & Cách Đặt) | FRUITS BASKET",
+    "summary": "Bảng giá thực tế 2026 cho dịch vụ gội đầu dưỡng sinh & chăm sóc da đầu 15 bước tại Seoul (₩70,000–₩180,000) cùng mẹo đặt lịch trước."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id",
+    "lang": "id",
+    "title": "Kalkulator Wisata & Panduan Lokal Korea 2026 (10 Panduan) | FRUITS BASKET",
+    "summary": "Kalkulator wisata Korea 2026 (Climate Card, Bandara Incheon, KTX/SRT/Bus, Konversi Ukuran Korea) serta panduan lokal Olive Young, Pop-up Seongsu, Piknik Hangang, dan Head Spa."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/seoul-climate-card-calculator",
+    "lang": "id",
+    "title": "Kalkulator Climate Card vs T-money Seoul (Tarif Resmi 2026) | FRUITS BASKET",
+    "summary": "Hitung apakah Climate Card 1/2/3/5/7 hari lebih hemat daripada T-money di Seoul tahun 2026. Termasuk turun gratis di Bandara Incheon dan info pass 30 hari."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/incheon-airport-to-seoul-calculator",
+    "lang": "id",
+    "title": "Kalkulator Bandara Incheon (T1/T2) ke Seoul (Tarif 2026) | FRUITS BASKET",
+    "summary": "Bandingkan biaya dan waktu tempuh 2026 dari Bandara Incheon T1/T2 ke Hongdae, Seoul Station, Myeongdong, dan Gangnam via AREX, Bus Limousine, dan Taksi."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/korea-ktx-srt-bus-calculator",
+    "lang": "id",
+    "title": "Perbandingan Tarif KTX · SRT · Bus Ekspres Korea (6 Kota 2026) | FRUITS BASKET",
+    "summary": "Bandingkan harga tiket 2026 KTX, SRT, dan Bus Ekspres dari Seoul ke Busan, Gangneung, Gyeongju, Jeonju, Daegu, dan Yeosu lengkap dengan opsi PP."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/korean-clothing-size-converter",
+    "lang": "id",
+    "title": "Konverter Ukuran Baju (44–88), Sepatu (mm) & Cincin KS Korea | FRUITS BASKET",
+    "summary": "Konversi cepat ukuran baju wanita Korea 44/55/66/77/Free Size, sepatu 220–290mm, dan cincin standar KS ke ukuran US, UK, dan EU."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/oliveyoung-shopping-guide",
+    "lang": "id",
+    "title": "Panduan Belanja Olive Young 2026: Paket 1+1 & Kalkulator Tax-Free | FRUITS BASKET",
+    "summary": "6 rekomendasi set 1+1 Olive Young Korea paling untung tahun 2026 lengkap dengan kalkulator potongan pajak langsung di kasir dan tips cabang flagship."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/seoul-popup-stores",
+    "lang": "id",
+    "title": "Panduan Pop-Up Store Seoul 2026: Seongsu, The Hyundai Seoul & Hannam | FRUITS BASKET",
+    "summary": "Cara masuk pop-up store Seongsu, The Hyundai Seoul B2, dan Hannam tahun 2026 tanpa nomor HP Korea serta jam sepi agar bebas antre panjang."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/where-korean-20s-hang-out",
+    "lang": "id",
+    "title": "Top 3 Area Nongkrong Anak Muda Korea 20-an di Seoul (2026) | FRUITS BASKET",
+    "summary": "Lewati jebakan turis: kenali 3 kawasan favorit anak muda Korea usia 20-an di Seoul tahun 2026—Seongsu, Yeonnam/Mangwon, dan Euljiro."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/korean-couple-date-courses",
+    "lang": "id",
+    "title": "4 Rute Kencan Pasangan ala Korea di Seoul (14:00–21:00) | FRUITS BASKET",
+    "summary": "Ikuti 4 itinerary kencan sore hingga malam pasangan lokal Seoul di Seochon, Seongsu, Yeonnam, dan Hannam lengkap dengan kalkulator patungan."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/hangang-picnic-guide",
+    "lang": "id",
+    "title": "Panduan Piknik Sungai Han 2026: Sewa Tikar, Ramyeon & 4 Taman | FRUITS BASKET",
+    "summary": "Bandingkan 4 Taman Sungai Han terbaik (Yeouido, Banpo, Ttukseom, Mangwon), harga sewa paket piknik, mesin masak ramyeon, dan jadwal air mancur Banpo."
+  },
+  {
+    "url": "https://fruitsbasket.kr/id/korean-head-spa-guide",
+    "lang": "id",
+    "title": "Panduan Head Spa 15 Tahap Korea (Harga 2026 & Tips Booking) | FRUITS BASKET",
+    "summary": "Kisaran harga wajar 2026 untuk Korean Head Spa 15 tahap di Seoul (₩70.000–₩180.000), detail perawatan kulit kepala, dan cara reservasi turis asing."
+  }
+]
