@@ -1059,7 +1059,6 @@ function renderBannerGridHtml() {
               </span>
               <div class="svc-title-wrap">
                 <strong class="svc-name">${svc.nameKo}</strong>
-                <span class="svc-meta">${svc.domain} · ${svc.catLabel}</span>
               </div>
               <span class="svc-arrow" aria-hidden="true">
                 ${renderLucideSvg(ARROW_UP_RIGHT_INNER, 16)}

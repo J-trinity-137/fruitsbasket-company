@@ -456,45 +456,34 @@ input:focus-visible {
 
 .svc-card {
   height: 100%;
-  padding: 18px;
-  border-radius: 14px;
+  padding: 15px 16px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   transition: border-color var(--t-base) ease, background-color var(--t-base) ease;
-}
-
-.svc-card:hover {
-  border-color: var(--ink);
-  background: var(--surface);
 }
 
 .svc-card-head {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
 .svc-icon-box {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--soft-icon);
-  border: 1px solid var(--line);
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--soft);
+  border: 0;
   color: var(--cat-ink, var(--ink));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--t-base) ease, color var(--t-base) ease, border-color var(--t-base) ease;
-}
-
-.svc-card:hover .svc-icon-box {
-  background: var(--cat-ink, var(--ink));
-  border-color: var(--cat-ink, var(--ink));
-  color: var(--surface);
+  transition: background-color var(--t-base) ease, color var(--t-base) ease;
 }
 
 .svc-title-wrap {
@@ -506,7 +495,7 @@ input:focus-visible {
 }
 
 .svc-name {
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -515,32 +504,37 @@ input:focus-visible {
 }
 
 .svc-meta {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--subtle);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: none;
 }
 
 .svc-arrow {
-  flex: 0 0 16px;
+  flex: 0 0 15px;
   color: var(--subtle);
-  margin-top: 2px;
   transition: color var(--t-fast) ease, transform var(--t-fast) ease;
 }
 
-.svc-card:hover .svc-arrow {
-  color: var(--ink);
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .svc-card:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  .svc-card:hover .svc-icon-box {
+    background: var(--cat-ink, var(--ink));
+    color: var(--surface);
+  }
+
+  .svc-card:hover .svc-arrow {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+  }
 }
 
 .svc-desc {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 400;
-  line-height: 1.55;
-  color: var(--ink-sub);
+  line-height: 1.5;
+  color: var(--muted);
   word-break: keep-all;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1607,5 +1601,47 @@ input:focus-visible {
 
   .howto-card-desc {
     font-size: 12px;
+  }
+
+  /* Flat calm hairline list for 60 tools on mobile (zero box-in-box clutter) */
+  .live-services .section-head {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .live-services .section-head h2 {
+    font-size: 17px;
+  }
+
+  .live-services .section-head p {
+    display: none;
+  }
+
+  .svc-grid {
+    gap: 0 !important;
+    border-top: 1px solid var(--line);
+  }
+
+  .svc-card {
+    padding: 13px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    gap: 4px;
+  }
+
+  .svc-icon-box {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .svc-name {
+    font-size: 14px;
+  }
+
+  .svc-desc {
+    font-size: 12px;
+    padding-left: 42px;
   }
 }
