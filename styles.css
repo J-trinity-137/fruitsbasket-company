@@ -1446,3 +1446,166 @@ input:focus-visible {
   color: var(--muted);
   word-break: keep-all;
 }
+
+/* Mobile Calm & Compact Hub Layout (< 640px) */
+@media (max-width: 640px) {
+  .site-header {
+    min-height: 48px;
+    width: calc(100% - 28px);
+  }
+
+  .wordmark {
+    min-height: 36px;
+  }
+
+  .wordmark img {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+
+  .wordmark-ko,
+  .wordmark span {
+    font-size: 15px;
+  }
+
+  .header-nav {
+    gap: 12px;
+  }
+
+  .header-nav a {
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  .hero-section,
+  .hero-section--omni {
+    padding: 18px 0 16px;
+  }
+
+  .hero-omni-kicker {
+    display: none;
+  }
+
+  .hero-section h1,
+  .hero-section--omni h1 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    margin-bottom: 10px;
+  }
+
+  .hero-br {
+    display: inline;
+  }
+
+  .search-shell {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .search-box {
+    min-height: 40px;
+    border-radius: 8px;
+    padding: 0 10px;
+  }
+
+  .search-input {
+    height: 38px;
+    font-size: 13.5px;
+  }
+
+  .quick-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 10px;
+    padding-bottom: 2px;
+  }
+
+  .quick-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-links a,
+  .quick-links-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  /* Compress giant 2x3 category icon boxes into 1 sleek horizontal tab strip on mobile */
+  .omni-cat-tiles {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-top: 12px;
+    padding-bottom: 2px;
+  }
+
+  .omni-cat-tiles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .omni-tile.cat-chip {
+    flex: 0 0 auto;
+    flex-direction: row;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .omni-tile.cat-chip--active {
+    padding: 0 12px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .omni-tile.cat-chip--active .omni-tile-name,
+  .omni-tile.cat-chip--active .omni-tile-count {
+    color: #fff;
+  }
+
+  .omni-tile-icon {
+    display: none;
+  }
+
+  .omni-tile-name {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .omni-tile-count {
+    font-size: 11px;
+    opacity: 0.78;
+  }
+
+  .howto-feature-sec {
+    padding: 18px 0;
+  }
+
+  .howto-feature-head h2 {
+    font-size: 17px;
+  }
+
+  .howto-card {
+    padding: 12px 14px;
+    gap: 5px;
+  }
+
+  .howto-card-title {
+    font-size: 13.5px;
+  }
+
+  .howto-card-desc {
+    font-size: 12px;
+  }
+}

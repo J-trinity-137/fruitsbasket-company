@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261203v3">
+  <link rel="stylesheet" href="/styles.css?v=20261203v35">
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
       <title>후르츠 바스켓 · FRUITS BASKET — 무료 계산기 · 입시 · 사주 · 토정비결 · 타로 58종 허브</title>
@@ -58,7 +58,7 @@
           <span class="hero-omni-kicker">후르츠 바스켓 무료 웹·모바일 유틸리티 플랫폼</span>
           <h1 id="company-title">
             일상의 모든 계산과 조회,<br class="hero-br">
-            <span class="hero-omni-accent">58개의 무료 도구</span>로 한 번에
+            <span class="hero-omni-accent">58개의 무료 도구</span>로 한&nbsp;번에
           </h1>
         </div>
         <div class="search-shell">
@@ -1465,12 +1465,14 @@
       var resetBtn = document.getElementById('svc-empty-reset');
       var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
       var items = Array.prototype.slice.call(document.querySelectorAll('.svc-card-item'));
+      var howtoSec = document.querySelector('.howto-feature-sec');
       var activeCat = 'all';
 
       function applyFilter() {
         var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
         if (clearBtn) clearBtn.hidden = q.length === 0;
         if (kbdHint) kbdHint.hidden = q.length > 0;
+        if (howtoSec) howtoSec.hidden = q.length > 0 || activeCat !== 'all';
 
         var visible = 0;
         for (var i = 0; i < items.length; i++) {
@@ -1485,6 +1487,22 @@
 
         if (countLabel) countLabel.textContent = '총 ' + visible + '개';
         if (emptyBox) emptyBox.hidden = visible > 0;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && searchInput.value.trim().length > 0) {
+            for (var i = 0; i < items.length; i++) {
+              if (!items[i].hidden) {
+                var a = items[i].querySelector('a[href]');
+                if (a) {
+                  window.location.href = a.getAttribute('href');
+                }
+                break;
+              }
+            }
+          }
+        });
       }
 
       for (var c = 0; c < chips.length; c++) {
