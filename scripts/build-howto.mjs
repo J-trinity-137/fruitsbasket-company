@@ -116,6 +116,107 @@ function renderToolCard(tool, prefixId) {
       </div>`;
   }
 
+  if (tool.kind === 'climate') {
+    const isKo = tool.lang === 'ko';
+    return `
+      <div class="tool-card" data-tool="climate">
+        <div class="tool-head">
+          <span class="tool-title">${isKo ? '기후동행카드 vs 티머니 손익 계산기' : 'Climate Card vs T-money'}</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-cl-days">${isKo ? '단기권 기간 선택' : 'Short-Term Pass Duration'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-cl-days" data-cl-days>
+              <option value="1">${isKo ? '1일권 · 5,000원' : '1-Day Pass · ₩5,000'}</option>
+              <option value="2">${isKo ? '2일권 · 8,000원' : '2-Day Pass · ₩8,000'}</option>
+              <option value="3" selected>${isKo ? '3일권 · 10,000원' : '3-Day Pass · ₩10,000'}</option>
+              <option value="5">${isKo ? '5일권 · 15,000원' : '5-Day Pass · ₩15,000'}</option>
+              <option value="7">${isKo ? '7일권 · 20,000원' : '7-Day Pass · ₩20,000'}</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-cl-rides">${isKo ? '하루 평균 지하철·버스 탑승 횟수' : 'Seoul Subway / Bus Rides per Day'}</label>
+          <div class="tool-input-row">
+            <input id="${prefixId}-cl-rides" type="number" min="1" max="15" value="4" data-cl-rides />
+            <span class="tool-unit">${isKo ? '회/일' : 'rides/day'}</span>
+          </div>
+        </div>
+        <label class="tool-check">
+          <input type="checkbox" checked data-cl-airport />
+          <span>${isKo ? '출국 시 서울→인천공항 하차 포함 (+₩4,750 절감)' : 'Include Seoul → Incheon Airport drop-off (+₩4,750 saved)'}</span>
+        </label>
+        <label class="tool-check">
+          <input type="checkbox" checked data-cl-card />
+          <span>${isKo ? '실물 카드 신규 구매비 포함 (+₩3,000)' : 'Include new physical card fee (+₩3,000)'}</span>
+        </label>
+        <div class="tool-out">
+          <div class="tool-out-lbl" data-cl-verdict>${isKo ? '기후동행카드 3일권이 유리해요' : 'Climate Card 3-Day wins'}</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" data-cl-diff>+₩10,350</span>
+            <span class="cat-tag" data-cl-usd>≈ $7.50</span>
+          </div>
+          <div class="tool-out-sub" data-cl-sub>${isKo ? '기후동행 ₩13,000 vs 티머니 ₩23,350 (지하철 ₩1,550 기준)' : 'Climate ₩13,000 vs T-money ₩23,350 (₩1,550 base fare)'}</div>
+        </div>
+        <div class="tool-foot">${isKo ? '2026.9.30부로 30일권 종료 → 장기 거주자는 K-패스(모두의 카드) 이용 · 인천공항 출발 승차는 불가' : 'Note: Valid for drop-off AT Incheon Airport, NOT boarding FROM Incheon Airport. 30-day passes transitioned to K-Pass.'}</div>
+      </div>`;
+  }
+
+  if (tool.kind === 'airport') {
+    const isKo = tool.lang === 'ko';
+    return `
+      <div class="tool-card" data-tool="airport">
+        <div class="tool-head">
+          <span class="tool-title">${isKo ? '인천공항 → 서울 교통비 비교기' : 'ICN Airport → Seoul Cost'}</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-ap-term">${isKo ? '도착 터미널' : 'Arrival Terminal'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-ap-term" data-ap-term>
+              <option value="t1" selected>${isKo ? '인천공항 제1터미널 (T1)' : 'Incheon Terminal 1 (T1)'}</option>
+              <option value="t2">${isKo ? '인천공항 제2터미널 (T2)' : 'Incheon Terminal 2 (T2)'}</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-ap-dest">${isKo ? '서울 목적지' : 'Seoul Destination'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-ap-dest" data-ap-dest>
+              <option value="hongdae">${isKo ? '홍대입구 · 연남 · 신촌' : 'Hongdae · Yeonnam · Sinchon'}</option>
+              <option value="seoul" selected>${isKo ? '서울역 · 명동 · 을지로' : 'Seoul Station · Myeongdong'}</option>
+              <option value="gangnam">${isKo ? '강남 · 삼성 · 잠실' : 'Gangnam · Samseong · Jamsil'}</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-ap-ppl">${isKo ? '동행 인원 / 시간대' : 'Travelers / Arrival Time'}</label>
+          <div class="tool-input-row" style="gap:0;">
+            <select id="${prefixId}-ap-ppl" data-ap-ppl style="flex:1;">
+              <option value="1">${isKo ? '1명' : '1 person'}</option>
+              <option value="2" selected>${isKo ? '2명' : '2 people'}</option>
+              <option value="3">${isKo ? '3명' : '3 people'}</option>
+              <option value="4">${isKo ? '4명' : '4 people'}</option>
+            </select>
+            <select aria-label="${isKo ? '시간대 선택' : 'Arrival time'}" data-ap-night style="flex:1;border-left:1px solid var(--line);">
+              <option value="day" selected>${isKo ? '주간 (04~22시)' : 'Day (04–22h)'}</option>
+              <option value="night">${isKo ? '심야 (22~02시)' : 'Late Night'}</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="tool-out-lbl" data-ap-rec-lbl>${isKo ? '인원·목적지 기준 추천' : 'Best Pick for Your Group'}</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:20px;" data-ap-rec-title>AREX 일반 · ₩9,500</span>
+          </div>
+          <div class="tool-out-sub" data-ap-rec-sub>${isKo ? '1인 ₩4,750 · 약 59분 소요' : '₩4,750/person · ~59 min'}</div>
+          <div class="tool-cmp-list" data-ap-list></div>
+        </div>
+        <div class="tool-foot">${isKo ? '2026 공식 운임 기준 · 중형택시 예상액은 영종대교 통행료(₩3,200) 포함 추정치(교통량에 따라 ±15%)' : '2026 official fares. Taxi estimates include ₩3,200 Yeongjong Bridge toll (±15% by traffic).'}</div>
+      </div>`;
+  }
+
   // Budget / Split calculator (Hangang / 20s Hotspots / Couple Date)
   const isKo = tool.lang === 'ko';
   const defTotal = tool.defaultTotal ?? 110000;
@@ -305,6 +406,152 @@ const INTERACTIVE_SCRIPT = `<script>
     updateSize();
   });
 
+  // Seoul Climate Card vs T-money Break-Even Calculator (2026 official fares)
+  var CLIMATE_PRICES = { 1: 5000, 2: 8000, 3: 10000, 5: 15000, 7: 20000 };
+  document.querySelectorAll('[data-tool="climate"]').forEach(function(card){
+    var dEl = card.querySelector('[data-cl-days]');
+    var rEl = card.querySelector('[data-cl-rides]');
+    var aEl = card.querySelector('[data-cl-airport]');
+    var cEl = card.querySelector('[data-cl-card]');
+    var vEl = card.querySelector('[data-cl-verdict]');
+    var diffEl = card.querySelector('[data-cl-diff]');
+    var usdEl = card.querySelector('[data-cl-usd]');
+    var subEl = card.querySelector('[data-cl-sub]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateClimate(){
+      var days = parseInt(dEl.value, 10) || 3;
+      var ridesPerDay = Math.max(1, Math.min(15, parseInt(rEl.value, 10) || 4));
+      var passPrice = CLIMATE_PRICES[days] || 10000;
+      var cardFee = cEl.checked ? 3000 : 0;
+      var airportDrop = aEl.checked ? 4750 : 0;
+      var climateTotal = passPrice + cardFee;
+      var totalRides = days * ridesPerDay;
+      var tmoneyTotal = totalRides * 1550 + airportDrop;
+      var saved = tmoneyTotal - climateTotal;
+      var absSaved = Math.abs(saved);
+      if(saved > 0){
+        vEl.textContent = isKo ? ('기후동행카드 ' + days + '일권이 유리해요') : ('Climate Card ' + days + '-Day Pass wins');
+        diffEl.textContent = '+₩' + fmt(saved);
+      } else if(saved < 0){
+        vEl.textContent = isKo ? '일반 티머니 결제가 더 저렴해요' : 'Pay-per-ride T-money is cheaper';
+        diffEl.textContent = '-₩' + fmt(absSaved);
+      } else {
+        vEl.textContent = isKo ? '기후동행카드와 티머니 비용 동일' : 'Exact break-even point';
+        diffEl.textContent = '₩0';
+      }
+      usdEl.textContent = (saved >= 0 ? (isKo ? '절약 ≈ $' : 'Save ≈ $') : (isKo ? '차이 ≈ $' : 'Diff ≈ $')) + (absSaved / 1380).toFixed(2);
+      subEl.textContent = isKo
+        ? ('기후동행 ₩' + fmt(climateTotal) + ' vs 티머니 ₩' + fmt(tmoneyTotal) + ' (총 ' + totalRides + '회' + (airportDrop ? '+공항하차' : '') + ')')
+        : ('Climate ₩' + fmt(climateTotal) + ' vs T-money ₩' + fmt(tmoneyTotal) + ' (' + totalRides + ' rides' + (airportDrop ? ' + ICN drop-off' : '') + ')');
+    }
+    [dEl, rEl, aEl, cEl].forEach(function(el){
+      el.addEventListener('change', updateClimate);
+      el.addEventListener('input', updateClimate);
+    });
+    updateClimate();
+  });
+
+  // Incheon Airport (T1/T2) -> Seoul Cost & Time Comparison Calculator (2026 official fares)
+  var AP_DATA = {
+    t1: {
+      hongdae: { allStop: 4650, allMin: 52, express: 12550, expMin: 62, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 65, taxi: 58000, taxiMin: 55 },
+      seoul:   { allStop: 4750, allMin: 59, express: 11000, expMin: 43, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 70, taxi: 66000, taxiMin: 60 },
+      gangnam: { allStop: 5050, allMin: 82, express: 12550, expMin: 74, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 80, taxi: 78000, taxiMin: 70 }
+    },
+    t2: {
+      hongdae: { allStop: 5250, allMin: 59, express: 12550, expMin: 70, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 78, taxi: 64000, taxiMin: 62 },
+      seoul:   { allStop: 5350, allMin: 66, express: 11000, expMin: 51, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 85, taxi: 72000, taxiMin: 68 },
+      gangnam: { allStop: 5650, allMin: 89, express: 12550, expMin: 82, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 95, taxi: 84000, taxiMin: 78 }
+    }
+  };
+  document.querySelectorAll('[data-tool="airport"]').forEach(function(card){
+    var tEl = card.querySelector('[data-ap-term]');
+    var dEl = card.querySelector('[data-ap-dest]');
+    var pEl = card.querySelector('[data-ap-ppl]');
+    var nEl = card.querySelector('[data-ap-night]');
+    var lblEl = card.querySelector('[data-ap-rec-lbl]');
+    var titleEl = card.querySelector('[data-ap-rec-title]');
+    var subEl = card.querySelector('[data-ap-rec-sub]');
+    var listEl = card.querySelector('[data-ap-list]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateAirport(){
+      var term = tEl.value === 't2' ? 't2' : 't1';
+      var dest = AP_DATA[term][dEl.value] ? dEl.value : 'seoul';
+      var ppl = Math.max(1, Math.min(4, parseInt(pEl.value, 10) || 2));
+      var isNight = nEl.value === 'night';
+      var cfg = AP_DATA[term][dest];
+      var toll = 3200;
+      var taxiBase = cfg.taxi - toll;
+      var taxiTotal = isNight ? (Math.round((taxiBase * 1.3) / 1000) * 1000 + toll) : cfg.taxi;
+      var allStopTotal = cfg.allStop * ppl;
+      var expressTotal = cfg.express * ppl;
+      var limoTotal = cfg.limo * ppl;
+
+      var rows = [
+        {
+          id: 'allstop',
+          name: isKo ? 'AREX 일반열차' : 'AREX All-Stop Train',
+          meta: isNight ? (isKo ? '막차 ~23:30 주의 · ' + cfg.allMin + '분' : 'Last train ~23:30 · ' + cfg.allMin + ' min') : (isKo ? '교통카드 · 약 ' + cfg.allMin + '분' : 'T-money · ~' + cfg.allMin + ' min'),
+          total: allStopTotal,
+          per: cfg.allStop,
+          avail: !isNight
+        },
+        {
+          id: 'express',
+          name: isKo ? 'AREX 직통열차' : 'AREX Express Train',
+          meta: (isKo ? cfg.expNoteKo : cfg.expNoteEn) + ' · ~' + cfg.expMin + (isKo ? '분' : ' min'),
+          total: expressTotal,
+          per: cfg.express,
+          avail: !isNight
+        },
+        {
+          id: 'limo',
+          name: isKo ? '공항리무진 버스' : 'Airport Limousine Bus',
+          meta: isNight ? (isKo ? '심야 N버스(6000~6002) 확인 · ' + cfg.limoMin + '분' : 'Check N-night bus · ~' + cfg.limoMin + ' min') : (isKo ? '호텔 앞 직행 · 약 ' + cfg.limoMin + '분' : 'Hotel drop-off · ~' + cfg.limoMin + ' min'),
+          total: limoTotal,
+          per: cfg.limo,
+          avail: true
+        },
+        {
+          id: 'taxi',
+          name: isKo ? (isNight ? '중형택시 (심야할증)' : '중형택시 (1대)') : (isNight ? 'Standard Taxi (Night)' : 'Standard Taxi (1 car)'),
+          meta: (isKo ? '영종대교 ₩3,200 포함 · 약 ' : 'Incl. ₩3,200 toll · ~') + cfg.taxiMin + (isKo ? '분' : ' min'),
+          total: taxiTotal,
+          per: Math.round(taxiTotal / ppl),
+          avail: true
+        }
+      ];
+
+      var bestId = 'allstop';
+      if(isNight){
+        bestId = ppl >= 3 ? 'taxi' : 'limo';
+      } else if(ppl >= 3 && taxiTotal <= limoTotal + 18000){
+        bestId = 'taxi';
+      } else if(dest === 'gangnam' && ppl === 1){
+        bestId = 'limo';
+      } else {
+        bestId = 'allstop';
+      }
+      var best = rows.find(function(r){ return r.id === bestId; }) || rows[0];
+      lblEl.textContent = isNight
+        ? (isKo ? '심야 도착 추천 (AREX 막차 이후 기준)' : 'Best Late-Night Option')
+        : (ppl >= 3 ? (isKo ? ppl + '인 동행 가성비·편의 추천' : 'Best Value for ' + ppl + ' Travelers') : (isKo ? '최저가·효율 추천' : 'Best Value Option'));
+      titleEl.textContent = best.name + ' · ₩' + fmt(best.total);
+      subEl.textContent = isKo
+        ? ('1인당 ₩' + fmt(best.per) + ' (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta)
+        : ('₩' + fmt(best.per) + '/person (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta);
+
+      listEl.innerHTML = rows.map(function(r){
+        return '<div class="tool-cmp-row' + (r.id === bestId ? ' tool-cmp-row--best' : '') + '">'
+          + '<div><span class="tool-cmp-name">' + r.name + '</span><span class="tool-cmp-meta">' + r.meta + '</span></div>'
+          + '<div class="tool-cmp-val">₩' + fmt(r.total) + '<span class="tool-cmp-meta">' + (isKo ? '1인 ₩' : '₩') + fmt(r.per) + (isKo ? '' : '/ea') + '</span></div>'
+          + '</div>';
+      }).join('');
+    }
+    [tEl, dEl, pEl, nEl].forEach(function(el){ el.addEventListener('change', updateAirport); });
+    updateAirport();
+  });
+
   // Pop-Up Schedule Filter
   var filterRoot = document.querySelector('[data-popup-filter]');
   if(filterRoot){
@@ -431,22 +678,22 @@ function renderPageHtml(cfg) {
   const navItems = isKo
     ? [
         { href: '/howto/', label: '하우투 홈', key: 'hub' },
-        { href: '/howto/20s-seoul-hotspots/', label: '20대 핫플', key: 'hotspots' },
+        { href: '/howto/climate-card-calculator/', label: '기후동행카드', key: 'climate' },
+        { href: '/howto/incheon-airport-transport/', label: '인천공항 교통', key: 'airport' },
         { href: '/howto/seoul-popups/', label: '팝업 일정', key: 'popups' },
-        { href: '/howto/couple-date-courses/', label: '데이트 코스', key: 'couple' },
         { href: '/howto/oliveyoung-guide/', label: '올리브영', key: 'oliveyoung' },
-        { href: '/howto/head-spa-guide/', label: '헤드스파', key: 'headspa' },
         { href: '/howto/korea-size-converter/', label: '사이즈 변환', key: 'size' },
+        { href: '/howto/20s-seoul-hotspots/', label: '20대 핫플', key: 'hotspots' },
         { href: '/', label: '계산기', key: 'calc' },
       ]
     : [
         { href: '/seoul/', label: 'Seoul Home', key: 'hub' },
-        { href: '/seoul/where-korean-20s-hang-out/', label: '20s Spots', key: 'hotspots' },
+        { href: '/seoul/seoul-climate-card-calculator/', label: 'Climate Card', key: 'climate' },
+        { href: '/seoul/incheon-airport-to-seoul-calculator/', label: 'ICN Airport', key: 'airport' },
         { href: '/seoul/seoul-popup-stores/', label: 'Pop-Ups', key: 'popups' },
-        { href: '/seoul/korean-couple-date-courses/', label: 'Dates', key: 'couple' },
         { href: '/seoul/oliveyoung-shopping-guide/', label: 'Olive Young', key: 'oliveyoung' },
-        { href: '/seoul/korean-head-spa-guide/', label: 'Head Spa', key: 'headspa' },
         { href: '/seoul/korean-clothing-size-converter/', label: 'Size Chart', key: 'size' },
+        { href: '/seoul/where-korean-20s-hang-out/', label: '20s Spots', key: 'hotspots' },
       ];
 
   const navHtml = navItems
@@ -571,7 +818,7 @@ function renderPageHtml(cfg) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg" />
-  <link rel="stylesheet" href="/howto.css?v=20261203v3" />${hreflangTags}
+  <link rel="stylesheet" href="/howto.css?v=20261203v4" />${hreflangTags}
   <meta name="google-adsense-account" content="${FRUITS_BASKET_ADSENSE_CLIENT}" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${FRUITS_BASKET_ADSENSE_CLIENT}" crossorigin="anonymous"></script>
 </head>
@@ -912,10 +1159,30 @@ const PAGES = [
 
       <div class="sec-head" style="margin-top:8px;">
         <span class="sec-num">01</span>
-        <h2 class="sec-title">서울 로컬 하우투 · 쇼핑 · 뷰티 가이드 7선</h2>
+        <h2 class="sec-title">서울 로컬 하우투 · 교통 계산기 · 쇼핑 가이드 9선</h2>
       </div>
 
       <div class="hub-grid">
+        <a class="hub-card" href="/howto/climate-card-calculator/">
+          <div class="hub-card-top">
+            <span class="olive-tag">교통 손익 계산기</span>
+            <span class="cat-tag">기후동행 단기권 · K-패스</span>
+          </div>
+          <h3 class="hub-card-title">서울 기후동행카드 단기권 vs 티머니 손익 계산기 (2026 최신)</h3>
+          <p class="hub-card-desc">1·2·3·5·7일권 가격과 서울 지하철 기본요금 1,550원 기준 손익분기 횟수, 출국길 인천공항 무료 하차 트릭, 30일권 종료 후 K-패스 전환 안내를 한 번에 계산합니다.</p>
+          <div class="hub-card-foot"><span>실시간 손익 계산기 내장 · 4분 읽기</span><span class="hub-card-arrow">계산기 열기 →</span></div>
+        </a>
+
+        <a class="hub-card" href="/howto/incheon-airport-transport/">
+          <div class="hub-card-top">
+            <span class="olive-tag">공항 교통 비교기</span>
+            <span class="cat-tag">AREX · 리무진 · 택시</span>
+          </div>
+          <h3 class="hub-card-title">인천공항 → 서울역·홍대·강남 교통비 비교 계산기 (T1/T2)</h3>
+          <p class="hub-card-desc">터미널(T1/T2)·목적지·동행 인원·심야 시간대만 고르면 AREX 일반/직통, 공항리무진(17,000원), 택시(영종대교 3,200원 포함) 총액과 1인당 비용을 즉시 비교합니다.</p>
+          <div class="hub-card-foot"><span>인원별 비교 계산기 내장 · 4분 읽기</span><span class="hub-card-arrow">비교기 열기 →</span></div>
+        </a>
+
         <a class="hub-card" href="/howto/20s-seoul-hotspots/">
           <div class="hub-card-top">
             <span class="olive-tag">20대 로컬 루틴</span>
@@ -1585,10 +1852,30 @@ const PAGES = [
 
       <div class="sec-head" style="margin-top:8px;">
         <span class="sec-num">01</span>
-        <h2 class="sec-title">Essential Seoul Local Playbooks</h2>
+        <h2 class="sec-title">Essential Seoul Transit Calculators &amp; Local Playbooks (9)</h2>
       </div>
 
       <div class="hub-grid">
+        <a class="hub-card" href="/seoul/seoul-climate-card-calculator/">
+          <div class="hub-card-top">
+            <span class="olive-tag">Transit Calculator</span>
+            <span class="cat-tag">1–7 Day Pass · T-money</span>
+          </div>
+          <h3 class="hub-card-title">Seoul Climate Card vs T-money Break-Even Calculator (2026 Fares)</h3>
+          <p class="hub-card-desc">Check instantly whether a 1, 2, 3, 5, or 7-day Climate Card beats pay-per-ride T-money (₩1,550 base) — including the free Seoul-to-Incheon Airport drop-off trick.</p>
+          <div class="hub-card-foot"><span>Live Break-Even Calculator · 4 min</span><span class="hub-card-arrow">Open calculator →</span></div>
+        </a>
+
+        <a class="hub-card" href="/seoul/incheon-airport-to-seoul-calculator/">
+          <div class="hub-card-top">
+            <span class="olive-tag">Airport Calculator</span>
+            <span class="cat-tag">AREX · Bus · Taxi</span>
+          </div>
+          <h3 class="hub-card-title">Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Bus vs Taxi</h3>
+          <p class="hub-card-desc">Pick Terminal 1/2, destination (Hongdae, Myeongdong, Gangnam), group size, and arrival hour to compare total and per-person KRW/USD fares across all 4 routes.</p>
+          <div class="hub-card-foot"><span>Live Group Cost Tool · 4 min</span><span class="hub-card-arrow">Compare routes →</span></div>
+        </a>
+
         <a class="hub-card" href="/seoul/where-korean-20s-hang-out/">
           <div class="hub-card-top">
             <span class="olive-tag">20s Local Routine</span>
@@ -3166,6 +3453,519 @@ const PAGES = [
       )}
     `,
   },
+
+  /* ======================= 17. KO CLIMATE CARD CALCULATOR ======================= */
+  {
+    lang: 'ko',
+    navKey: 'climate',
+    route: 'howto/climate-card-calculator',
+    koRoute: 'howto/climate-card-calculator',
+    enRoute: 'seoul/seoul-climate-card-calculator',
+    crumb: '기후동행카드 손익 계산기',
+    kicker: 'SEOUL TRANSIT · 2026 OFFICIAL FARES',
+    h1: '서울 기후동행카드 단기권 vs 티머니 · K-패스 손익 계산기 (2026 최신 요금)',
+    lead: '2026년 9월 30일부로 기후동행카드 30일 정기권은 종료되어 K-패스(모두의 카드) 체계로 통합되었고, 현재는 여행객·단기 방문객용 1·2·3·5·7일 단기권만 운영 중입니다. 서울 지하철 기본요금 1,550원 기준 본전 횟수와 출국길 인천공항 무료 하차 트릭까지 한 번에 계산해 드립니다.',
+    readTime: '4분 읽기',
+    title: '서울 기후동행카드 단기권 vs 티머니 손익 계산기 (2026 지하철 1,550원 · 인천공항 하차 기준)',
+    description:
+      '서울 기후동행카드 단기권(1·2·3·5·7일권)과 일반 티머니(1,550원) 손익분기 계산기. 2026년 30일권 종료 후 K-패스 전환 기준, 인천공항 하차 무료·승차 불가 규정과 이용 불가 노선까지 한눈에 정리했습니다.',
+    tool: { kind: 'climate', lang: 'ko' },
+    toc: [
+      { id: 'sec-tldr', label: '30초 핵심 요약' },
+      { id: 'sec-table', label: '단기권 5종 본전 횟수표' },
+      { id: 'sec-rules', label: '가능·불가 노선 & 인천공항 규칙' },
+      { id: 'sec-kpass', label: '30일권 종료 → K-패스 전환' },
+      { id: 'sec-faq', label: '자주 묻는 질문' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30초 핵심 요약 (2026 최신 기준)',
+        [
+          {
+            lead: '단기권(1·2·3·5·7일)만 현행 유지:',
+            body: '1일 ₩5,000 · 2일 ₩8,000 · 3일 ₩10,000 · 5일 ₩15,000 · 7일 ₩20,000 (실물 카드 첫 구매 시 ₩3,000 별도).',
+          },
+          {
+            lead: '출국길 인천공항 하차가 핵심 치트키:',
+            body: '서울역·홍대입구 등에서 타고 인천공항 T1·T2에 내리는 것(하차)은 추가요금 0원(₩4,750~₩5,350 절약). 반대로 인천공항에서 승차(입국길)는 불가합니다.',
+          },
+          {
+            lead: '30일 정기권은 2026.9.30 운영 종료:',
+            body: '한 달 이상 출퇴근하는 서울 시민은 K-패스(모두의 카드·기후동행패스) 환급 체계를 이용해야 합니다.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-table">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">기후동행카드 단기권 5종 가격 &amp; 본전 탑승 횟수표</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>권종</th>
+              <th class="num-col">충전 요금</th>
+              <th class="num-col">카드비 포함 (신규)</th>
+              <th class="num-col">본전 횟수 (재충전)</th>
+              <th class="num-col">본전 횟수 (신규 구매)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1일권</strong></td><td class="num-col">₩5,000</td><td class="num-col">₩8,000</td><td class="num-col">4회 (하루 4회)</td><td class="num-col">6회 (하루 6회)</td></tr>
+            <tr><td><strong>2일권</strong></td><td class="num-col">₩8,000</td><td class="num-col">₩11,000</td><td class="num-col">6회 (일 3회)</td><td class="num-col">8회 (일 4회)</td></tr>
+            <tr><td><strong>3일권</strong></td><td class="num-col">₩10,000</td><td class="num-col">₩13,000</td><td class="num-col">7회 (일 2.4회)</td><td class="num-col">9회 (일 3회)</td></tr>
+            <tr><td><strong>5일권</strong></td><td class="num-col">₩15,000</td><td class="num-col">₩18,000</td><td class="num-col">10회 (일 2회)</td><td class="num-col">12회 (일 2.4회)</td></tr>
+            <tr><td><strong>7일권</strong></td><td class="num-col">₩20,000</td><td class="num-col">₩23,000</td><td class="num-col">13회 (일 1.9회)</td><td class="num-col">15회 (일 2.2회)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ht-lead" style="font-size:13.5px;margin-top:-6px;">※ 수도권 지하철 기본요금 ₩1,550(서울 시내버스 ₩1,500) 기준. 출국 날 서울 시내에서 공항철도 일반열차를 타고 인천공항에 하차하면 ₩4,750~₩5,350(지하철 약 3회분)이 추가로 절약되어 3일권 이상은 거의 무조건 이득입니다.</p>
+
+      <div class="sec-head" id="sec-rules">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">이용 가능 vs 절대 불가 노선 체크</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>이용 가능 여부</th>
+              <th>주의할 실수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>서울 지하철 1~9호선 · 경의중앙 · 수인분당 · 우이신설</strong></td><td><span class="status-tag status-tag--olive">무제한 가능</span></td><td>서울 시내 구간 승·하차 기준 (시외 하차 시 역무원 정산)</td></tr>
+            <tr><td><strong>서울 시내버스(파랑·초록) · 마을버스</strong></td><td><span class="status-tag status-tag--olive">무제한 가능</span></td><td>심야 올빼미버스(N버스) 포함 · 경기/인천 번호 버스 제외</td></tr>
+            <tr><td><strong>공항철도 (서울 → 인천공항 T1/T2 하차)</strong></td><td><span class="status-tag status-tag--olive">하차만 무료</span></td><td>인천공항역에서 <strong>승차(입국길)는 불가</strong></td></tr>
+            <tr><td><strong>신분당선 · GTX-A · 빨간 광역버스 · 공항리무진</strong></td><td><span class="status-tag status-tag--ink">이용 불가</span></td><td>별도 교통카드(티머니/신용카드)로 결제 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-kpass">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">30일 정기권 종료 후 장기 출퇴근자 선택법 (K-패스)</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">월 15회 이상 출퇴근 · 서울/수도권 거주자라면</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>기후동행카드 30일권 종료(2026.9.30)</strong>: 기존 선·후불 30일 무제한권(62,000원/청년 55,000원)은 K-패스(모두의 카드·기후동행패스) 체계로 일원화되었습니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>K-패스 장점</strong>: 신분당선·GTX-A·경기 광역버스까지 전국 모든 대중교통이 포함되며, 월 15회 이상 이용 시 이용 금액의 일정 비율(일반 20%·청년 30%·저소득층 53%·다자녀 30~50%)을 환급받습니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>단기 서울 방문(출장·여행)</strong>: 1~7일 머물며 하루 3회 이상 이동할 때는 여전히 기후동행카드 단기권이 가장 단순하고 저렴합니다.</span></li>
+        </ul>
+      </div>
+
+      ${renderFaqHtml(
+        [
+          {
+            question: '기후동행카드 단기권은 어디서 사서 충전하나요?',
+            answer: '서울 지하철 1~8호선 고객안전실, 서울관광플라자, 주요 역사 인근 편의점(GS25·CU·세븐일레븐·이마트24)에서 실물 카드(₩3,000)를 구매한 뒤, 지하철역 무인충전기에서 현금 또는 카드로 원하는 단기권(1·2·3·5·7일)을 충전하면 됩니다. 안드로이드(NFC) 폰은 모바일 티머니 앱에서 카드비 없이 발급 가능합니다.',
+          },
+          {
+            question: '단기권에 따릉이(공공자전거)도 포함되어 있나요?',
+            answer: '아니요. 1·2·3·5·7일 단기권에는 따릉이 및 한강버스 이용 기능이 포함되어 있지 않습니다. 따릉이는 전용 앱에서 1시간권(₩1,000) 등을 별도 결제해야 합니다.',
+          },
+          {
+            question: '인천공항에 도착하자마자 기후동행카드로 공항철도를 탈 수 있나요?',
+            answer: '불가능합니다. 인천공항 제1·2터미널역에서는 기후동행카드 승차 태그가 막혀 있습니다. 입국 시에는 일반 티머니나 AREX 승차권으로 서울에 들어온 뒤 시내에서 단기권을 개시하고, 출국할 때 서울역·홍대입구에서 타서 인천공항역에 무료로 하차하는 방식이 정석입니다.',
+          },
+          {
+            question: '1일권 기준이 24시간인가요, 당일 자정까지인가요?',
+            answer: '충전 후 첫 승차일 기준 그날의 막차(자정~새벽 운행 종료)까지 1일로 계산됩니다. 예를 들어 밤 9시에 첫 태그를 해도 24시간 뒤가 아니라 그날 영업 종료 시점에 1일 차가 소진되므로, 첫날 오전에 개시하는 것이 가장 유리합니다.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 18. EN CLIMATE CARD CALCULATOR ======================= */
+  {
+    lang: 'en',
+    navKey: 'climate',
+    route: 'seoul/seoul-climate-card-calculator',
+    koRoute: 'howto/climate-card-calculator',
+    enRoute: 'seoul/seoul-climate-card-calculator',
+    crumb: 'Climate Card Calculator',
+    kicker: 'SEOUL TRANSIT · 2026 OFFICIAL FARES',
+    h1: 'Seoul Climate Card vs T-money Break-Even Calculator (2026 Fares & Airport Trick)',
+    lead: 'Is the Seoul Climate Card short-term pass (1, 2, 3, 5, or 7 days) actually cheaper than a regular T-money card? Enter your trip length and daily rides using official 2026 Seoul subway fares (₩1,550 base) — including the free Seoul-to-Incheon Airport drop-off rule.',
+    readTime: '4 min read',
+    title: 'Seoul Climate Card vs T-money Calculator (2026 Fares, Break-Even & Incheon Airport Rule)',
+    description:
+      'Interactive 2026 Seoul Climate Card short-term pass (1–7 day) vs T-money break-even calculator. Updated with ₩1,550 subway base fare, free Seoul-to-Incheon Airport drop-off rule, and excluded lines.',
+    tool: { kind: 'climate', lang: 'en' },
+    toc: [
+      { id: 'sec-tldr', label: '30-Second Summary' },
+      { id: 'sec-table', label: '1–7 Day Break-Even Table' },
+      { id: 'sec-rules', label: 'Valid vs Excluded Lines' },
+      { id: 'sec-phrases', label: 'Korean Cards for Staff' },
+      { id: 'sec-faq', label: 'FAQ' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30-Second Summary (Updated 2026 Official Rules)',
+        [
+          {
+            lead: 'Short-term tourist passes remain active:',
+            body: '1-Day ₩5,000 · 2-Day ₩8,000 · 3-Day ₩10,000 · 5-Day ₩15,000 · 7-Day ₩20,000 (plus ₩3,000 once for a new physical card).',
+          },
+          {
+            lead: 'The Airport Drop-Off Loophole:',
+            body: 'You CANNOT board at Incheon Airport with a Climate Card, but you CAN exit for free at Incheon Airport T1/T2 when boarding inside Seoul (saving ₩4,750–₩5,350 on departure day).',
+          },
+          {
+            lead: '30-day passes ended Sept 30, 2026:',
+            body: 'Long-term residents switched to the nationwide K-Pass rebate program, while short-term 1–7 day passes remain the simplest choice for Seoul trips.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-table">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Climate Card Short-Term Pass Break-Even Table (₩1,550 Base Fare)</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pass</th>
+              <th class="num-col">Pass Fee</th>
+              <th class="num-col">With New Card</th>
+              <th class="num-col">Break-Even (New Card)</th>
+              <th class="num-col">With ICN Drop-Off</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1-Day</strong></td><td class="num-col">₩5,000</td><td class="num-col">₩8,000</td><td class="num-col">6 rides (6/day)</td><td class="num-col">3 city rides + ICN</td></tr>
+            <tr><td><strong>2-Day</strong></td><td class="num-col">₩8,000</td><td class="num-col">₩11,000</td><td class="num-col">8 rides (4/day)</td><td class="num-col">5 city rides + ICN</td></tr>
+            <tr><td><strong>3-Day</strong></td><td class="num-col">₩10,000</td><td class="num-col">₩13,000</td><td class="num-col">9 rides (3/day)</td><td class="num-col">6 city rides + ICN</td></tr>
+            <tr><td><strong>5-Day</strong></td><td class="num-col">₩15,000</td><td class="num-col">₩18,000</td><td class="num-col">12 rides (2.4/day)</td><td class="num-col">9 city rides + ICN</td></tr>
+            <tr><td><strong>7-Day</strong></td><td class="num-col">₩20,000</td><td class="num-col">₩23,000</td><td class="num-col">15 rides (2.2/day)</td><td class="num-col">12 city rides + ICN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-rules">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Where the Climate Card Works — And Where It Doesn’t</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Transit Line</th>
+              <th>Covered?</th>
+              <th>What Travelers Need to Know</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Seoul Subway Lines 1–9, Gyeongui-Jungang, Suin-Bundang</strong></td><td><span class="status-tag status-tag--olive">Unlimited</span></td><td>Valid within Seoul city stations (plus Gimpo Airport)</td></tr>
+            <tr><td><strong>Seoul City Buses (Blue, Green, Night N-Bus, Maeul)</strong></td><td><span class="status-tag status-tag--olive">Unlimited</span></td><td>Seoul-licensed buses only — Gyeonggi/Incheon buses excluded</td></tr>
+            <tr><td><strong>AREX All-Stop (Seoul → Incheon Airport T1/T2)</strong></td><td><span class="status-tag status-tag--olive">Exit Only</span></td><td>Free exit at ICN on departure; <strong>boarding at ICN is blocked</strong></td></tr>
+            <tr><td><strong>Shinbundang Line, GTX-A, Red Express Buses, Airport Limousine</strong></td><td><span class="status-tag status-tag--ink">Excluded</span></td><td>Requires a separate T-money card or credit card</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Korean Phrase Cards for Convenience Stores &amp; Station Staff</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Buying a Climate Card at CU / GS25 / Subway Office',
+            kr: '기후동행카드 실물 카드 있나요?',
+            sub: 'Gihu-donghaeng kadeu silmul kadeu innayo? — “Do you have the physical Climate Card in stock?”',
+          },
+          {
+            label: 'Confirming Charging Kiosk for Short-Term Pass',
+            kr: '기후동행카드 단기권 충전기 어디 있나요?',
+            sub: 'Gihu-donghaeng kadeu dangigwon chungjeongi eodi innayo? — “Where is the kiosk to load a short-term Climate Card?”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'Does a 3-Day Climate Card last 72 hours from my first tap?',
+            answer: 'No. It counts calendar service days until the last train of each night, NOT 24-hour blocks. Activating a 3-day pass at 10 PM on Monday uses all of Day 1 by midnight — activate it the next morning instead.',
+          },
+          {
+            question: 'Can I pay with a foreign Visa/Mastercard to load the Climate Card?',
+            answer: 'Updated Seoul Metro ticket kiosks inside major subway stations (Lines 1–8) support both KRW cash and credit cards, though carrying ₩15,000–₩25,000 in cash avoids occasional foreign card reader hiccups.',
+          },
+          {
+            question: 'Should I buy a Climate Card or a regular T-money card on arrival at Incheon Airport?',
+            answer: 'You cannot board AREX at Incheon Airport with a Climate Card. Buy a single-journey ticket or use a regular T-money card from ICN into Seoul, then pick up and activate your Climate Card inside Seoul (and use it for your free exit back at Incheon Airport when departing).',
+          },
+          {
+            question: 'Is Seoul Bike (Ttareungi) included in the 1–7 day tourist Climate Card?',
+            answer: 'No. Short-term tourist passes cover Seoul subways and Seoul city buses only and exclude Ttareungi public bikes.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
+
+  /* ======================= 19. KO INCHEON AIRPORT TRANSPORT ======================= */
+  {
+    lang: 'ko',
+    navKey: 'airport',
+    route: 'howto/incheon-airport-transport',
+    koRoute: 'howto/incheon-airport-transport',
+    enRoute: 'seoul/incheon-airport-to-seoul-calculator',
+    crumb: '인천공항 → 서울 교통비 비교기',
+    kicker: 'INCHEON AIRPORT (ICN) · 2026 OFFICIAL FARES',
+    h1: '인천공항 → 서울역·홍대·강남 교통비 비교 계산기 (AREX 직통·일반 · 리무진 · 택시)',
+    lead: '인천공항 제1·2터미널에서 서울 시내로 나올 때 1명이면 공항철도 일반열차가 압도적으로 저렴하지만, 3~4명이 함께 움직이면 중형택시가 공항리무진(1인 17,000원)과 거의 비슷한 돈으로 호텔 문 앞까지 데려다 줍니다. 터미널·목적지·인원·심야 시간대별 실제 총비용과 소요시간을 바로 비교해 보세요.',
+    readTime: '4분 읽기',
+    title: '인천공항 → 서울 교통비 비교 계산기 (AREX 직통·일반 · 공항리무진 · 택시 2026 요금)',
+    description:
+      '인천공항 T1·T2에서 홍대·서울역·명동·강남까지 AREX 일반열차(4,650~5,350원), 직통열차(11,000원), 공항리무진(17,000원), 중형택시(영종대교 통행료 3,200원 포함) 인원별·심야별 총비용을 실시간 비교합니다.',
+    tool: { kind: 'airport', lang: 'ko' },
+    toc: [
+      { id: 'sec-tldr', label: '30초 핵심 요약' },
+      { id: 'sec-compare', label: '4대 교통수단 공식 요금표' },
+      { id: 'sec-dest', label: '목적지별(홍대·명동·강남) 최적 루트' },
+      { id: 'sec-night', label: '심야 도착(22~04시) 대처법' },
+      { id: 'sec-faq', label: '자주 묻는 질문' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30초 핵심 요약 (인원별 정답)',
+        [
+          {
+            lead: '1~2명 최저가 (AREX 일반열차):',
+            body: 'T1→홍대 ₩4,650 · T1→서울역 ₩4,750 (T2 +₩600). 직통열차(₩11,000)는 홍대입구에 정차하지 않으니 홍대행은 반드시 일반열차를 타세요.',
+          },
+          {
+            lead: '1~2명 + 큰 캐리어·호텔 직행:',
+            body: '공항리무진 6001·6015·6020 (성인 ₩17,000 · 어린이 ₩12,000). 계단 환승 없이 명동·강남 주요 호텔 앞 정류장에 바로 내립니다.',
+          },
+          {
+            lead: '3~4명 가족·친구 동행:',
+            body: '중형택시 1대(주간 홍대 ~₩58,000 · 명동 ~₩66,000, 영종대교 통행료 ₩3,200 포함)가 1인당 ₩15,000~₩22,000으로 리무진과 거의 같거나 오히려 저렴합니다.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-compare">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">인천공항 → 서울 4대 교통수단 2026 공식 요금·시간 비교</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>수단</th>
+              <th class="num-col">성인 1인 요금</th>
+              <th class="num-col">소요시간 (T1 기준)</th>
+              <th>핵심 장단점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AREX 일반열차</strong></td><td class="num-col">₩4,650~₩5,350</td><td class="num-col">52~59분</td><td>가장 저렴 · 홍대/디지털미디어시티/공덕/서울역 모두 정차</td></tr>
+            <tr><td><strong>AREX 직통열차</strong></td><td class="num-col">₩11,000</td><td class="num-col">43분 (서울역)</td><td>지정좌석·논스톱 · 서울역 도심공항 무료 · <strong>홍대 미정차</strong></td></tr>
+            <tr><td><strong>서울 공항리무진</strong></td><td class="num-col">₩17,000</td><td class="num-col">65~85분</td><td>6001(동대문)·6015(명동)·6020(강남) 호텔 앞 하차 · 짐 적재 편함</td></tr>
+            <tr><td><strong>일반 중형택시</strong></td><td class="num-col">~₩58,000~₩78,000 (1대)</td><td class="num-col">55~70분</td><td>영종대교 통행료 ₩3,200 포함 · 3~4인 분담 시 최강 가성비</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-dest">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">목적지별 실패 없는 선택 기준</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">지역별 현지인 추천 루트</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>홍대·연남·신촌</strong>: 무조건 <strong>AREX 일반열차</strong>(T1 52분·₩4,650 / T2 59분·₩5,250). 직통열차를 타면 서울역까지 갔다가 다시 거꾸로 돌아와야 해서 시간과 돈 모두 손해입니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>서울역·명동·을지로</strong>: 1명 짐이 가벼우면 AREX 직통(43분·₩11,000) 또는 일반(59분·₩4,750), 캐리어가 2개 이상이면 <strong>6015번 리무진</strong>(명동 직행 ₩17,000)이 훨씬 편합니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>강남·삼성·잠실</strong>: 지하철 환승(9호선 급행 등)은 짐 들고 계단 이동이 길어 1~2인은 <strong>공항리무진(6009·6020 등)</strong>, 3~4인은 <strong>택시</strong>(강남 주간 ~₩78,000, 1인 ~₩19,500)가 압도적으로 편합니다.</span></li>
+        </ul>
+      </div>
+
+      <div class="sec-head" id="sec-night">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">심야 도착(22:00~04:00) 할증 &amp; 심야버스 가이드</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>시간대</th>
+              <th class="num-col">서울 택시 심야할증</th>
+              <th>대안 교통수단</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>22:00 ~ 23:00</strong></td><td class="num-col">+20% (기본 ₩5,800)</td><td>AREX 일반열차 막차(약 23:30 전후) 탑승 가능</td></tr>
+            <tr><td><strong>23:00 ~ 02:00 (피크)</strong></td><td class="num-col">+40% (기본 ₩6,700)</td><td>심야 공항리무진 N6000(강남)·N6001(서울역)·N6002(강남/영등포) ₩17,000</td></tr>
+            <tr><td><strong>02:00 ~ 04:00</strong></td><td class="num-col">+20% (기본 ₩5,800)</td><td>심야 공항버스(티머니GO 사전예매 권장) 또는 카카오T/우버 택시</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${renderFaqHtml(
+        [
+          {
+            question: '인천공항 2터미널(T2)에서 출발하면 요금과 시간이 얼마나 더 걸리나요?',
+            answer: 'T2는 T1보다 안쪽에 있어 AREX 일반열차는 약 7분 더 걸리고 요금이 ₩600 추가됩니다(홍대 ₩5,250 · 서울역 ₩5,350). AREX 직통열차(₩11,000)와 공항리무진(₩17,000)은 T1·T2 요금이 동일하지만 리무진은 T1을 경유하는 노선이 있어 15~20분 더 여유를 잡아야 합니다.',
+          },
+          {
+            question: '택시 탈 때 영종대교 통행료는 승객이 따로 내나요?',
+            answer: '네, 인천공항고속도로 통행료는 승객 부담이며 미터기 요금에 합산됩니다. 2023년 말 인하 이후 영종대교(인천공항 영업소) 통행료는 ₩3,200, 인천대교는 ₩2,000으로 과거(₩6,600)보다 절반 이하로 줄었습니다.',
+          },
+          {
+            question: '공항리무진 표는 현장에서 카드 결제가 되나요?',
+            answer: 'T1은 승차장에서 티머니 교통카드 태그나 무인발권기 결제가 가능하며, T2는 지하 1층 교통센터 매표소/키오스크 또는 티머니GO 앱에서 사전 발권 후 탑승하는 것이 원칙입니다.',
+          },
+          {
+            question: '서울역 도심공항터미널 수하물 미리 부치려면 직통열차를 꼭 타야 하나요?',
+            answer: '네, 서울역 도심공항터미널(대한항공·아시아나·제주항공·티웨이·진에어 등 제휴 항공사 사전 체크인 및 출국심사)은 AREX 직통열차 승차권 소지자만 무료 이용할 수 있습니다.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 20. EN INCHEON AIRPORT TRANSPORT ======================= */
+  {
+    lang: 'en',
+    navKey: 'airport',
+    route: 'seoul/incheon-airport-to-seoul-calculator',
+    koRoute: 'howto/incheon-airport-transport',
+    enRoute: 'seoul/incheon-airport-to-seoul-calculator',
+    crumb: 'Incheon Airport to Seoul',
+    kicker: 'INCHEON AIRPORT (ICN) · 2026 OFFICIAL FARES',
+    h1: 'Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Limousine Bus vs Taxi',
+    lead: 'Should you take the AREX train, an Airport Limousine Bus, or a taxi from Incheon Airport (T1/T2) into Seoul? Select your terminal, neighborhood, group size, and arrival hour to compare exact 2026 total and per-person fares side by side.',
+    readTime: '4 min read',
+    title: 'Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Bus vs Taxi (2026 Fares)',
+    description:
+      'Compare 2026 official fares and travel times from Incheon Airport T1/T2 to Hongdae, Myeongdong/Seoul Station, and Gangnam across AREX All-Stop, AREX Express, Airport Limousine Bus (₩17,000), and Taxi.',
+    tool: { kind: 'airport', lang: 'en' },
+    toc: [
+      { id: 'sec-tldr', label: '30-Second Verdict' },
+      { id: 'sec-compare', label: '2026 Official Fare Table' },
+      { id: 'sec-dest', label: 'Best Route by Neighborhood' },
+      { id: 'sec-phrases', label: 'Korean Cards for Drivers' },
+      { id: 'sec-faq', label: 'FAQ' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30-Second Verdict (Pick by Group Size & Luggage)',
+        [
+          {
+            lead: '1–2 Travelers on a Budget (AREX All-Stop):',
+            body: 'T1→Hongdae ₩4,650 / T1→Seoul Stn ₩4,750. Never book AREX Express if your hotel is in Hongdae — Express skips Hongdae completely.',
+          },
+          {
+            lead: '1–2 Travelers with Heavy Suitcases:',
+            body: 'Airport Limousine Bus (₩17,000 adult / ₩12,000 child) gives plush recliner seats and direct drops outside Myeongdong & Gangnam hotels.',
+          },
+          {
+            lead: '3–4 Travelers Together:',
+            body: 'A Standard Taxi (~₩58,000–₩78,000 including the reduced ₩3,200 Yeongjong Bridge toll) splits to ₩15,000–₩22,000/person — matching the bus right to your hotel door.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-compare">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Incheon Airport → Seoul 2026 Official Fares &amp; Travel Times</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th class="num-col">2026 Fare</th>
+              <th class="num-col">Time (from T1)</th>
+              <th>Best For / Key Watch-Out</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AREX All-Stop</strong></td><td class="num-col">₩4,650–₩5,350 /ea</td><td class="num-col">52–59 min</td><td>Cheapest · Direct stop at Hongdae, Gongdeok, Seoul Stn (uses T-money)</td></tr>
+            <tr><td><strong>AREX Express</strong></td><td class="num-col">₩11,000 /ea</td><td class="num-col">43 min</td><td>Nonstop to Seoul Station only · Reserved seats · <strong>Skips Hongdae</strong></td></tr>
+            <tr><td><strong>Limousine Bus</strong></td><td class="num-col">₩17,000 /ea</td><td class="num-col">65–85 min</td><td>6015 (Myeongdong), 6001 (Dongdaemun), 6020 (Gangnam) · Zero subway stairs</td></tr>
+            <tr><td><strong>Standard Taxi</strong></td><td class="num-col">~₩58k–₩78k /car</td><td class="num-col">55–70 min</td><td>Includes ₩3,200 toll · Best value for 3–4 people · Late-night +20–40%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-dest">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Best Route by Seoul Neighborhood</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">Skip the Rookie Mistakes</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>Hongdae / Yeonnam</strong>: Always choose <strong>AREX All-Stop</strong> (52 min from T1, ₩4,650). Taking the Express train overshoots to Seoul Station and forces you to backtrack.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>Myeongdong / Euljiro / Seoul Station</strong>: Solo light travelers win with AREX Express (43 min, ₩11,000) or All-Stop (₩4,750). With 2+ suitcases, take <strong>Bus 6015</strong> straight to Myeongdong (₩17,000).</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>Gangnam / Jamsil</strong>: Subway transfers with luggage are long. Choose an <strong>Airport Limousine Bus</strong> (₩17,000) for 1–2 people, or split a <strong>Standard Taxi / Uber</strong> (~₩78,000 day) for 3–4 people.</span></li>
+        </ul>
+      </div>
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Korean Cards for Ticket Counters &amp; Taxi Drivers</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Asking for Airport Bus Ticket (Myeongdong / Hongdae / Gangnam)',
+            kr: '명동(6015번) 가는 공항리무진 표 두 장 주세요.',
+            sub: 'Myeongdong (6015-beon) ganeun gonghang-rimujin pyo du jang juseyo. — “Two Airport Limousine tickets to Myeongdong (Bus 6015), please.”',
+          },
+          {
+            label: 'Showing Taxi Driver Card Payment + Receipt',
+            kr: '카드 결제 가능할까요? 영수증 부탁드립니다.',
+            sub: 'Kadeu gyeolje ganeunghalkkayo? Yeongsujeung butakdeurimnida. — “Can I pay by card? Receipt please.”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'Does Uber work from Incheon Airport to Seoul?',
+            answer: 'Yes. The standard Uber app connects directly to licensed Seoul taxis (Uber Taxi) at Incheon Airport with upfront fare estimates and foreign card payment — no Korean phone number needed. Alternatively, use the official airport taxi stands outside the Arrivals hall (never follow unauthorized touts inside the terminal).',
+          },
+          {
+            question: 'What if my flight lands after midnight (00:00–04:00)?',
+            answer: 'AREX trains stop running around 23:30–23:50. After midnight, take a late-night N-series Airport Limousine Bus (N6000/N6001/N6002, ₩17,000) or a taxi (Seoul night surcharge is +40% from 23:00–02:00 and +20% from 02:00–04:00).',
+          },
+          {
+            question: 'How much extra is the highway toll for a taxi from Incheon Airport?',
+            answer: 'Highway tolls are paid by the passenger on top of the meter. Following government toll reductions, the Yeongjong Bridge (Incheon Airport Expressway) toll is only ₩3,200 (Incheon Bridge ₩2,000).',
+          },
+          {
+            question: 'Can 4 adults with 4 large suitcases fit in a standard Seoul taxi?',
+            answer: 'No — standard Korean mid-size sedans fit at most 3 passengers with 2–3 checked bags. For 4 adults with full luggage, book a Jumbo Taxi / Uber Black XL van (~₩95,000–₩120,000) or take the Airport Limousine Bus.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
 ];
 
 const routeManifest = [];
@@ -3175,6 +3975,9 @@ for (const page of PAGES) {
   const html = renderPageHtml(page);
   if (/<img\b/i.test(html)) {
     throw new Error(`Strict text-first guard failed: <img> found in ${page.route}`);
+  }
+  if (/>\s*undefined\s*</i.test(html) || /\bundefined undefined\b/i.test(html)) {
+    throw new Error(`Template render guard failed: literal "undefined" found in ${page.route}`);
   }
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
   routeManifest.push({

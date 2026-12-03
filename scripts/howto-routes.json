@@ -94,5 +94,29 @@
     "title": "Korean Clothing (44/55/66/Free), Shoe (mm) & Ring Size Converter | Fruits Basket",
     "summary": "Instant interactive Korean size converter: KR 44/55/66/77/Free clothing to US/UK/EU, Korean mm shoes to US Women/Men/EU, KS ring sizes, and Seoul boutique fitting rules.",
     "lang": "en"
+  },
+  {
+    "url": "https://fruitsbasket.kr/howto/climate-card-calculator",
+    "title": "서울 기후동행카드 단기권 vs 티머니 손익 계산기 (2026 지하철 1,550원 · 인천공항 하차 기준)",
+    "summary": "서울 기후동행카드 단기권(1·2·3·5·7일권)과 일반 티머니(1,550원) 손익분기 계산기. 2026년 30일권 종료 후 K-패스 전환 기준, 인천공항 하차 무료·승차 불가 규정과 이용 불가 노선까지 한눈에 정리했습니다.",
+    "lang": "ko"
+  },
+  {
+    "url": "https://fruitsbasket.kr/seoul/seoul-climate-card-calculator",
+    "title": "Seoul Climate Card vs T-money Calculator (2026 Fares, Break-Even & Incheon Airport Rule)",
+    "summary": "Interactive 2026 Seoul Climate Card short-term pass (1–7 day) vs T-money break-even calculator. Updated with ₩1,550 subway base fare, free Seoul-to-Incheon Airport drop-off rule, and excluded lines.",
+    "lang": "en"
+  },
+  {
+    "url": "https://fruitsbasket.kr/howto/incheon-airport-transport",
+    "title": "인천공항 → 서울 교통비 비교 계산기 (AREX 직통·일반 · 공항리무진 · 택시 2026 요금)",
+    "summary": "인천공항 T1·T2에서 홍대·서울역·명동·강남까지 AREX 일반열차(4,650~5,350원), 직통열차(11,000원), 공항리무진(17,000원), 중형택시(영종대교 통행료 3,200원 포함) 인원별·심야별 총비용을 실시간 비교합니다.",
+    "lang": "ko"
+  },
+  {
+    "url": "https://fruitsbasket.kr/seoul/incheon-airport-to-seoul-calculator",
+    "title": "Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Bus vs Taxi (2026 Fares)",
+    "summary": "Compare 2026 official fares and travel times from Incheon Airport T1/T2 to Hongdae, Myeongdong/Seoul Station, and Gangnam across AREX All-Stop, AREX Express, Airport Limousine Bus (₩17,000), and Taxi.",
+    "lang": "en"
   }
 ]

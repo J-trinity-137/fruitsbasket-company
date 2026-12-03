@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg" />
-  <link rel="stylesheet" href="/howto.css?v=20261203v3" />
+  <link rel="stylesheet" href="/howto.css?v=20261203v4" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <title>서울 헤드스파 · K-미용실 15단계 코스 시세 &amp; 예약 가이드 | 후르츠 바스켓</title>
@@ -43,12 +43,12 @@
       </a>
       <nav class="ht-nav" aria-label="하우투 탐색">
         <a href="/howto/">하우투 홈</a>
-        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
+        <a href="/howto/climate-card-calculator/">기후동행카드</a>
+        <a href="/howto/incheon-airport-transport/">인천공항 교통</a>
         <a href="/howto/seoul-popups/">팝업 일정</a>
-        <a href="/howto/couple-date-courses/">데이트 코스</a>
         <a href="/howto/oliveyoung-guide/">올리브영</a>
-        <a href="/howto/head-spa-guide/" class="is-active">헤드스파</a>
         <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
         <a href="/">계산기</a>
       </nav>
       <div class="lang-pill" aria-label="Language switch">
@@ -58,12 +58,12 @@
     </div>
     <nav class="ht-mob-subnav" aria-label="모바일 섹션 이동">
       <a href="/howto/">하우투 홈</a>
-        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
+        <a href="/howto/climate-card-calculator/">기후동행카드</a>
+        <a href="/howto/incheon-airport-transport/">인천공항 교통</a>
         <a href="/howto/seoul-popups/">팝업 일정</a>
-        <a href="/howto/couple-date-courses/">데이트 코스</a>
         <a href="/howto/oliveyoung-guide/">올리브영</a>
-        <a href="/howto/head-spa-guide/" class="is-active">헤드스파</a>
         <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
         <a href="/">계산기</a>
     </nav>
   </header>
@@ -80,7 +80,7 @@
           <div class="ht-meta-bar">
             <div class="ht-byline">
               <strong>후르츠 바스켓 서울 데스크</strong>
-              <span style="white-space:nowrap;">· 2026-12-02 기준 · 4분 읽기</span>
+              <span style="white-space:nowrap;">· 2026-12-03 기준 · 4분 읽기</span>
             </div>
             <div class="meta-actions">
               <button type="button" class="meta-copy-btn" data-copy-text="https://fruitsbasket.kr/howto/head-spa-guide/">
@@ -443,6 +443,152 @@
     sEl.addEventListener('change', updateSize);
     rEl.addEventListener('change', updateSize);
     updateSize();
+  });
+
+  // Seoul Climate Card vs T-money Break-Even Calculator (2026 official fares)
+  var CLIMATE_PRICES = { 1: 5000, 2: 8000, 3: 10000, 5: 15000, 7: 20000 };
+  document.querySelectorAll('[data-tool="climate"]').forEach(function(card){
+    var dEl = card.querySelector('[data-cl-days]');
+    var rEl = card.querySelector('[data-cl-rides]');
+    var aEl = card.querySelector('[data-cl-airport]');
+    var cEl = card.querySelector('[data-cl-card]');
+    var vEl = card.querySelector('[data-cl-verdict]');
+    var diffEl = card.querySelector('[data-cl-diff]');
+    var usdEl = card.querySelector('[data-cl-usd]');
+    var subEl = card.querySelector('[data-cl-sub]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateClimate(){
+      var days = parseInt(dEl.value, 10) || 3;
+      var ridesPerDay = Math.max(1, Math.min(15, parseInt(rEl.value, 10) || 4));
+      var passPrice = CLIMATE_PRICES[days] || 10000;
+      var cardFee = cEl.checked ? 3000 : 0;
+      var airportDrop = aEl.checked ? 4750 : 0;
+      var climateTotal = passPrice + cardFee;
+      var totalRides = days * ridesPerDay;
+      var tmoneyTotal = totalRides * 1550 + airportDrop;
+      var saved = tmoneyTotal - climateTotal;
+      var absSaved = Math.abs(saved);
+      if(saved > 0){
+        vEl.textContent = isKo ? ('기후동행카드 ' + days + '일권이 유리해요') : ('Climate Card ' + days + '-Day Pass wins');
+        diffEl.textContent = '+₩' + fmt(saved);
+      } else if(saved < 0){
+        vEl.textContent = isKo ? '일반 티머니 결제가 더 저렴해요' : 'Pay-per-ride T-money is cheaper';
+        diffEl.textContent = '-₩' + fmt(absSaved);
+      } else {
+        vEl.textContent = isKo ? '기후동행카드와 티머니 비용 동일' : 'Exact break-even point';
+        diffEl.textContent = '₩0';
+      }
+      usdEl.textContent = (saved >= 0 ? (isKo ? '절약 ≈ $' : 'Save ≈ $') : (isKo ? '차이 ≈ $' : 'Diff ≈ $')) + (absSaved / 1380).toFixed(2);
+      subEl.textContent = isKo
+        ? ('기후동행 ₩' + fmt(climateTotal) + ' vs 티머니 ₩' + fmt(tmoneyTotal) + ' (총 ' + totalRides + '회' + (airportDrop ? '+공항하차' : '') + ')')
+        : ('Climate ₩' + fmt(climateTotal) + ' vs T-money ₩' + fmt(tmoneyTotal) + ' (' + totalRides + ' rides' + (airportDrop ? ' + ICN drop-off' : '') + ')');
+    }
+    [dEl, rEl, aEl, cEl].forEach(function(el){
+      el.addEventListener('change', updateClimate);
+      el.addEventListener('input', updateClimate);
+    });
+    updateClimate();
+  });
+
+  // Incheon Airport (T1/T2) -> Seoul Cost & Time Comparison Calculator (2026 official fares)
+  var AP_DATA = {
+    t1: {
+      hongdae: { allStop: 4650, allMin: 52, express: 12550, expMin: 62, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 65, taxi: 58000, taxiMin: 55 },
+      seoul:   { allStop: 4750, allMin: 59, express: 11000, expMin: 43, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 70, taxi: 66000, taxiMin: 60 },
+      gangnam: { allStop: 5050, allMin: 82, express: 12550, expMin: 74, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 80, taxi: 78000, taxiMin: 70 }
+    },
+    t2: {
+      hongdae: { allStop: 5250, allMin: 59, express: 12550, expMin: 70, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 78, taxi: 64000, taxiMin: 62 },
+      seoul:   { allStop: 5350, allMin: 66, express: 11000, expMin: 51, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 85, taxi: 72000, taxiMin: 68 },
+      gangnam: { allStop: 5650, allMin: 89, express: 12550, expMin: 82, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 95, taxi: 84000, taxiMin: 78 }
+    }
+  };
+  document.querySelectorAll('[data-tool="airport"]').forEach(function(card){
+    var tEl = card.querySelector('[data-ap-term]');
+    var dEl = card.querySelector('[data-ap-dest]');
+    var pEl = card.querySelector('[data-ap-ppl]');
+    var nEl = card.querySelector('[data-ap-night]');
+    var lblEl = card.querySelector('[data-ap-rec-lbl]');
+    var titleEl = card.querySelector('[data-ap-rec-title]');
+    var subEl = card.querySelector('[data-ap-rec-sub]');
+    var listEl = card.querySelector('[data-ap-list]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateAirport(){
+      var term = tEl.value === 't2' ? 't2' : 't1';
+      var dest = AP_DATA[term][dEl.value] ? dEl.value : 'seoul';
+      var ppl = Math.max(1, Math.min(4, parseInt(pEl.value, 10) || 2));
+      var isNight = nEl.value === 'night';
+      var cfg = AP_DATA[term][dest];
+      var toll = 3200;
+      var taxiBase = cfg.taxi - toll;
+      var taxiTotal = isNight ? (Math.round((taxiBase * 1.3) / 1000) * 1000 + toll) : cfg.taxi;
+      var allStopTotal = cfg.allStop * ppl;
+      var expressTotal = cfg.express * ppl;
+      var limoTotal = cfg.limo * ppl;
+
+      var rows = [
+        {
+          id: 'allstop',
+          name: isKo ? 'AREX 일반열차' : 'AREX All-Stop Train',
+          meta: isNight ? (isKo ? '막차 ~23:30 주의 · ' + cfg.allMin + '분' : 'Last train ~23:30 · ' + cfg.allMin + ' min') : (isKo ? '교통카드 · 약 ' + cfg.allMin + '분' : 'T-money · ~' + cfg.allMin + ' min'),
+          total: allStopTotal,
+          per: cfg.allStop,
+          avail: !isNight
+        },
+        {
+          id: 'express',
+          name: isKo ? 'AREX 직통열차' : 'AREX Express Train',
+          meta: (isKo ? cfg.expNoteKo : cfg.expNoteEn) + ' · ~' + cfg.expMin + (isKo ? '분' : ' min'),
+          total: expressTotal,
+          per: cfg.express,
+          avail: !isNight
+        },
+        {
+          id: 'limo',
+          name: isKo ? '공항리무진 버스' : 'Airport Limousine Bus',
+          meta: isNight ? (isKo ? '심야 N버스(6000~6002) 확인 · ' + cfg.limoMin + '분' : 'Check N-night bus · ~' + cfg.limoMin + ' min') : (isKo ? '호텔 앞 직행 · 약 ' + cfg.limoMin + '분' : 'Hotel drop-off · ~' + cfg.limoMin + ' min'),
+          total: limoTotal,
+          per: cfg.limo,
+          avail: true
+        },
+        {
+          id: 'taxi',
+          name: isKo ? (isNight ? '중형택시 (심야할증)' : '중형택시 (1대)') : (isNight ? 'Standard Taxi (Night)' : 'Standard Taxi (1 car)'),
+          meta: (isKo ? '영종대교 ₩3,200 포함 · 약 ' : 'Incl. ₩3,200 toll · ~') + cfg.taxiMin + (isKo ? '분' : ' min'),
+          total: taxiTotal,
+          per: Math.round(taxiTotal / ppl),
+          avail: true
+        }
+      ];
+
+      var bestId = 'allstop';
+      if(isNight){
+        bestId = ppl >= 3 ? 'taxi' : 'limo';
+      } else if(ppl >= 3 && taxiTotal <= limoTotal + 18000){
+        bestId = 'taxi';
+      } else if(dest === 'gangnam' && ppl === 1){
+        bestId = 'limo';
+      } else {
+        bestId = 'allstop';
+      }
+      var best = rows.find(function(r){ return r.id === bestId; }) || rows[0];
+      lblEl.textContent = isNight
+        ? (isKo ? '심야 도착 추천 (AREX 막차 이후 기준)' : 'Best Late-Night Option')
+        : (ppl >= 3 ? (isKo ? ppl + '인 동행 가성비·편의 추천' : 'Best Value for ' + ppl + ' Travelers') : (isKo ? '최저가·효율 추천' : 'Best Value Option'));
+      titleEl.textContent = best.name + ' · ₩' + fmt(best.total);
+      subEl.textContent = isKo
+        ? ('1인당 ₩' + fmt(best.per) + ' (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta)
+        : ('₩' + fmt(best.per) + '/person (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta);
+
+      listEl.innerHTML = rows.map(function(r){
+        return '<div class="tool-cmp-row' + (r.id === bestId ? ' tool-cmp-row--best' : '') + '">'
+          + '<div><span class="tool-cmp-name">' + r.name + '</span><span class="tool-cmp-meta">' + r.meta + '</span></div>'
+          + '<div class="tool-cmp-val">₩' + fmt(r.total) + '<span class="tool-cmp-meta">' + (isKo ? '1인 ₩' : '₩') + fmt(r.per) + (isKo ? '' : '/ea') + '</span></div>'
+          + '</div>';
+      }).join('');
+    }
+    [tEl, dEl, pEl, nEl].forEach(function(el){ el.addEventListener('change', updateAirport); });
+    updateAirport();
   });
 
   // Pop-Up Schedule Filter
