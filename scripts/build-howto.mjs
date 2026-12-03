@@ -217,6 +217,58 @@ function renderToolCard(tool, prefixId) {
       </div>`;
   }
 
+  if (tool.kind === 'intercity') {
+    const isKo = tool.lang === 'ko';
+    return `
+      <div class="tool-card" data-tool="intercity">
+        <div class="tool-head">
+          <span class="tool-title">${isKo ? 'KTX · SRT · 고속버스 비교 계산기' : 'KTX vs SRT vs Bus Calculator'}</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-ic-city">${isKo ? '목적지 (서울 출발 기준)' : 'Destination (from Seoul)'}</label>
+          <div class="tool-input-row">
+            <select id="${prefixId}-ic-city" data-ic-city>
+              <option value="busan" selected>${isKo ? '부산 (서울역·수서역·서울경부)' : 'Busan (Seoul Stn / Suseo / Bus)'}</option>
+              <option value="gangneung">${isKo ? '강릉 (서울역·청량리·경부버스)' : 'Gangneung (East Coast / Beaches)'}</option>
+              <option value="gyeongju">${isKo ? '경주 (신경주 KTX/SRT · 시내버스)' : 'Gyeongju (Historical Capital)'}</option>
+              <option value="jeonju">${isKo ? '전주 (용산역 KTX · 센트럴시티)' : 'Jeonju (Hanok Village)'}</option>
+              <option value="daegu">${isKo ? '대구 (동대구 KTX/SRT · 경부)' : 'Daegu (Dongdaegu)'}</option>
+              <option value="yeosu">${isKo ? '여수 (용산역 KTX/SRT · 센트럴)' : 'Yeosu (South Coast)'}</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="${prefixId}-ic-ppl">${isKo ? '인원 / 좌석 등급' : 'Travelers / Seat Class'}</label>
+          <div class="tool-input-row" style="gap:0;">
+            <select id="${prefixId}-ic-ppl" data-ic-ppl style="flex:1;">
+              <option value="1" selected>${isKo ? '1명' : '1 person'}</option>
+              <option value="2">${isKo ? '2명' : '2 people'}</option>
+              <option value="3">${isKo ? '3명' : '3 people'}</option>
+              <option value="4">${isKo ? '4명' : '4 people'}</option>
+            </select>
+            <select aria-label="${isKo ? '좌석 등급' : 'Seat class'}" data-ic-cls style="flex:1;border-left:1px solid var(--line);">
+              <option value="std" selected>${isKo ? '일반실 · 우등버스' : 'Standard / Excellent'}</option>
+              <option value="first">${isKo ? '특실 · 프리미엄버스' : 'First / Premium Bus'}</option>
+            </select>
+          </div>
+        </div>
+        <label class="tool-check">
+          <input type="checkbox" checked data-ic-rt />
+          <span>${isKo ? '왕복(2배) 기준 총액으로 계산' : 'Calculate Round-Trip (×2) total'}</span>
+        </label>
+        <div class="tool-out">
+          <div class="tool-out-lbl" data-ic-rec-lbl>${isKo ? '가장 빠른 수단 vs 최저가 비교' : 'Fastest vs Cheapest Comparison'}</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:20px;" data-ic-rec-title>KTX · ₩108,800</span>
+          </div>
+          <div class="tool-out-sub" data-ic-rec-sub>${isKo ? '1인 왕복 ₩108,800 · 편도 약 2시간 30분' : '₩108,800 round-trip · ~2h 30m each way'}</div>
+          <div class="tool-cmp-list" data-ic-list></div>
+        </div>
+        <div class="tool-foot">${isKo ? '2026.9 KTX·SRT 통합 운임 인하 반영 추정치 · 예매 시 코레일+ / 티머니GO 실시간 좌석 운임 확인' : 'Reflects Sept 2026 KTX–SRT fare integration. Book via Korail+ (trains) or T-money GO / Kobus (buses).'}</div>
+      </div>`;
+  }
+
   // Budget / Split calculator (Hangang / 20s Hotspots / Couple Date)
   const isKo = tool.lang === 'ko';
   const defTotal = tool.defaultTotal ?? 110000;
@@ -552,6 +604,82 @@ const INTERACTIVE_SCRIPT = `<script>
     updateAirport();
   });
 
+  // Intercity KTX vs SRT vs Express Bus Calculator (2026 official integrated fares)
+  var IC_DATA = {
+    busan:     { ktxStd: 54400, ktxFirst: 77000, ktxMin: '2h 30m', ktxMinKo: '2시간 30분', ktxDepKo: '서울역 출발', ktxDepEn: 'Seoul Stn', srtStd: 52600, srtFirst: 76400, srtMin: '2h 25m', srtMinKo: '2시간 25분', busStd: 39000, busFirst: 49000, busMin: '4h 15m', busMinKo: '4시간 15분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    gangneung: { ktxStd: 27600, ktxFirst: 38600, ktxMin: '2h 00m', ktxMinKo: '2시간', ktxDepKo: '서울역·청량리', ktxDepEn: 'Seoul / Cheongnyangni', srtStd: 0, srtFirst: 0, srtMin: '', srtMinKo: '', busStd: 23000, busFirst: 30000, busMin: '2h 50m', busMinKo: '2시간 50분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    gyeongju:  { ktxStd: 49300, ktxFirst: 69000, ktxMin: '2h 10m', ktxMinKo: '2시간 10분', ktxDepKo: '서울역→신경주역', ktxDepEn: 'Seoul→Gyeongju Stn', srtStd: 44600, srtFirst: 64700, srtMin: '2h 00m', srtMinKo: '2시간', busStd: 33600, busFirst: 43600, busMin: '3h 30m', busMinKo: '3시간 30분', busDepKo: '시내 직행(경부)', busDepEn: 'Direct to Downtown' },
+    jeonju:    { ktxStd: 34400, ktxFirst: 48200, ktxMin: '1h 40m', ktxMinKo: '1시간 40분', ktxDepKo: '용산역 출발', ktxDepEn: 'Yongsan Stn', srtStd: 0, srtFirst: 0, srtMin: '', srtMinKo: '', busStd: 22000, busFirst: 28000, busMin: '2h 50m', busMinKo: '2시간 50분', busDepKo: '센트럴시티', busDepEn: 'Central City' },
+    daegu:     { ktxStd: 43500, ktxFirst: 60900, ktxMin: '1h 45m', ktxMinKo: '1시간 45분', ktxDepKo: '서울역→동대구', ktxDepEn: 'Seoul→Dongdaegu', srtStd: 38900, srtFirst: 56400, srtMin: '1h 40m', srtMinKo: '1시간 40분', busStd: 30000, busFirst: 39000, busMin: '3h 30m', busMinKo: '3시간 30분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    yeosu:     { ktxStd: 47200, ktxFirst: 66000, ktxMin: '2h 50m', ktxMinKo: '2시간 50분', ktxDepKo: '용산역 출발', ktxDepEn: 'Yongsan Stn', srtStd: 41600, srtFirst: 60300, srtMin: '2h 40m', srtMinKo: '2시간 40분', busStd: 32000, busFirst: 42000, busMin: '4h 05m', busMinKo: '4시간 5분', busDepKo: '센트럴시티', busDepEn: 'Central City' }
+  };
+  document.querySelectorAll('[data-tool="intercity"]').forEach(function(card){
+    var cEl = card.querySelector('[data-ic-city]');
+    var pEl = card.querySelector('[data-ic-ppl]');
+    var clsEl = card.querySelector('[data-ic-cls]');
+    var rtEl = card.querySelector('[data-ic-rt]');
+    var lblEl = card.querySelector('[data-ic-rec-lbl]');
+    var titleEl = card.querySelector('[data-ic-rec-title]');
+    var subEl = card.querySelector('[data-ic-rec-sub]');
+    var listEl = card.querySelector('[data-ic-list]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateIc(){
+      var city = IC_DATA[cEl.value] ? cEl.value : 'busan';
+      var cfg = IC_DATA[city];
+      var ppl = Math.max(1, Math.min(4, parseInt(pEl.value, 10) || 1));
+      var isFirst = clsEl.value === 'first';
+      var mult = (rtEl.checked ? 2 : 1) * ppl;
+      var tripKo = rtEl.checked ? '왕복' : '편도';
+      var tripEn = rtEl.checked ? 'round-trip' : 'one-way';
+
+      var rows = [
+        {
+          id: 'ktx',
+          name: isKo ? ('KTX ' + (isFirst ? '특실' : '일반실')) : ('KTX ' + (isFirst ? 'First' : 'Standard')),
+          meta: (isKo ? cfg.ktxDepKo + ' · 편도 ' + cfg.ktxMinKo : cfg.ktxDepEn + ' · ' + cfg.ktxMin),
+          per: isFirst ? cfg.ktxFirst : cfg.ktxStd,
+          total: (isFirst ? cfg.ktxFirst : cfg.ktxStd) * mult
+        }
+      ];
+      if(cfg.srtStd > 0){
+        rows.push({
+          id: 'srt',
+          name: isKo ? ('SRT ' + (isFirst ? '특실' : '일반실')) : ('SRT ' + (isFirst ? 'First' : 'Standard')),
+          meta: isKo ? ('수서역(강남) · 편도 ' + cfg.srtMinKo) : ('Suseo (Gangnam) · ' + cfg.srtMin),
+          per: isFirst ? cfg.srtFirst : cfg.srtStd,
+          total: (isFirst ? cfg.srtFirst : cfg.srtStd) * mult
+        });
+      }
+      rows.push({
+        id: 'bus',
+        name: isKo ? (isFirst ? '프리미엄 고속버스' : '우등 고속버스') : (isFirst ? 'Premium Bus' : 'Excellent Bus'),
+        meta: (isKo ? cfg.busDepKo + ' · 편도 ' + cfg.busMinKo : cfg.busDepEn + ' · ' + cfg.busMin),
+        per: isFirst ? cfg.busFirst : cfg.busStd,
+        total: (isFirst ? cfg.busFirst : cfg.busStd) * mult
+      });
+
+      var best = cfg.srtStd > 0 ? rows[1] : rows[0];
+      var busRow = rows[rows.length - 1];
+      var saveVsKtx = rows[0].total - busRow.total;
+      lblEl.textContent = isKo
+        ? ('속도 추천(' + best.name + ') · 버스 선택 시 ₩' + fmt(saveVsKtx) + ' 절약')
+        : ('Fastest (' + best.name + ') · Bus saves ₩' + fmt(saveVsKtx));
+      titleEl.textContent = best.name + ' · ₩' + fmt(best.total);
+      subEl.textContent = isKo
+        ? (ppl + '인 ' + tripKo + ' 합계 (≈ $' + (best.total / 1380).toFixed(0) + ') · ' + best.meta)
+        : (ppl + ' pax ' + tripEn + ' (≈ $' + (best.total / 1380).toFixed(0) + ') · ' + best.meta);
+
+      listEl.innerHTML = rows.map(function(r){
+        return '<div class="tool-cmp-row' + (r.id === best.id ? ' tool-cmp-row--best' : '') + '">'
+          + '<div><span class="tool-cmp-name">' + r.name + '</span><span class="tool-cmp-meta">' + r.meta + '</span></div>'
+          + '<div class="tool-cmp-val">₩' + fmt(r.total) + '<span class="tool-cmp-meta">' + (isKo ? '1인 편도 ₩' : '₩') + fmt(r.per) + (isKo ? '' : '/way') + '</span></div>'
+          + '</div>';
+      }).join('');
+    }
+    [cEl, pEl, clsEl, rtEl].forEach(function(el){ el.addEventListener('change', updateIc); });
+    updateIc();
+  });
+
   // Pop-Up Schedule Filter
   var filterRoot = document.querySelector('[data-popup-filter]');
   if(filterRoot){
@@ -680,6 +808,7 @@ function renderPageHtml(cfg) {
         { href: '/howto/', label: '하우투 홈', key: 'hub' },
         { href: '/howto/climate-card-calculator/', label: '기후동행카드', key: 'climate' },
         { href: '/howto/incheon-airport-transport/', label: '인천공항 교통', key: 'airport' },
+        { href: '/howto/ktx-srt-bus-calculator/', label: 'KTX·고속버스', key: 'intercity' },
         { href: '/howto/seoul-popups/', label: '팝업 일정', key: 'popups' },
         { href: '/howto/oliveyoung-guide/', label: '올리브영', key: 'oliveyoung' },
         { href: '/howto/korea-size-converter/', label: '사이즈 변환', key: 'size' },
@@ -690,6 +819,7 @@ function renderPageHtml(cfg) {
         { href: '/seoul/', label: 'Seoul Home', key: 'hub' },
         { href: '/seoul/seoul-climate-card-calculator/', label: 'Climate Card', key: 'climate' },
         { href: '/seoul/incheon-airport-to-seoul-calculator/', label: 'ICN Airport', key: 'airport' },
+        { href: '/seoul/korea-ktx-srt-bus-calculator/', label: 'KTX & Bus', key: 'intercity' },
         { href: '/seoul/seoul-popup-stores/', label: 'Pop-Ups', key: 'popups' },
         { href: '/seoul/oliveyoung-shopping-guide/', label: 'Olive Young', key: 'oliveyoung' },
         { href: '/seoul/korean-clothing-size-converter/', label: 'Size Chart', key: 'size' },
@@ -740,7 +870,7 @@ function renderPageHtml(cfg) {
           <span class="ht-section">${isKo ? '후르츠 바스켓' : 'SEOUL LOCAL DESK'}</span>
         </a>
         <nav class="ht-footer-links" aria-label="${isKo ? '법적 고지 및 바로가기' : 'Footer links'}">
-          <a href="/">${isKo ? '무료 계산기 58종' : '58 Free Calculators'}</a>
+          <a href="/">${isKo ? '무료 계산기 60종' : '60 Free Calculators'}</a>
           <a href="/howto/">${isKo ? '하우투 홈' : 'Korean How-To'}</a>
           <a href="/seoul/">Seoul EN Guides</a>
           <a href="/privacy.html">${isKo ? '개인정보처리방침' : 'Privacy Policy'}</a>
@@ -1159,10 +1289,20 @@ const PAGES = [
 
       <div class="sec-head" style="margin-top:8px;">
         <span class="sec-num">01</span>
-        <h2 class="sec-title">서울 로컬 하우투 · 교통 계산기 · 쇼핑 가이드 9선</h2>
+        <h2 class="sec-title">서울 로컬 하우투 · 교통 계산기 · 쇼핑 가이드 10선</h2>
       </div>
 
       <div class="hub-grid">
+        <a class="hub-card" href="/howto/ktx-srt-bus-calculator/">
+          <div class="hub-card-top">
+            <span class="olive-tag">국내 교통 비교기</span>
+            <span class="cat-tag">KTX · SRT · 고속버스</span>
+          </div>
+          <h3 class="hub-card-title">KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교기</h3>
+          <p class="hub-card-desc">2026년 9월 KTX·SRT 통합 운임 인하 반영. 목적지·인원·좌석(일반/특실/프리미엄)·왕복 여부만 고르면 기차와 고속버스 총액·소요시간 차이를 즉시 계산합니다.</p>
+          <div class="hub-card-foot"><span>실시간 비교 계산기 내장 · 4분 읽기</span><span class="hub-card-arrow">비교기 열기 →</span></div>
+        </a>
+
         <a class="hub-card" href="/howto/climate-card-calculator/">
           <div class="hub-card-top">
             <span class="olive-tag">교통 손익 계산기</span>
@@ -1852,10 +1992,20 @@ const PAGES = [
 
       <div class="sec-head" style="margin-top:8px;">
         <span class="sec-num">01</span>
-        <h2 class="sec-title">Essential Seoul Transit Calculators &amp; Local Playbooks (9)</h2>
+        <h2 class="sec-title">Essential Korea Transit Calculators &amp; Seoul Playbooks (10)</h2>
       </div>
 
       <div class="hub-grid">
+        <a class="hub-card" href="/seoul/korea-ktx-srt-bus-calculator/">
+          <div class="hub-card-top">
+            <span class="olive-tag">Intercity Calculator</span>
+            <span class="cat-tag">KTX · SRT · Express Bus</span>
+          </div>
+          <h3 class="hub-card-title">Korea KTX vs SRT vs Express Bus Calculator (Seoul to Busan, Gangneung, Gyeongju, Jeonju)</h3>
+          <p class="hub-card-desc">Updated with Sept 2026 KTX–SRT fare cuts. Compare exact KRW/USD fares, travel times, departure terminals, and downtown arrival perks across Korea’s top 6 day-trip cities.</p>
+          <div class="hub-card-foot"><span>Live Intercity Cost Tool · 4 min</span><span class="hub-card-arrow">Compare now →</span></div>
+        </a>
+
         <a class="hub-card" href="/seoul/seoul-climate-card-calculator/">
           <div class="hub-card-top">
             <span class="olive-tag">Transit Calculator</span>
@@ -3958,6 +4108,231 @@ const PAGES = [
           {
             question: 'Can 4 adults with 4 large suitcases fit in a standard Seoul taxi?',
             answer: 'No — standard Korean mid-size sedans fit at most 3 passengers with 2–3 checked bags. For 4 adults with full luggage, book a Jumbo Taxi / Uber Black XL van (~₩95,000–₩120,000) or take the Airport Limousine Bus.',
+          },
+        ],
+        'sec-faq',
+        '04',
+        'Frequently Asked Questions',
+      )}
+    `,
+  },
+
+  /* ======================= 21. KO KTX / SRT / BUS CALCULATOR ======================= */
+  {
+    lang: 'ko',
+    navKey: 'intercity',
+    route: 'howto/ktx-srt-bus-calculator',
+    koRoute: 'howto/ktx-srt-bus-calculator',
+    enRoute: 'seoul/korea-ktx-srt-bus-calculator',
+    crumb: 'KTX·SRT·고속버스 비교기',
+    kicker: 'KOREA INTERCITY TRANSIT · 2026 INTEGRATED FARES',
+    h1: 'KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)',
+    lead: '2026년 9월 KTX·SRT 통합 운임 인하가 적용되면서 기차와 고속버스의 가격 격차가 크게 줄었습니다. 서울 출발 기준 부산·강릉·경주·전주·대구·여수 6개 대표 도시의 인원·좌석등급·왕복 총액과 소요시간을 한 번에 비교해 보세요.',
+    readTime: '4분 읽기',
+    title: 'KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)',
+    description:
+      '2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다.',
+    tool: { kind: 'intercity', lang: 'ko' },
+    toc: [
+      { id: 'sec-tldr', label: '30초 핵심 요약' },
+      { id: 'sec-table', label: '6대 도시 공식 운임·시간표' },
+      { id: 'sec-tips', label: '도시별 실전 선택 팁 (경주·강릉·부산)' },
+      { id: 'sec-faq', label: '자주 묻는 질문' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30초 핵심 요약 (2026 KTX·SRT 통합 반영)',
+        [
+          {
+            lead: '시간 절약 1순위 (KTX·SRT):',
+            body: '2026년 9월 KTX·SRT 통합 운임 인하로 서울↔부산 KTX가 약 ₩54,400(SRT 수서발 ₩52,600)으로 낮아져, 편도 2시간 반 만에 도착하는 고속철도의 가성비가 압도적으로 높아졌습니다.',
+          },
+          {
+            lead: '도심 직행 + 최저가 (고속버스):',
+            body: '경주처럼 KTX역(신경주역)이 시내에서 멀리 떨어진 도시는 고속버스(서울경부→경주시내 ₩33,600)가 환승·택시비를 아끼는 숨은 정답입니다.',
+          },
+          {
+            lead: '출발역 구분 주의:',
+            body: '부산·대구·경주·강릉 KTX는 서울역(강남권은 수서역 SRT), 전주·여수 호남/전라선 KTX는 용산역, 고속버스는 강남 서울고속버스터미널(경부선/센트럴시티)에서 출발합니다.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-table">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">서울 출발 6대 도시 KTX · SRT · 고속버스 편도 비교표 (성인 기준)</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>도시</th>
+              <th class="num-col">KTX 일반</th>
+              <th class="num-col">SRT 일반 (수서)</th>
+              <th class="num-col">우등 고속버스</th>
+              <th class="num-col">기차 vs 버스 시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>부산</strong></td><td class="num-col">₩54,400</td><td class="num-col">₩52,600</td><td class="num-col">₩39,000</td><td class="num-col">2시간 30분 vs 4시간 15분</td></tr>
+            <tr><td><strong>강릉</strong></td><td class="num-col">₩27,600</td><td class="num-col">미운행</td><td class="num-col">₩23,000</td><td class="num-col">2시간 vs 2시간 50분</td></tr>
+            <tr><td><strong>경주</strong></td><td class="num-col">₩49,300</td><td class="num-col">₩44,600</td><td class="num-col">₩33,600</td><td class="num-col">2시간 10분 vs 3시간 30분</td></tr>
+            <tr><td><strong>전주</strong></td><td class="num-col">₩34,400</td><td class="num-col">미운행</td><td class="num-col">₩22,000</td><td class="num-col">1시간 40분 vs 2시간 50분</td></tr>
+            <tr><td><strong>대구 (동대구)</strong></td><td class="num-col">₩43,500</td><td class="num-col">₩38,900</td><td class="num-col">₩30,000</td><td class="num-col">1시간 45분 vs 3시간 30분</td></tr>
+            <tr><td><strong>여수 (엑스포)</strong></td><td class="num-col">₩47,200</td><td class="num-col">₩41,600</td><td class="num-col">₩32,000</td><td class="num-col">2시간 50분 vs 4시간 5분</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-tips">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">도시별 현지인 실전 선택 팁</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">기차 vs 버스 고민 끝내는 기준</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>강릉은 무조건 KTX (₩4,600 차이)</strong>: 우등버스(₩23,000)와 KTX(₩27,600) 차이가 4,600원뿐인데 주말 영동고속도로 정체를 완전히 피해 2시간 만에 도착합니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>경주는 버스도 매우 유리</strong>: 신경주역에서 황리단길·첨성대까지 택시 20분(약 ₩18,000)이 추가되지만, 고속버스터미널은 황리단길 도보 10분 거리 바로 시내 중심에 내립니다.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>부산·대구 야간 이동은 프리미엄 버스</strong>: 막차 시간대에 침대형 리클라이너 프리미엄 고속버스(₩49,000)를 타면 1박 숙박비를 아끼며 아침 도착이 가능합니다.</span></li>
+        </ul>
+      </div>
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'KTX와 SRT 예매 앱이 하나로 합쳐졌나요?',
+            answer: '2026년 하반기 통합 운영 이후 코레일 통합 앱(코레일+)과 코레일 웹사이트에서 서울역·용산역·수서역 출발 고속열차를 함께 조회·예매할 수 있으며, 고속버스는 티머니GO 또는 코버스(KOBUS) 앱에서 예매합니다.',
+          },
+          {
+            question: '주말 KTX 표는 언제 예매해야 매진을 피할 수 있나요?',
+            answer: '금요일 오후·토요일 오전 하행선과 일요일 오후 상행선은 출발 2~3주 전부터 매진됩니다. 기차 승차권은 출발 1개월 전 오전 7시에 열리므로 주말 부산·강릉 여행은 최소 2주 전 예매가 안전합니다.',
+          },
+          {
+            question: '고속버스 우등과 프리미엄의 차이는 무엇인가요?',
+            answer: '우등고속(28석, 2+1 배열)도 넉넉한 리클라이너 좌석이며, 프리미엄 고속버스(21석)는 160도 가까이 눕혀지는 개인 칸막이·커튼·모니터·무선충전이 제공되어 3~4시간 장거리(부산·여수)에 만족도가 높습니다.',
+          },
+        ],
+        'sec-faq',
+        '03',
+        '자주 묻는 질문',
+      )}
+    `,
+  },
+
+  /* ======================= 22. EN KTX / SRT / BUS CALCULATOR ======================= */
+  {
+    lang: 'en',
+    navKey: 'intercity',
+    route: 'seoul/korea-ktx-srt-bus-calculator',
+    koRoute: 'howto/ktx-srt-bus-calculator',
+    enRoute: 'seoul/korea-ktx-srt-bus-calculator',
+    crumb: 'KTX vs SRT vs Bus',
+    kicker: 'KOREA INTERCITY TRANSIT · 2026 INTEGRATED FARES',
+    h1: 'Korea KTX vs SRT vs Express Bus Calculator (Seoul to Busan, Gangneung, Gyeongju & Jeonju)',
+    lead: 'Planning a day trip or multi-city route from Seoul? Compare 2026 integrated KTX, SRT, and Korean Express Bus (Excellent & Premium) fares, travel times, and departure stations across Korea’s top 6 destinations.',
+    readTime: '4 min read',
+    title: 'Korea KTX vs SRT vs Express Bus Cost & Time Calculator (Seoul to Busan, Gyeongju, Jeonju)',
+    description:
+      'Interactive 2026 KTX, SRT, and Express Bus fare & duration calculator from Seoul to Busan, Gangneung, Gyeongju, Jeonju, Daegu, and Yeosu — plus Korail Pass break-even tips and Korean counter cards.',
+    tool: { kind: 'intercity', lang: 'en' },
+    toc: [
+      { id: 'sec-tldr', label: '30-Second Verdict' },
+      { id: 'sec-table', label: '6-City Official Fare Table' },
+      { id: 'sec-tips', label: 'City-by-City Local Tips' },
+      { id: 'sec-phrases', label: 'Korean Cards for Counters' },
+      { id: 'sec-faq', label: 'FAQ' },
+    ],
+    bodyHtml: `
+      ${renderTldr(
+        '30-Second Verdict (Updated Sept 2026 Integrated Fares)',
+        [
+          {
+            lead: 'Fastest & Best Overall (KTX / SRT):',
+            body: 'Following Sept 2026 KTX–SRT integration fare cuts, Seoul → Busan KTX dropped to ~₩54,400 (2h 30m) — beating flights once airport security time is counted.',
+          },
+          {
+            lead: 'The Gyeongju Bus Trick:',
+            body: 'Gyeongju’s KTX station sits 20 min outside town (requiring a ~₩18,000 taxi), whereas the Express Bus (₩33,600) drops you directly in downtown Gyeongju — a 10-minute walk from Hwangnidan-gil.',
+          },
+          {
+            lead: 'Watch Your Seoul Departure Station:',
+            body: 'Busan, Gyeongju, Daegu, and Gangneung KTX depart from Seoul Station (SRT from Suseo in Gangnam); Jeonju and Yeosu KTX depart from Yongsan Station; Express Buses depart from Gangnam’s Seoul Express Bus Terminal.',
+          },
+        ],
+      )}
+
+      <div class="sec-head" id="sec-table">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Seoul → 6 Top Korean Cities: 2026 One-Way Fare &amp; Time Table</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Destination</th>
+              <th class="num-col">KTX Std</th>
+              <th class="num-col">SRT (Suseo)</th>
+              <th class="num-col">Excellent Bus</th>
+              <th class="num-col">Train vs Bus Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Busan</strong></td><td class="num-col">₩54,400</td><td class="num-col">₩52,600</td><td class="num-col">₩39,000</td><td class="num-col">2h 30m vs 4h 15m</td></tr>
+            <tr><td><strong>Gangneung</strong></td><td class="num-col">₩27,600</td><td class="num-col">N/A</td><td class="num-col">₩23,000</td><td class="num-col">2h 00m vs 2h 50m</td></tr>
+            <tr><td><strong>Gyeongju</strong></td><td class="num-col">₩49,300</td><td class="num-col">₩44,600</td><td class="num-col">₩33,600</td><td class="num-col">2h 10m vs 3h 30m</td></tr>
+            <tr><td><strong>Jeonju</strong></td><td class="num-col">₩34,400</td><td class="num-col">N/A</td><td class="num-col">₩22,000</td><td class="num-col">1h 40m vs 2h 50m</td></tr>
+            <tr><td><strong>Daegu</strong></td><td class="num-col">₩43,500</td><td class="num-col">₩38,900</td><td class="num-col">₩30,000</td><td class="num-col">1h 45m vs 3h 30m</td></tr>
+            <tr><td><strong>Yeosu</strong></td><td class="num-col">₩47,200</td><td class="num-col">₩41,600</td><td class="num-col">₩32,000</td><td class="num-col">2h 50m vs 4h 05m</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-tips">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Should Foreign Travelers Buy a Korail Pass?</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">Quick Break-Even Rule for Foreign Visitors</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>Only Seoul ↔ Busan Round-Trip?</strong> Skip the Korail Pass — two single KTX tickets (~₩108,800) are cheaper than a 2-day or 3-day Korail Pass.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>3+ KTX Legs in 2–4 Days (e.g., Seoul → Gyeongju → Busan → Seoul)?</strong> A Select 2-Day or 4-Day Korail Pass (or Saver Pass for groups of 2–5) usually pays off immediately.</span></li>
+          <li><span class="tldr-check">${CHECK_SVG}</span><span><strong>Booking with a Foreign Card:</strong> Use the official <strong>letskorail.com</strong> English site or Trip.com (small fee, instant QR). Express buses can be booked at the station kiosks or via the <strong>T-money GO / Bustago</strong> English portals.</span></li>
+        </ul>
+      </div>
+
+      <div class="sec-head" id="sec-phrases">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Korean Phrase Cards for Train &amp; Bus Ticket Counters</h2>
+      </div>
+      ${renderPhrases(
+        [
+          {
+            label: 'Buying the Next KTX Seat to Busan',
+            kr: '부산 가는 가장 빠른 KTX 일반실 표 두 장 주세요.',
+            sub: 'Busan ganeun gajang ppareun KTX ilbansil pyo du jang juseyo. — “Two Standard-class tickets on the next KTX to Busan, please.”',
+          },
+          {
+            label: 'Buying an Express Bus Ticket to Gyeongju / Jeonju',
+            kr: '경주 가는 우등 고속버스 가장 빠른 표 주세요.',
+            sub: 'Gyeongju ganeun udeung gosokbeoseu gajang ppareun pyo juseyo. — “Next Excellent-class Express Bus ticket to Gyeongju, please.”',
+          },
+        ],
+        'en',
+      )}
+
+      ${renderFaqHtml(
+        [
+          {
+            question: 'Is there luggage space for large checked suitcases on KTX trains?',
+            answer: 'Yes, each KTX car has luggage racks near the doors, though they fill up quickly on Friday–Sunday trains to Busan. Board 10–15 minutes early or book seats near the door rack; Express Buses store large suitcases easily in the under-bus compartment.',
+          },
+          {
+            question: 'Do I need to pass through ticket gates for KTX in Korea?',
+            answer: 'No! Korean KTX and SRT stations have open platforms with zero ticket barriers. Simply check the departure board for your platform number, walk straight onto the train, and sit in your assigned seat (conductors inspect digitally).',
+          },
+          {
+            question: 'What is the difference between Excellent (우등) and Premium (프리미엄) Express Buses?',
+            answer: 'Excellent buses have wide 2+1 leather recliners (28 seats). Premium buses have 21 nearly flat business-class pods with privacy curtains, personal screens, and wireless charging — incredible value on 3–4 hour routes like Busan or Yeosu.',
           },
         ],
         'sec-faq',

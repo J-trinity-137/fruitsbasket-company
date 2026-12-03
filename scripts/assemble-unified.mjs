@@ -47,6 +47,8 @@ export const UNIFIED_APPS = [
   { dir: 'silup-calc', slug: 'silup', spaSubroutes: true },
   { dir: 'yangdo-tax', slug: 'yangdo', spaSubroutes: false },
   { dir: 'dsr-calc', slug: 'dsr', spaSubroutes: false },
+  { dir: 'nhis-calc', slug: 'nhis', spaSubroutes: false },
+  { dir: 'irp-calc', slug: 'irp', spaSubroutes: false },
   { dir: 'yeoncha-calc', slug: 'yeoncha', spaSubroutes: false },
   { dir: 'alba-calc', slug: 'alba', spaSubroutes: false },
   { dir: 'child-gift', slug: 'gift', spaSubroutes: true },

@@ -118,5 +118,17 @@
     "title": "Incheon Airport (ICN) to Seoul Cost Calculator — AREX vs Bus vs Taxi (2026 Fares)",
     "summary": "Compare 2026 official fares and travel times from Incheon Airport T1/T2 to Hongdae, Myeongdong/Seoul Station, and Gangnam across AREX All-Stop, AREX Express, Airport Limousine Bus (₩17,000), and Taxi.",
     "lang": "en"
+  },
+  {
+    "url": "https://fruitsbasket.kr/howto/ktx-srt-bus-calculator",
+    "title": "KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)",
+    "summary": "2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다.",
+    "lang": "ko"
+  },
+  {
+    "url": "https://fruitsbasket.kr/seoul/korea-ktx-srt-bus-calculator",
+    "title": "Korea KTX vs SRT vs Express Bus Cost & Time Calculator (Seoul to Busan, Gyeongju, Jeonju)",
+    "summary": "Interactive 2026 KTX, SRT, and Express Bus fare & duration calculator from Seoul to Busan, Gangneung, Gyeongju, Jeonju, Daegu, and Yeosu — plus Korail Pass break-even tips and Korean counter cards.",
+    "lang": "en"
   }
 ]

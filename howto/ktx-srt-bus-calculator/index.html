@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/assets/fruitsbasket-logo-color.svg" />
+  <link rel="stylesheet" href="/howto.css?v=20261203v4" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <title>KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)</title>
+    <meta name="description" content="2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="https://fruitsbasket.kr/howto/ktx-srt-bus-calculator" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="후르츠 바스켓 · 하우투 서울 가이드" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)" />
+    <meta property="og:description" content="2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다." />
+    <meta property="og:url" content="https://fruitsbasket.kr/howto/ktx-srt-bus-calculator" />
+    <meta property="og:image" content="https://fruitsbasket.kr/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="후르츠 바스켓 · 하우투 서울 가이드 대표 안내 카드" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)" />
+    <meta name="twitter:description" content="2026년 KTX·SRT 통합 운임 인하 반영. 서울에서 부산·강릉·경주·전주·대구·여수로 이동할 때 KTX, SRT, 우등·프리미엄 고속버스 편도·왕복 요금과 소요시간, 출발 터미널을 실시간 비교합니다." />
+    <meta name="twitter:image" content="https://fruitsbasket.kr/assets/og-image.png" />
+    <meta name="naver-site-verification" content="1e3da513a2d6f28c9ff110e7e75f47475cd1a855" />
+    <meta name="google-adsense-account" content="ca-pub-7038085655319411" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7038085655319411" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fruitsbasket.kr/#organization","name":"후르츠 바스켓 (FRUITS BASKET)","url":"https://fruitsbasket.kr/","email":"support@fruitsbasket.kr","logo":"https://fruitsbasket.kr/assets/fruitsbasket-logo-color.svg","sameAs":["https://fruitsbasket.kr/idaeum/","https://fruitsbasket.kr/calc/","https://fruitsbasket.kr/freelance/","https://fruitsbasket.kr/cert/","https://fruitsbasket.kr/jeongsi/","https://fruitsbasket.kr/susi/","https://fruitsbasket.kr/procut/","https://fruitsbasket.kr/special/","https://fruitsbasket.kr/imyong/","https://fruitsbasket.kr/tarot/","https://fruitsbasket.kr/gold/","https://fruitsbasket.kr/sise/","https://fruitsbasket.kr/flower/","https://fruitsbasket.kr/mart/","https://fruitsbasket.kr/scrap/","https://fruitsbasket.kr/material/","https://fruitsbasket.kr/growth/","https://fruitsbasket.kr/trot/","https://fruitsbasket.kr/gov/","https://fruitsbasket.kr/apt/","https://fruitsbasket.kr/concert/","https://fruitsbasket.kr/gift/","https://fruitsbasket.kr/biz/","https://fruitsbasket.kr/fire/","https://fruitsbasket.kr/text/","https://fruitsbasket.kr/airadar/","https://fruitsbasket.kr/contest/","https://fruitsbasket.kr/ev/","https://fruitsbasket.kr/lh/","https://fruitsbasket.kr/company/","https://fruitsbasket.kr/ocean/","https://fruitsbasket.kr/rent/","https://fruitsbasket.kr/menu/","https://fruitsbasket.kr/bizcheck/","https://fruitsbasket.kr/scholar/","https://fruitsbasket.kr/run/","https://fruitsbasket.kr/safety/","https://fruitsbasket.kr/school/","https://fruitsbasket.kr/onbid/","https://fruitsbasket.kr/bid/","https://fruitsbasket.kr/alba/","https://fruitsbasket.kr/area/","https://fruitsbasket.kr/exam/","https://fruitsbasket.kr/s2b/","https://fruitsbasket.kr/medi/","https://fruitsbasket.kr/camp/","https://fruitsbasket.kr/survive/","https://fruitsbasket.kr/nongyak/","https://fruitsbasket.kr/startup/","https://fruitsbasket.kr/fortune/","https://fruitsbasket.kr/deal/","https://fruitsbasket.kr/teacher/","https://fruitsbasket.kr/silup/","https://fruitsbasket.kr/yangdo/","https://fruitsbasket.kr/dsr/","https://fruitsbasket.kr/yeoncha/","https://fruitsbasket.kr/gongmuwon/","https://fruitsbasket.kr/tojeong/","https://fruitsbasket.kr/nhis/","https://fruitsbasket.kr/irp/"]},{"@type":"WebSite","@id":"https://fruitsbasket.kr/#website","url":"https://fruitsbasket.kr/","name":"후르츠 바스켓 · 하우투 서울 가이드","inLanguage":"ko","publisher":{"@id":"https://fruitsbasket.kr/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"후르츠 바스켓 · 하우투 서울 가이드","item":"https://fruitsbasket.kr/"},{"@type":"ListItem","position":2,"name":"KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)","item":"https://fruitsbasket.kr/howto/ktx-srt-bus-calculator"}]}]}</script>
+  </head>
+<body>
+
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="ht-hdr">
+    <div class="ht-hdr-in">
+      <a class="ht-brand" href="/howto/">
+        <span class="ht-wordmark">FRUITS BASKET</span>
+        <span class="ht-slash">/</span>
+        <span class="ht-section">HOW-TO</span>
+      </a>
+      <nav class="ht-nav" aria-label="하우투 탐색">
+        <a href="/howto/">하우투 홈</a>
+        <a href="/howto/climate-card-calculator/">기후동행카드</a>
+        <a href="/howto/incheon-airport-transport/">인천공항 교통</a>
+        <a href="/howto/ktx-srt-bus-calculator/" class="is-active">KTX·고속버스</a>
+        <a href="/howto/seoul-popups/">팝업 일정</a>
+        <a href="/howto/oliveyoung-guide/">올리브영</a>
+        <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
+        <a href="/">계산기</a>
+      </nav>
+      <div class="lang-pill" aria-label="Language switch">
+        <a href="/howto/ktx-srt-bus-calculator/" class="is-on">KR</a>
+        <a href="/seoul/korea-ktx-srt-bus-calculator/">EN</a>
+      </div>
+    </div>
+    <nav class="ht-mob-subnav" aria-label="모바일 섹션 이동">
+      <a href="/howto/">하우투 홈</a>
+        <a href="/howto/climate-card-calculator/">기후동행카드</a>
+        <a href="/howto/incheon-airport-transport/">인천공항 교통</a>
+        <a href="/howto/ktx-srt-bus-calculator/" class="is-active">KTX·고속버스</a>
+        <a href="/howto/seoul-popups/">팝업 일정</a>
+        <a href="/howto/oliveyoung-guide/">올리브영</a>
+        <a href="/howto/korea-size-converter/">사이즈 변환</a>
+        <a href="/howto/20s-seoul-hotspots/">20대 핫플</a>
+        <a href="/">계산기</a>
+    </nav>
+  </header>
+<main id="main" class="ht-wrap">
+        <article class="ht-main">
+          <nav class="ht-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">홈</a><span>›</span>
+            <a href="/howto/">하우투 · 서울</a><span>›</span>
+            <span>KTX·SRT·고속버스 비교기</span>
+          </nav>
+          <div class="ht-kicker"><span class="kicker-dot"></span>KOREA INTERCITY TRANSIT · 2026 INTEGRATED FARES</div>
+          <h1>KTX · SRT · 고속버스 서울↔부산·강릉·경주·전주 요금·시간 비교 계산기 (2026 최신)</h1>
+          <p class="ht-lead">2026년 9월 KTX·SRT 통합 운임 인하가 적용되면서 기차와 고속버스의 가격 격차가 크게 줄었습니다. 서울 출발 기준 부산·강릉·경주·전주·대구·여수 6개 대표 도시의 인원·좌석등급·왕복 총액과 소요시간을 한 번에 비교해 보세요.</p>
+          <div class="ht-meta-bar">
+            <div class="ht-byline">
+              <strong>후르츠 바스켓 서울 데스크</strong>
+              <span style="white-space:nowrap;">· 2026-12-03 기준 · 4분 읽기</span>
+            </div>
+            <div class="meta-actions">
+              <button type="button" class="meta-copy-btn" data-copy-text="https://fruitsbasket.kr/howto/ktx-srt-bus-calculator/">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>링크 복사
+              </button>
+            </div>
+          </div>
+          <div class="mob-tool-slot">
+      <div class="tool-card" data-tool="intercity">
+        <div class="tool-head">
+          <span class="tool-title">KTX · SRT · 고속버스 비교 계산기</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="mob-ic-city">목적지 (서울 출발 기준)</label>
+          <div class="tool-input-row">
+            <select id="mob-ic-city" data-ic-city>
+              <option value="busan" selected>부산 (서울역·수서역·서울경부)</option>
+              <option value="gangneung">강릉 (서울역·청량리·경부버스)</option>
+              <option value="gyeongju">경주 (신경주 KTX/SRT · 시내버스)</option>
+              <option value="jeonju">전주 (용산역 KTX · 센트럴시티)</option>
+              <option value="daegu">대구 (동대구 KTX/SRT · 경부)</option>
+              <option value="yeosu">여수 (용산역 KTX/SRT · 센트럴)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="mob-ic-ppl">인원 / 좌석 등급</label>
+          <div class="tool-input-row" style="gap:0;">
+            <select id="mob-ic-ppl" data-ic-ppl style="flex:1;">
+              <option value="1" selected>1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+            </select>
+            <select aria-label="좌석 등급" data-ic-cls style="flex:1;border-left:1px solid var(--line);">
+              <option value="std" selected>일반실 · 우등버스</option>
+              <option value="first">특실 · 프리미엄버스</option>
+            </select>
+          </div>
+        </div>
+        <label class="tool-check">
+          <input type="checkbox" checked data-ic-rt />
+          <span>왕복(2배) 기준 총액으로 계산</span>
+        </label>
+        <div class="tool-out">
+          <div class="tool-out-lbl" data-ic-rec-lbl>가장 빠른 수단 vs 최저가 비교</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:20px;" data-ic-rec-title>KTX · ₩108,800</span>
+          </div>
+          <div class="tool-out-sub" data-ic-rec-sub>1인 왕복 ₩108,800 · 편도 약 2시간 30분</div>
+          <div class="tool-cmp-list" data-ic-list></div>
+        </div>
+        <div class="tool-foot">2026.9 KTX·SRT 통합 운임 인하 반영 추정치 · 예매 시 코레일+ / 티머니GO 실시간 좌석 운임 확인</div>
+      </div></div>
+          
+      
+    <section class="tldr-box" aria-label="30초 핵심 요약 (2026 KTX·SRT 통합 반영)">
+      <div class="tldr-eyebrow">30초 핵심 요약 (2026 KTX·SRT 통합 반영)</div>
+      <ul class="tldr-list">
+        <li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>시간 절약 1순위 (KTX·SRT):</strong> 2026년 9월 KTX·SRT 통합 운임 인하로 서울↔부산 KTX가 약 ₩54,400(SRT 수서발 ₩52,600)으로 낮아져, 편도 2시간 반 만에 도착하는 고속철도의 가성비가 압도적으로 높아졌습니다.</span></li><li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>도심 직행 + 최저가 (고속버스):</strong> 경주처럼 KTX역(신경주역)이 시내에서 멀리 떨어진 도시는 고속버스(서울경부→경주시내 ₩33,600)가 환승·택시비를 아끼는 숨은 정답입니다.</span></li><li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>출발역 구분 주의:</strong> 부산·대구·경주·강릉 KTX는 서울역(강남권은 수서역 SRT), 전주·여수 호남/전라선 KTX는 용산역, 고속버스는 강남 서울고속버스터미널(경부선/센트럴시티)에서 출발합니다.</span></li>
+      </ul>
+    </section>
+
+      <div class="sec-head" id="sec-table">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">서울 출발 6대 도시 KTX · SRT · 고속버스 편도 비교표 (성인 기준)</h2>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>도시</th>
+              <th class="num-col">KTX 일반</th>
+              <th class="num-col">SRT 일반 (수서)</th>
+              <th class="num-col">우등 고속버스</th>
+              <th class="num-col">기차 vs 버스 시간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>부산</strong></td><td class="num-col">₩54,400</td><td class="num-col">₩52,600</td><td class="num-col">₩39,000</td><td class="num-col">2시간 30분 vs 4시간 15분</td></tr>
+            <tr><td><strong>강릉</strong></td><td class="num-col">₩27,600</td><td class="num-col">미운행</td><td class="num-col">₩23,000</td><td class="num-col">2시간 vs 2시간 50분</td></tr>
+            <tr><td><strong>경주</strong></td><td class="num-col">₩49,300</td><td class="num-col">₩44,600</td><td class="num-col">₩33,600</td><td class="num-col">2시간 10분 vs 3시간 30분</td></tr>
+            <tr><td><strong>전주</strong></td><td class="num-col">₩34,400</td><td class="num-col">미운행</td><td class="num-col">₩22,000</td><td class="num-col">1시간 40분 vs 2시간 50분</td></tr>
+            <tr><td><strong>대구 (동대구)</strong></td><td class="num-col">₩43,500</td><td class="num-col">₩38,900</td><td class="num-col">₩30,000</td><td class="num-col">1시간 45분 vs 3시간 30분</td></tr>
+            <tr><td><strong>여수 (엑스포)</strong></td><td class="num-col">₩47,200</td><td class="num-col">₩41,600</td><td class="num-col">₩32,000</td><td class="num-col">2시간 50분 vs 4시간 5분</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head" id="sec-tips">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">도시별 현지인 실전 선택 팁</h2>
+      </div>
+      <div class="tldr-box">
+        <div class="tldr-eyebrow">기차 vs 버스 고민 끝내는 기준</div>
+        <ul class="tldr-list">
+          <li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>강릉은 무조건 KTX (₩4,600 차이)</strong>: 우등버스(₩23,000)와 KTX(₩27,600) 차이가 4,600원뿐인데 주말 영동고속도로 정체를 완전히 피해 2시간 만에 도착합니다.</span></li>
+          <li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>경주는 버스도 매우 유리</strong>: 신경주역에서 황리단길·첨성대까지 택시 20분(약 ₩18,000)이 추가되지만, 고속버스터미널은 황리단길 도보 10분 거리 바로 시내 중심에 내립니다.</span></li>
+          <li><span class="tldr-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>부산·대구 야간 이동은 프리미엄 버스</strong>: 막차 시간대에 침대형 리클라이너 프리미엄 고속버스(₩49,000)를 타면 1박 숙박비를 아끼며 아침 도착이 가능합니다.</span></li>
+        </ul>
+      </div>
+
+      
+    <div class="sec-head" id="sec-faq">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>KTX와 SRT 예매 앱이 하나로 합쳐졌나요?</summary>
+        <div class="faq-ans">2026년 하반기 통합 운영 이후 코레일 통합 앱(코레일+)과 코레일 웹사이트에서 서울역·용산역·수서역 출발 고속열차를 함께 조회·예매할 수 있으며, 고속버스는 티머니GO 또는 코버스(KOBUS) 앱에서 예매합니다.</div>
+      </details><details class="faq-item">
+        <summary>주말 KTX 표는 언제 예매해야 매진을 피할 수 있나요?</summary>
+        <div class="faq-ans">금요일 오후·토요일 오전 하행선과 일요일 오후 상행선은 출발 2~3주 전부터 매진됩니다. 기차 승차권은 출발 1개월 전 오전 7시에 열리므로 주말 부산·강릉 여행은 최소 2주 전 예매가 안전합니다.</div>
+      </details><details class="faq-item">
+        <summary>고속버스 우등과 프리미엄의 차이는 무엇인가요?</summary>
+        <div class="faq-ans">우등고속(28석, 2+1 배열)도 넉넉한 리클라이너 좌석이며, 프리미엄 고속버스(21석)는 160도 가까이 눕혀지는 개인 칸막이·커튼·모니터·무선충전이 제공되어 3~4시간 장거리(부산·여수)에 만족도가 높습니다.</div>
+      </details>
+    </div>
+    
+        </article>
+        <aside class="ht-rail" aria-label="실시간 도구 및 목차">
+          
+      <div class="tool-card" data-tool="intercity">
+        <div class="tool-head">
+          <span class="tool-title">KTX · SRT · 고속버스 비교 계산기</span>
+          <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div>
+          <label class="tool-lbl" for="desk-ic-city">목적지 (서울 출발 기준)</label>
+          <div class="tool-input-row">
+            <select id="desk-ic-city" data-ic-city>
+              <option value="busan" selected>부산 (서울역·수서역·서울경부)</option>
+              <option value="gangneung">강릉 (서울역·청량리·경부버스)</option>
+              <option value="gyeongju">경주 (신경주 KTX/SRT · 시내버스)</option>
+              <option value="jeonju">전주 (용산역 KTX · 센트럴시티)</option>
+              <option value="daegu">대구 (동대구 KTX/SRT · 경부)</option>
+              <option value="yeosu">여수 (용산역 KTX/SRT · 센트럴)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="tool-lbl" for="desk-ic-ppl">인원 / 좌석 등급</label>
+          <div class="tool-input-row" style="gap:0;">
+            <select id="desk-ic-ppl" data-ic-ppl style="flex:1;">
+              <option value="1" selected>1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+            </select>
+            <select aria-label="좌석 등급" data-ic-cls style="flex:1;border-left:1px solid var(--line);">
+              <option value="std" selected>일반실 · 우등버스</option>
+              <option value="first">특실 · 프리미엄버스</option>
+            </select>
+          </div>
+        </div>
+        <label class="tool-check">
+          <input type="checkbox" checked data-ic-rt />
+          <span>왕복(2배) 기준 총액으로 계산</span>
+        </label>
+        <div class="tool-out">
+          <div class="tool-out-lbl" data-ic-rec-lbl>가장 빠른 수단 vs 최저가 비교</div>
+          <div class="tool-out-row">
+            <span class="tool-out-big" style="font-size:20px;" data-ic-rec-title>KTX · ₩108,800</span>
+          </div>
+          <div class="tool-out-sub" data-ic-rec-sub>1인 왕복 ₩108,800 · 편도 약 2시간 30분</div>
+          <div class="tool-cmp-list" data-ic-list></div>
+        </div>
+        <div class="tool-foot">2026.9 KTX·SRT 통합 운임 인하 반영 추정치 · 예매 시 코레일+ / 티머니GO 실시간 좌석 운임 확인</div>
+      </div>
+          <nav class="rail-box" aria-label="목차">
+                  <div class="rail-title">이 가이드 목차</div>
+                  <ul class="toc-ul">
+                    <li><a href="#sec-tldr">30초 핵심 요약</a></li><li><a href="#sec-table">6대 도시 공식 운임·시간표</a></li><li><a href="#sec-tips">도시별 실전 선택 팁 (경주·강릉·부산)</a></li><li><a href="#sec-faq">자주 묻는 질문</a></li>
+                  </ul>
+                </nav>
+          
+        </aside>
+      </main>
+
+  <footer class="ht-footer">
+    <div class="ht-footer-in">
+      <div class="ht-footer-top">
+        <a class="ht-brand" href="/">
+          <span class="ht-wordmark">FRUITS BASKET</span>
+          <span class="ht-slash">/</span>
+          <span class="ht-section">후르츠 바스켓</span>
+        </a>
+        <nav class="ht-footer-links" aria-label="법적 고지 및 바로가기">
+          <a href="/">무료 계산기 60종</a>
+          <a href="/howto/">하우투 홈</a>
+          <a href="/seoul/">Seoul EN Guides</a>
+          <a href="/privacy.html">개인정보처리방침</a>
+          <a href="/terms.html">이용약관</a>
+        </nav>
+      </div>
+      <div class="ht-footer-biz">
+        상호: 후르츠 바스켓 (FRUITS BASKET) · 사업자등록번호: 320-51-01002 · 통신판매업신고: 제 2026-서울양천-1390 호 · 문의: support@fruitsbasket.kr
+      </div>
+    </div>
+  </footer>
+<script>
+(function(){
+  var USD_RATE = 1380;
+  function parseNum(v){ return Math.max(0, parseInt(String(v||'').replace(/[^0-9]/g,''),10)||0); }
+  function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+
+  // 2026 Korean Immediate VAT Tax-Refund approximate bracket (15,000 ~ 1,000,000 KRW)
+  function calcKoreaTaxRefund(total){
+    if(total < 15000) return 0;
+    var capped = Math.min(total, 1000000);
+    if(capped < 30000) return 1000;
+    if(capped < 50000) return 2000;
+    if(capped < 75000) return 3000;
+    if(capped < 100000) return 5000;
+    if(capped < 125000) return 7000;
+    if(capped < 150000) return 8000;
+    if(capped < 175000) return 10000;
+    if(capped < 200000) return 12000;
+    return Math.round((capped * 0.068) / 1000) * 1000;
+  }
+
+  document.querySelectorAll('[data-tool="tax"]').forEach(function(card){
+    var inp = card.querySelector('[data-tax-input]');
+    var out = card.querySelector('[data-tax-refund]');
+    var usd = card.querySelector('[data-tax-usd]');
+    var sub = card.querySelector('[data-tax-sub]');
+    var isKo = document.documentElement.lang === 'ko';
+    function update(){
+      var v = parseNum(inp.value);
+      var refund = calcKoreaTaxRefund(v);
+      var pay = Math.max(0, v - refund);
+      out.textContent = '₩' + fmt(refund);
+      usd.textContent = '≈ $' + (refund / USD_RATE).toFixed(2);
+      if(v < 15000){
+        sub.textContent = isKo ? '15,000원 미만은 즉시환급 대상이 아닙니다.' : 'Minimum ₩15,000 per receipt required.';
+      } else {
+        sub.textContent = isKo
+          ? ('실결제 ₩' + fmt(pay) + ' · 여권 제시 시 즉시 차감')
+          : ('You pay ₩' + fmt(pay) + ' · Eligible (₩15,000+ min)');
+      }
+    }
+    inp.addEventListener('input', function(){
+      var raw = parseNum(inp.value);
+      inp.value = raw > 0 ? fmt(raw) : '';
+      update();
+    });
+    update();
+  });
+
+  document.querySelectorAll('[data-tool="split"]').forEach(function(card){
+    var totalEl = card.querySelector('[data-split-total]');
+    var peopleEl = card.querySelector('[data-split-people]');
+    var perEl = card.querySelector('[data-split-per]');
+    var usdEl = card.querySelector('[data-split-usd]');
+    var subEl = card.querySelector('[data-split-sub]');
+    var isKo = document.documentElement.lang === 'ko';
+    function update(){
+      var total = parseNum(totalEl.value);
+      var people = Math.max(1, parseInt(peopleEl.value, 10) || 2);
+      var per = Math.round(total / people);
+      perEl.textContent = '₩' + fmt(per);
+      usdEl.textContent = '≈ $' + (per / USD_RATE).toFixed(1);
+      subEl.textContent = isKo
+        ? ('총 ₩' + fmt(total) + ' ÷ ' + people + '명 기준')
+        : ('Total ₩' + fmt(total) + ' split by ' + people);
+    }
+    totalEl.addEventListener('input', function(){
+      var raw = parseNum(totalEl.value);
+      totalEl.value = raw > 0 ? fmt(raw) : '';
+      update();
+    });
+    peopleEl.addEventListener('change', update);
+    update();
+  });
+
+  // Korean Clothing / Shoe / Ring Size Converter
+  var CLOTH_MAP = {
+    '44': { out: 'US 0–2 · UK 4–6 · EU 32–34', ko: '가슴 80cm · 허리 61cm · 힙 86cm (XXS–XS)', en: 'Bust 80cm (31.5") · Waist 61cm (24") · XXS–XS' },
+    '55': { out: 'US 4 · UK 8 · EU 36', ko: '가슴 85cm · 허리 66cm · 힙 91cm (표준 S)', en: 'Bust 85cm (33.5") · Waist 66cm (26") · Standard S' },
+    '55.5': { out: 'US 4–6 · UK 8–10 · EU 36–38', ko: '가슴 88cm · 허리 69cm · 힙 94cm (여유 S–M)', en: 'Bust 88cm (34.6") · Waist 69cm (27") · Relaxed S–M' },
+    '66': { out: 'US 6–8 · UK 10–12 · EU 38–40', ko: '가슴 91cm · 허리 72cm · 힙 97cm (표준 M)', en: 'Bust 91cm (35.8") · Waist 72cm (28.3") · Standard M' },
+    '77': { out: 'US 10 · UK 14 · EU 42', ko: '가슴 97cm · 허리 78cm · 힙 102cm (표준 L)', en: 'Bust 97cm (38.2") · Waist 78cm (30.7") · Standard L' },
+    '88': { out: 'US 12–14 · UK 16–18 · EU 44–46', ko: '가슴 103cm · 허리 84cm · 힙 108cm (XL)', en: 'Bust 103cm (40.5") · Waist 84cm (33") · Standard XL' },
+    'free': { out: 'US 2–6 · UK 6–10 · EU 34–38', ko: '한국 Free(원사이즈)는 보통 55~마른 66 기준 (오버핏 상의는 77까지)', en: 'Korean "Free Size" usually fits US 2–6 (XS–M); oversized knits fit up to US 8–10' }
+  };
+  var SHOE_MAP = {
+    220: { w: '5', m: '4', eu: '35', uk: '3' },
+    225: { w: '5.5', m: '4.5', eu: '35.5', uk: '3.5' },
+    230: { w: '6', m: '5', eu: '36', uk: '4' },
+    235: { w: '6.5', m: '5.5', eu: '37', uk: '4.5' },
+    240: { w: '7', m: '6', eu: '38', uk: '5' },
+    245: { w: '7.5', m: '6.5', eu: '38.5', uk: '5.5' },
+    250: { w: '8', m: '7', eu: '39', uk: '6' },
+    255: { w: '8.5', m: '7.5', eu: '40', uk: '6.5' },
+    260: { w: '9', m: '8', eu: '41', uk: '7' },
+    265: { w: '9.5', m: '8.5', eu: '41.5', uk: '7.5' },
+    270: { w: '10', m: '9', eu: '42.5', uk: '8' },
+    275: { w: '10.5', m: '9.5', eu: '43', uk: '8.5' },
+    280: { w: '11', m: '10', eu: '44', uk: '9' },
+    285: { w: '11.5', m: '10.5', eu: '44.5', uk: '9.5' },
+    290: { w: '12', m: '11', eu: '45', uk: '10' }
+  };
+  var RING_MAP = {
+    7: { mm: 50, us: '5.25' },
+    9: { mm: 52, us: '6' },
+    11: { mm: 54, us: '6.75' },
+    13: { mm: 56, us: '7.5' },
+    15: { mm: 58, us: '8.25' },
+    17: { mm: 60, us: '9' },
+    19: { mm: 62, us: '9.75' },
+    21: { mm: 64, us: '10.5' },
+    23: { mm: 66, us: '11.25' }
+  };
+  document.querySelectorAll('[data-tool="size"]').forEach(function(card){
+    var cEl = card.querySelector('[data-size-cloth]');
+    var cOut = card.querySelector('[data-size-cloth-out]');
+    var cSub = card.querySelector('[data-size-cloth-sub]');
+    var sEl = card.querySelector('[data-size-shoe]');
+    var sOut = card.querySelector('[data-size-shoe-out]');
+    var sSub = card.querySelector('[data-size-shoe-sub]');
+    var rEl = card.querySelector('[data-size-ring]');
+    var rOut = card.querySelector('[data-size-ring-out]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateSize(){
+      var c = CLOTH_MAP[cEl.value] || CLOTH_MAP['55'];
+      cOut.textContent = c.out;
+      cSub.textContent = isKo ? c.ko : c.en;
+      var mm = parseInt(sEl.value, 10) || 240;
+      var s = SHOE_MAP[mm] || SHOE_MAP[240];
+      sOut.textContent = 'US W ' + s.w + ' · US M ' + s.m + ' · EU ' + s.eu;
+      sSub.textContent = isKo
+        ? ('UK ' + s.uk + ' · 발길이 ' + (mm / 10).toFixed(1) + 'cm 기준')
+        : ('UK ' + s.uk + ' · Foot length ' + (mm / 10).toFixed(1) + ' cm');
+      var rk = parseInt(rEl.value, 10) || 11;
+      var r = RING_MAP[rk] || RING_MAP[11];
+      rOut.textContent = isKo
+        ? ('KS ' + rk + '호 = 안쪽 둘레 ' + r.mm + 'mm · 미국 US ' + r.us)
+        : ('KR ' + rk + ' (KS) = ' + r.mm + 'mm circumference · US ' + r.us);
+    }
+    cEl.addEventListener('change', updateSize);
+    sEl.addEventListener('change', updateSize);
+    rEl.addEventListener('change', updateSize);
+    updateSize();
+  });
+
+  // Seoul Climate Card vs T-money Break-Even Calculator (2026 official fares)
+  var CLIMATE_PRICES = { 1: 5000, 2: 8000, 3: 10000, 5: 15000, 7: 20000 };
+  document.querySelectorAll('[data-tool="climate"]').forEach(function(card){
+    var dEl = card.querySelector('[data-cl-days]');
+    var rEl = card.querySelector('[data-cl-rides]');
+    var aEl = card.querySelector('[data-cl-airport]');
+    var cEl = card.querySelector('[data-cl-card]');
+    var vEl = card.querySelector('[data-cl-verdict]');
+    var diffEl = card.querySelector('[data-cl-diff]');
+    var usdEl = card.querySelector('[data-cl-usd]');
+    var subEl = card.querySelector('[data-cl-sub]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateClimate(){
+      var days = parseInt(dEl.value, 10) || 3;
+      var ridesPerDay = Math.max(1, Math.min(15, parseInt(rEl.value, 10) || 4));
+      var passPrice = CLIMATE_PRICES[days] || 10000;
+      var cardFee = cEl.checked ? 3000 : 0;
+      var airportDrop = aEl.checked ? 4750 : 0;
+      var climateTotal = passPrice + cardFee;
+      var totalRides = days * ridesPerDay;
+      var tmoneyTotal = totalRides * 1550 + airportDrop;
+      var saved = tmoneyTotal - climateTotal;
+      var absSaved = Math.abs(saved);
+      if(saved > 0){
+        vEl.textContent = isKo ? ('기후동행카드 ' + days + '일권이 유리해요') : ('Climate Card ' + days + '-Day Pass wins');
+        diffEl.textContent = '+₩' + fmt(saved);
+      } else if(saved < 0){
+        vEl.textContent = isKo ? '일반 티머니 결제가 더 저렴해요' : 'Pay-per-ride T-money is cheaper';
+        diffEl.textContent = '-₩' + fmt(absSaved);
+      } else {
+        vEl.textContent = isKo ? '기후동행카드와 티머니 비용 동일' : 'Exact break-even point';
+        diffEl.textContent = '₩0';
+      }
+      usdEl.textContent = (saved >= 0 ? (isKo ? '절약 ≈ $' : 'Save ≈ $') : (isKo ? '차이 ≈ $' : 'Diff ≈ $')) + (absSaved / 1380).toFixed(2);
+      subEl.textContent = isKo
+        ? ('기후동행 ₩' + fmt(climateTotal) + ' vs 티머니 ₩' + fmt(tmoneyTotal) + ' (총 ' + totalRides + '회' + (airportDrop ? '+공항하차' : '') + ')')
+        : ('Climate ₩' + fmt(climateTotal) + ' vs T-money ₩' + fmt(tmoneyTotal) + ' (' + totalRides + ' rides' + (airportDrop ? ' + ICN drop-off' : '') + ')');
+    }
+    [dEl, rEl, aEl, cEl].forEach(function(el){
+      el.addEventListener('change', updateClimate);
+      el.addEventListener('input', updateClimate);
+    });
+    updateClimate();
+  });
+
+  // Incheon Airport (T1/T2) -> Seoul Cost & Time Comparison Calculator (2026 official fares)
+  var AP_DATA = {
+    t1: {
+      hongdae: { allStop: 4650, allMin: 52, express: 12550, expMin: 62, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 65, taxi: 58000, taxiMin: 55 },
+      seoul:   { allStop: 4750, allMin: 59, express: 11000, expMin: 43, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 70, taxi: 66000, taxiMin: 60 },
+      gangnam: { allStop: 5050, allMin: 82, express: 12550, expMin: 74, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 80, taxi: 78000, taxiMin: 70 }
+    },
+    t2: {
+      hongdae: { allStop: 5250, allMin: 59, express: 12550, expMin: 70, expNoteKo: '서울역 환승 필요', expNoteEn: 'Requires transfer at Seoul Stn', limo: 17000, limoMin: 78, taxi: 64000, taxiMin: 62 },
+      seoul:   { allStop: 5350, allMin: 66, express: 11000, expMin: 51, expNoteKo: '직통 논스톱', expNoteEn: 'Nonstop to Seoul Stn', limo: 17000, limoMin: 85, taxi: 72000, taxiMin: 68 },
+      gangnam: { allStop: 5650, allMin: 89, express: 12550, expMin: 82, expNoteKo: '서울역 환승 필요', expNoteEn: 'Transfer at Seoul Stn', limo: 17000, limoMin: 95, taxi: 84000, taxiMin: 78 }
+    }
+  };
+  document.querySelectorAll('[data-tool="airport"]').forEach(function(card){
+    var tEl = card.querySelector('[data-ap-term]');
+    var dEl = card.querySelector('[data-ap-dest]');
+    var pEl = card.querySelector('[data-ap-ppl]');
+    var nEl = card.querySelector('[data-ap-night]');
+    var lblEl = card.querySelector('[data-ap-rec-lbl]');
+    var titleEl = card.querySelector('[data-ap-rec-title]');
+    var subEl = card.querySelector('[data-ap-rec-sub]');
+    var listEl = card.querySelector('[data-ap-list]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateAirport(){
+      var term = tEl.value === 't2' ? 't2' : 't1';
+      var dest = AP_DATA[term][dEl.value] ? dEl.value : 'seoul';
+      var ppl = Math.max(1, Math.min(4, parseInt(pEl.value, 10) || 2));
+      var isNight = nEl.value === 'night';
+      var cfg = AP_DATA[term][dest];
+      var toll = 3200;
+      var taxiBase = cfg.taxi - toll;
+      var taxiTotal = isNight ? (Math.round((taxiBase * 1.3) / 1000) * 1000 + toll) : cfg.taxi;
+      var allStopTotal = cfg.allStop * ppl;
+      var expressTotal = cfg.express * ppl;
+      var limoTotal = cfg.limo * ppl;
+
+      var rows = [
+        {
+          id: 'allstop',
+          name: isKo ? 'AREX 일반열차' : 'AREX All-Stop Train',
+          meta: isNight ? (isKo ? '막차 ~23:30 주의 · ' + cfg.allMin + '분' : 'Last train ~23:30 · ' + cfg.allMin + ' min') : (isKo ? '교통카드 · 약 ' + cfg.allMin + '분' : 'T-money · ~' + cfg.allMin + ' min'),
+          total: allStopTotal,
+          per: cfg.allStop,
+          avail: !isNight
+        },
+        {
+          id: 'express',
+          name: isKo ? 'AREX 직통열차' : 'AREX Express Train',
+          meta: (isKo ? cfg.expNoteKo : cfg.expNoteEn) + ' · ~' + cfg.expMin + (isKo ? '분' : ' min'),
+          total: expressTotal,
+          per: cfg.express,
+          avail: !isNight
+        },
+        {
+          id: 'limo',
+          name: isKo ? '공항리무진 버스' : 'Airport Limousine Bus',
+          meta: isNight ? (isKo ? '심야 N버스(6000~6002) 확인 · ' + cfg.limoMin + '분' : 'Check N-night bus · ~' + cfg.limoMin + ' min') : (isKo ? '호텔 앞 직행 · 약 ' + cfg.limoMin + '분' : 'Hotel drop-off · ~' + cfg.limoMin + ' min'),
+          total: limoTotal,
+          per: cfg.limo,
+          avail: true
+        },
+        {
+          id: 'taxi',
+          name: isKo ? (isNight ? '중형택시 (심야할증)' : '중형택시 (1대)') : (isNight ? 'Standard Taxi (Night)' : 'Standard Taxi (1 car)'),
+          meta: (isKo ? '영종대교 ₩3,200 포함 · 약 ' : 'Incl. ₩3,200 toll · ~') + cfg.taxiMin + (isKo ? '분' : ' min'),
+          total: taxiTotal,
+          per: Math.round(taxiTotal / ppl),
+          avail: true
+        }
+      ];
+
+      var bestId = 'allstop';
+      if(isNight){
+        bestId = ppl >= 3 ? 'taxi' : 'limo';
+      } else if(ppl >= 3 && taxiTotal <= limoTotal + 18000){
+        bestId = 'taxi';
+      } else if(dest === 'gangnam' && ppl === 1){
+        bestId = 'limo';
+      } else {
+        bestId = 'allstop';
+      }
+      var best = rows.find(function(r){ return r.id === bestId; }) || rows[0];
+      lblEl.textContent = isNight
+        ? (isKo ? '심야 도착 추천 (AREX 막차 이후 기준)' : 'Best Late-Night Option')
+        : (ppl >= 3 ? (isKo ? ppl + '인 동행 가성비·편의 추천' : 'Best Value for ' + ppl + ' Travelers') : (isKo ? '최저가·효율 추천' : 'Best Value Option'));
+      titleEl.textContent = best.name + ' · ₩' + fmt(best.total);
+      subEl.textContent = isKo
+        ? ('1인당 ₩' + fmt(best.per) + ' (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta)
+        : ('₩' + fmt(best.per) + '/person (≈ $' + (best.per / 1380).toFixed(1) + ') · ' + best.meta);
+
+      listEl.innerHTML = rows.map(function(r){
+        return '<div class="tool-cmp-row' + (r.id === bestId ? ' tool-cmp-row--best' : '') + '">'
+          + '<div><span class="tool-cmp-name">' + r.name + '</span><span class="tool-cmp-meta">' + r.meta + '</span></div>'
+          + '<div class="tool-cmp-val">₩' + fmt(r.total) + '<span class="tool-cmp-meta">' + (isKo ? '1인 ₩' : '₩') + fmt(r.per) + (isKo ? '' : '/ea') + '</span></div>'
+          + '</div>';
+      }).join('');
+    }
+    [tEl, dEl, pEl, nEl].forEach(function(el){ el.addEventListener('change', updateAirport); });
+    updateAirport();
+  });
+
+  // Intercity KTX vs SRT vs Express Bus Calculator (2026 official integrated fares)
+  var IC_DATA = {
+    busan:     { ktxStd: 54400, ktxFirst: 77000, ktxMin: '2h 30m', ktxMinKo: '2시간 30분', ktxDepKo: '서울역 출발', ktxDepEn: 'Seoul Stn', srtStd: 52600, srtFirst: 76400, srtMin: '2h 25m', srtMinKo: '2시간 25분', busStd: 39000, busFirst: 49000, busMin: '4h 15m', busMinKo: '4시간 15분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    gangneung: { ktxStd: 27600, ktxFirst: 38600, ktxMin: '2h 00m', ktxMinKo: '2시간', ktxDepKo: '서울역·청량리', ktxDepEn: 'Seoul / Cheongnyangni', srtStd: 0, srtFirst: 0, srtMin: '', srtMinKo: '', busStd: 23000, busFirst: 30000, busMin: '2h 50m', busMinKo: '2시간 50분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    gyeongju:  { ktxStd: 49300, ktxFirst: 69000, ktxMin: '2h 10m', ktxMinKo: '2시간 10분', ktxDepKo: '서울역→신경주역', ktxDepEn: 'Seoul→Gyeongju Stn', srtStd: 44600, srtFirst: 64700, srtMin: '2h 00m', srtMinKo: '2시간', busStd: 33600, busFirst: 43600, busMin: '3h 30m', busMinKo: '3시간 30분', busDepKo: '시내 직행(경부)', busDepEn: 'Direct to Downtown' },
+    jeonju:    { ktxStd: 34400, ktxFirst: 48200, ktxMin: '1h 40m', ktxMinKo: '1시간 40분', ktxDepKo: '용산역 출발', ktxDepEn: 'Yongsan Stn', srtStd: 0, srtFirst: 0, srtMin: '', srtMinKo: '', busStd: 22000, busFirst: 28000, busMin: '2h 50m', busMinKo: '2시간 50분', busDepKo: '센트럴시티', busDepEn: 'Central City' },
+    daegu:     { ktxStd: 43500, ktxFirst: 60900, ktxMin: '1h 45m', ktxMinKo: '1시간 45분', ktxDepKo: '서울역→동대구', ktxDepEn: 'Seoul→Dongdaegu', srtStd: 38900, srtFirst: 56400, srtMin: '1h 40m', srtMinKo: '1시간 40분', busStd: 30000, busFirst: 39000, busMin: '3h 30m', busMinKo: '3시간 30분', busDepKo: '서울경부', busDepEn: 'Express Bus Tml' },
+    yeosu:     { ktxStd: 47200, ktxFirst: 66000, ktxMin: '2h 50m', ktxMinKo: '2시간 50분', ktxDepKo: '용산역 출발', ktxDepEn: 'Yongsan Stn', srtStd: 41600, srtFirst: 60300, srtMin: '2h 40m', srtMinKo: '2시간 40분', busStd: 32000, busFirst: 42000, busMin: '4h 05m', busMinKo: '4시간 5분', busDepKo: '센트럴시티', busDepEn: 'Central City' }
+  };
+  document.querySelectorAll('[data-tool="intercity"]').forEach(function(card){
+    var cEl = card.querySelector('[data-ic-city]');
+    var pEl = card.querySelector('[data-ic-ppl]');
+    var clsEl = card.querySelector('[data-ic-cls]');
+    var rtEl = card.querySelector('[data-ic-rt]');
+    var lblEl = card.querySelector('[data-ic-rec-lbl]');
+    var titleEl = card.querySelector('[data-ic-rec-title]');
+    var subEl = card.querySelector('[data-ic-rec-sub]');
+    var listEl = card.querySelector('[data-ic-list]');
+    var isKo = document.documentElement.lang === 'ko';
+    function updateIc(){
+      var city = IC_DATA[cEl.value] ? cEl.value : 'busan';
+      var cfg = IC_DATA[city];
+      var ppl = Math.max(1, Math.min(4, parseInt(pEl.value, 10) || 1));
+      var isFirst = clsEl.value === 'first';
+      var mult = (rtEl.checked ? 2 : 1) * ppl;
+      var tripKo = rtEl.checked ? '왕복' : '편도';
+      var tripEn = rtEl.checked ? 'round-trip' : 'one-way';
+
+      var rows = [
+        {
+          id: 'ktx',
+          name: isKo ? ('KTX ' + (isFirst ? '특실' : '일반실')) : ('KTX ' + (isFirst ? 'First' : 'Standard')),
+          meta: (isKo ? cfg.ktxDepKo + ' · 편도 ' + cfg.ktxMinKo : cfg.ktxDepEn + ' · ' + cfg.ktxMin),
+          per: isFirst ? cfg.ktxFirst : cfg.ktxStd,
+          total: (isFirst ? cfg.ktxFirst : cfg.ktxStd) * mult
+        }
+      ];
+      if(cfg.srtStd > 0){
+        rows.push({
+          id: 'srt',
+          name: isKo ? ('SRT ' + (isFirst ? '특실' : '일반실')) : ('SRT ' + (isFirst ? 'First' : 'Standard')),
+          meta: isKo ? ('수서역(강남) · 편도 ' + cfg.srtMinKo) : ('Suseo (Gangnam) · ' + cfg.srtMin),
+          per: isFirst ? cfg.srtFirst : cfg.srtStd,
+          total: (isFirst ? cfg.srtFirst : cfg.srtStd) * mult
+        });
+      }
+      rows.push({
+        id: 'bus',
+        name: isKo ? (isFirst ? '프리미엄 고속버스' : '우등 고속버스') : (isFirst ? 'Premium Bus' : 'Excellent Bus'),
+        meta: (isKo ? cfg.busDepKo + ' · 편도 ' + cfg.busMinKo : cfg.busDepEn + ' · ' + cfg.busMin),
+        per: isFirst ? cfg.busFirst : cfg.busStd,
+        total: (isFirst ? cfg.busFirst : cfg.busStd) * mult
+      });
+
+      var best = cfg.srtStd > 0 ? rows[1] : rows[0];
+      var busRow = rows[rows.length - 1];
+      var saveVsKtx = rows[0].total - busRow.total;
+      lblEl.textContent = isKo
+        ? ('속도 추천(' + best.name + ') · 버스 선택 시 ₩' + fmt(saveVsKtx) + ' 절약')
+        : ('Fastest (' + best.name + ') · Bus saves ₩' + fmt(saveVsKtx));
+      titleEl.textContent = best.name + ' · ₩' + fmt(best.total);
+      subEl.textContent = isKo
+        ? (ppl + '인 ' + tripKo + ' 합계 (≈ $' + (best.total / 1380).toFixed(0) + ') · ' + best.meta)
+        : (ppl + ' pax ' + tripEn + ' (≈ $' + (best.total / 1380).toFixed(0) + ') · ' + best.meta);
+
+      listEl.innerHTML = rows.map(function(r){
+        return '<div class="tool-cmp-row' + (r.id === best.id ? ' tool-cmp-row--best' : '') + '">'
+          + '<div><span class="tool-cmp-name">' + r.name + '</span><span class="tool-cmp-meta">' + r.meta + '</span></div>'
+          + '<div class="tool-cmp-val">₩' + fmt(r.total) + '<span class="tool-cmp-meta">' + (isKo ? '1인 편도 ₩' : '₩') + fmt(r.per) + (isKo ? '' : '/way') + '</span></div>'
+          + '</div>';
+      }).join('');
+    }
+    [cEl, pEl, clsEl, rtEl].forEach(function(el){ el.addEventListener('change', updateIc); });
+    updateIc();
+  });
+
+  // Pop-Up Schedule Filter
+  var filterRoot = document.querySelector('[data-popup-filter]');
+  if(filterRoot){
+    var activeDistrict = 'all';
+    var activeBooking = 'all';
+    var rows = Array.from(document.querySelectorAll('[data-popup-row]'));
+    var countEl = document.querySelector('[data-popup-count]');
+    function applyFilter(){
+      var visible = 0;
+      rows.forEach(function(r){
+        var okD = activeDistrict === 'all' || r.getAttribute('data-district') === activeDistrict;
+        var okB = activeBooking === 'all' || r.getAttribute('data-booking') === activeBooking;
+        var show = okD && okB;
+        r.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      if(countEl) countEl.textContent = String(visible);
+    }
+    filterRoot.querySelectorAll('[data-filter-district]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeDistrict = btn.getAttribute('data-filter-district');
+        filterRoot.querySelectorAll('[data-filter-district]').forEach(function(b){ b.classList.toggle('is-active', b === btn); });
+        applyFilter();
+      });
+    });
+    filterRoot.querySelectorAll('[data-filter-booking]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeBooking = btn.getAttribute('data-filter-booking');
+        filterRoot.querySelectorAll('[data-filter-booking]').forEach(function(b){ b.classList.toggle('is-active', b === btn); });
+        applyFilter();
+      });
+    });
+  }
+
+  // Olive Young Curated Picks Filter + Live Tax-Free Bag Sync
+  document.querySelectorAll('[data-oy-catalog]').forEach(function(catRoot){
+    var isKo = document.documentElement.lang === 'ko';
+    var cards = Array.from(catRoot.querySelectorAll('[data-oy-card]'));
+    var selected = new Map();
+    var countEl = catRoot.querySelector('[data-oy-bag-count]');
+    var totalEl = catRoot.querySelector('[data-oy-bag-total]');
+    var resetBtn = catRoot.querySelector('[data-oy-bag-reset]');
+
+    function syncBag(){
+      var sum = 0;
+      selected.forEach(function(v){ sum += v; });
+      if(countEl) countEl.textContent = String(selected.size);
+      if(totalEl) totalEl.textContent = '₩' + fmt(sum);
+      if(resetBtn) resetBtn.hidden = selected.size === 0;
+      if(sum > 0){
+        document.querySelectorAll('[data-tool="tax"] [data-tax-input]').forEach(function(inp){
+          inp.value = String(sum);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }
+    }
+
+    catRoot.querySelectorAll('[data-oy-filter]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var k = btn.getAttribute('data-oy-filter');
+        catRoot.querySelectorAll('[data-oy-filter]').forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(function(c){
+          var show = k === 'all' || c.getAttribute('data-oy-cat') === k;
+          c.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    catRoot.querySelectorAll('[data-oy-toggle]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var card = btn.closest('[data-oy-card]');
+        var id = btn.getAttribute('data-oy-toggle');
+        var price = parseNum(card && card.getAttribute('data-oy-price'));
+        if(selected.has(id)){
+          selected.delete(id);
+          btn.classList.remove('is-picked');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = isKo ? '+ 택스프리 장바구니 담기' : '+ Add to Tax-Free Bag';
+        } else {
+          selected.set(id, price);
+          btn.classList.add('is-picked');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = isKo ? '✓ 장바구니 담김' : '✓ Added to Bag';
+        }
+        syncBag();
+      });
+    });
+
+    if(resetBtn){
+      resetBtn.addEventListener('click', function(){
+        selected.clear();
+        catRoot.querySelectorAll('[data-oy-toggle]').forEach(function(btn){
+          btn.classList.remove('is-picked');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = isKo ? '+ 택스프리 장바구니 담기' : '+ Add to Tax-Free Bag';
+        });
+        syncBag();
+      });
+    }
+  });
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy-text]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy-text') || window.location.href;
+      var orig = btn.innerHTML;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).catch(function(){});
+      }
+      var isKo = document.documentElement.lang === 'ko';
+      btn.textContent = isKo ? '복사됨 ✓' : 'Copied ✓';
+      setTimeout(function(){ btn.innerHTML = orig; }, 1400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
