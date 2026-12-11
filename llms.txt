@@ -1,13 +1,13 @@
 # 후르츠 바스켓 · FRUITS BASKET
 
-> 세금·금융, 대학 입시(정시·수시·전문대·특별전형), 전국 물때표, 서울·한국 교통 계산기, 정통 만세력·신토정비결·78장 타로 등 64종 무료 웹·모바일 유틸리티 스튜디오입니다.
+> 2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 전국 물때표, 정통 만세력·78장 타로 등 65종 무료 웹·모바일 유틸리티 스튜디오입니다.
 
 - Official Origin: https://fruitsbasket.kr/
 - Publisher: 후르츠 바스켓 (FRUITS BASKET, https://fruitsbasket.kr)
 - Sitemap: https://fruitsbasket.kr/sitemap.xml
 
 ## Key Pages & Tools
-- [후르츠 바스켓 무료 계산기 · 조회 도구 64선 허브](https://fruitsbasket.kr/): 64종 무료 국내 웹 유틸리티, 다국어 서울 여행 가이드 및 글로벌 앱 공식 디렉토리
+- [후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 65선](https://fruitsbasket.kr/): 2027 정시 합격예측, 수능 기출문제은행 및 65종 무료 국내 웹 유틸리티 공식 디렉토리
 - [하우투 · 서울 로컬 가이드 — 20대 핫플 · 팝업 일정 · 2030 커플 데이트 코스 | 후르츠 바스켓](https://fruitsbasket.kr/howto): 20대 한국 여자들이 실제로 놀러 가는 한강·성수·홍대/연남 루틴, 성수·더현대 팝업스토어 일정 공략, 2030 커플 데이트 코스 시간표와 실시간 예산 계산기를 정리한 실용 하우투 허브입니다.
 - [20대 여자 서울 놀거리 코스 TOP 3 — 한강 · 성수동 · 홍대/연남 로컬 루틴 | 후르츠 바스켓](https://fruitsbasket.kr/howto/20s-seoul-hotspots): 20대 한국 여자들이 실제로 놀러 가는 한강 피크닉(여의도·뚝섬), 성수동 연무장길 팝업·카페, 홍대·연남동 경의선숲길 코스와 1인당 실비 예산 계산기를 정리했습니다.
 - [한강 피크닉 가이드 — 여의도·뚝섬·반포 배달존 · 한강라면 · 돗자리 대여 | 후르츠 바스켓](https://fruitsbasket.kr/howto/hangang-picnic): 여의도·뚝섬·반포 한강공원 피크닉 비교표, 배달존 주문 방법, 편의점 즉석 한강라면 조리 순서, 돗자리·피크닉 세트 대여 시세와 1/N 예산 계산기를 제공합니다.
@@ -23,7 +23,7 @@
 - [실수령 · 세금 계산기](https://fruitsbasket.kr/calc/): 2026 연봉 실수령액 · 퇴직금 · 주휴수당 · 주택 취득세 법령 산식
 - [3.3% 프리랜서 종합소득세 환급 계산기](https://fruitsbasket.kr/freelance/): 업종별 단순·기준경비율 적용 · 수수료 없이 5월 예상 환급액 계산
 - [국가자격증 시험일정 · 원서접수 알리미](https://fruitsbasket.kr/cert/): 큐넷 기사·산업기사·기능사·컴활·한국사 원서접수 D-Day & 합격률 조회
-- [전국 정시 백분위 컷 검색기](https://fruitsbasket.kr/jeongsi/): 가·나·다군 대학별 70% 백분위 컷 · 반영비율 · 추합 충원율 비교
+- [2027 정시 합격예측](https://fruitsbasket.kr/jeongsi/): 평가원 확정 표점·백분위 · 가·나·다군 합격진단 · 6·9·수능 등급컷 · PDF 리포트
 - [전국 수시 수능최저 검색기](https://fruitsbasket.kr/susi/): 모평·수능 6개 영역 등급으로 의치한약수·인서울·국립대 최저 판독
 - [간호 · 보건 · 전문대 입결컷 검색기](https://fruitsbasket.kr/procut/): 전국 전문대 전 학과 및 4년제 간호·보건계열 평균·최저등급 비교
 - [전국 대입 특별전형 검색기](https://fruitsbasket.kr/special/): 농어촌 · 기초차상위 · 장애인 · 특성화고 · 재직자 · 보훈 전형 비교
@@ -79,4 +79,5 @@
 - [무료 신토정비결 · 144괘 총운 · 월별대조](https://fruitsbasket.kr/tojeong/): 선천수·중천수 144괘 원문 작괘 · 1~12월 달력 · 3개년 흐름 · 2인 대조
 - [2026 건강보험료 피부양자 탈락 · 지역가입자 계산기](https://fruitsbasket.kr/nhis/): 2026 건보료율 7.19% · 재산공제 1억 · 피부양자 소득 2천/재산 5.4억·9억 탈락 판정
 - [2026 연금저축 · IRP 세액공제 환급액 · 연금소득세 계산기](https://fruitsbasket.kr/irp/): 합산 900만·ISA 전환 +300만(최대 198만 환급) · 수령세율 3.3~5.5% vs 중도해지 16.5%
+- [수능·모의고사 기출문제은행](https://gichul.fruitsbasket.kr): 평가원·교육청 국어·영어·한국사·통합사회·통합과학 무료 PDF·한글(HWP) 시험지
 - [IN–HOUSE (Global App)](https://inhouse.fruitsbasket.kr): Sharp daily astrology, natal transits, and synastry for global readers.

@@ -352,16 +352,16 @@ const SERVICES = [
     "id": "jeongsi",
     "cat": "edu",
     "icon": "chart-column",
-    "nameKo": "전국 정시 백분위 컷 검색기",
-    "taglineKo": "가·나·다군 대학별 70% 백분위 컷 · 영역 반영비율 · 추합 충원율 비교",
+    "nameKo": "2027 정시 합격예측",
+    "taglineKo": "2027 평가원 확정 표점·백분위 · 가·나·다군 환산점수 · 6·9·수능 등급컷 · A4 PDF 리포트",
     "domain": "jeongsi.fruitsbasket.kr",
     "hosts": [
       "jeongsi.fruitsbasket.kr"
     ],
-    "keywords": "정시 백분위 등급컷 가군 나군 다군 충원율 추합 수능",
-    "url": "https://jeongsi.fruitsbasket.kr",
-    "catLabel": "입시 · 자격 · 교육",
-    "catInk": "#4338ca",
+    "keywords": "2027 정시 합격예측 정시 배치표 표준점수 백분위 등급컷 가군 나군 다군 충원율 추합 수능 PDF 리포트",
+    "url": "/jeongsi/",
+    "catLabel": "입시 · 교육",
+    "catInk": "#1b4d72",
     "svgInner": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />"
   },
   {
@@ -385,17 +385,17 @@ const SERVICES = [
     "id": "procut",
     "cat": "edu",
     "icon": "stethoscope",
-    "nameKo": "간호 · 보건 · 전문대 입결컷 검색기",
+    "nameKo": "간호·보건·전문대 입시결과 검색",
     "taglineKo": "전국 전문대 전 학과 및 4년제 간호·보건계열 평균·최저등급·경쟁률 비교",
     "domain": "procut.fruitsbasket.kr",
     "hosts": [
       "procut.fruitsbasket.kr",
       "ipsi.fruitsbasket.kr"
     ],
-    "keywords": "간호학과 물리치료 치위생 전문대 입결 내신 등급컷 수시",
-    "url": "https://procut.fruitsbasket.kr",
-    "catLabel": "입시 · 자격 · 교육",
-    "catInk": "#4338ca",
+    "keywords": "간호학과 물리치료 치위생 전문대 입결 입결컷 입시결과 내신 등급컷 수시",
+    "url": "/procut/",
+    "catLabel": "입시 · 교육",
+    "catInk": "#1b4d72",
     "svgInner": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />"
   },
   {

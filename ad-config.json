@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "waterfall": {
+    "result-inline": ["gam_prebid", "adsense", "adfit", "coupang"],
+    "footer-banner": ["gam_prebid", "adfit", "adsense", "coupang"],
+    "in-feed": ["gam_prebid", "coupang", "adfit", "adsense"]
+  },
+  "adsense": {
+    "client": "ca-pub-7038085655319411",
+    "slots": {
+      "result-inline": "8380073849",
+      "footer-banner": "7801277313",
+      "in-feed": "8380073849"
+    }
+  },
+  "adfit": {
+    "result-inline": {
+      "desktopUnitId": "",
+      "desktopWidth": 728,
+      "desktopHeight": 90,
+      "mobileUnitId": "",
+      "mobileWidth": 300,
+      "mobileHeight": 250
+    },
+    "footer-banner": {
+      "desktopUnitId": "",
+      "desktopWidth": 728,
+      "desktopHeight": 90,
+      "mobileUnitId": "",
+      "mobileWidth": 320,
+      "mobileHeight": 100
+    },
+    "in-feed": {
+      "desktopUnitId": "",
+      "desktopWidth": 728,
+      "desktopHeight": 90,
+      "mobileUnitId": "",
+      "mobileWidth": 320,
+      "mobileHeight": 100
+    }
+  },
+  "coupang": {
+    "trackingCode": "",
+    "widgetId": "",
+    "template": "carousel",
+    "subIdPrefix": "fb",
+    "byService": {}
+  },
+  "gamPrebid": {
+    "enabled": false,
+    "wrapperScriptUrl": "",
+    "slotPaths": {}
+  },
+  "extraAdsTxtLines": []
+}

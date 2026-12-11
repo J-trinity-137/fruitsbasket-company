@@ -137,6 +137,7 @@ const ROOT_FILES = [
   'privacy.html',
   'terms.html',
   'ranking.json',
+  'ad-config.json',
   'ads.txt',
   '_headers',
 ];
@@ -246,6 +247,7 @@ fs.writeFileSync(
 const adsTxtContent = buildGoogleAdsTxt(FRUITS_BASKET_ADSENSE_CLIENT);
 if (adsTxtContent) {
   fs.writeFileSync(path.join(OUT_DIR, 'ads.txt'), adsTxtContent, 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'app-ads.txt'), adsTxtContent, 'utf8');
 }
 
 fs.writeFileSync(
