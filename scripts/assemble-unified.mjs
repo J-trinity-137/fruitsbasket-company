@@ -147,7 +147,7 @@ for (const f of ROOT_FILES) {
   const src = path.join(COMPANY_DIR, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT_DIR, f));
 }
-for (const d of ['assets', 'howto', 'en', 'ja', 'zh-hant', 'zh-hans', 'th', 'vi', 'id']) {
+for (const d of ['assets', 'apps', 'howto', 'en', 'ja', 'zh-hant', 'zh-hans', 'th', 'vi', 'id']) {
   const src = path.join(COMPANY_DIR, d);
   if (fs.existsSync(src)) copyDirRecursive(src, path.join(OUT_DIR, d));
 }
@@ -171,6 +171,13 @@ const globalRoutes = fs.existsSync(globalRoutesPath)
   ? JSON.parse(fs.readFileSync(globalRoutesPath, 'utf8'))
   : [];
 for (const r of globalRoutes) {
+  addSitemapUrl(r.url);
+}
+const appRoutesPath = path.join(__dirname, 'app-routes.json');
+const appRoutes = fs.existsSync(appRoutesPath)
+  ? JSON.parse(fs.readFileSync(appRoutesPath, 'utf8'))
+  : [];
+for (const r of appRoutes) {
   addSitemapUrl(r.url);
 }
 addSitemapUrl('https://fruitsbasket.kr/salgu');
@@ -262,14 +269,15 @@ fs.writeFileSync(
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
-        title: '후르츠 바스켓 무료 계산기 · 조회 도구 67선 & Google Play 모바일 앱 22종 허브',
-        summary: '67종 무료 국내 웹 유틸리티, 22종 Google Play Android 앱 및 7개 언어(en/ja/zh-hant/zh-hans/th/vi/id) 방한 한국 가이드 통합 허브',
+        title: '후르츠 바스켓 무료 계산기 · 조회 도구 67선 & Google Play 모바일 앱 23종 허브',
+        summary: '67종 무료 국내 웹 유틸리티, 23종 Google Play Android 앱 및 7개 언어(en/ja/zh-hant/zh-hans/th/vi/id) 방한 한국 가이드 통합 허브',
       },
       {
         url: 'https://play.google.com/store/apps/dev?id=5714852458849310162',
-        title: 'FRUITS BASKET Google Play 공식 개발자 스토어 (22종 Android 앱)',
-        summary: '국내 실시간 시세 6종, 살구(KIIP), 코지보카, MARIQ 및 미국 자격·면허 시험(US Citizenship·DMV·CDL·FAA Part 107·ASVAB·Ham Radio)·글로벌 유틸리티 무료 Android 앱',
+        title: 'FRUITS BASKET Google Play 공식 개발자 스토어 (23종 Android 앱)',
+        summary: '국내 실시간 시세 6종, 살구(KIIP), 코지보카, Philora, MARIQ 및 미국 자격·면허 시험(US Citizenship·DMV·CDL·FAA Part 107·ASVAB·Ham Radio)·글로벌 유틸리티 무료 Android 앱',
       },
+      ...appRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
       ...howtoRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
       ...globalRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
       ...FRUITS_BASKET_FAMILY_SERVICES.map((s) => ({

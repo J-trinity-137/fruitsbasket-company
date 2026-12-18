@@ -25,9 +25,9 @@ const STATIC_PAGES = [
     file: 'index.html',
     route: '',
     title:
-      '후르츠 바스켓 · FRUITS BASKET — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67종 & Android 앱',
+      '후르츠 바스켓 · FRUITS BASKET — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67종 & Android 앱 23종',
     description:
-      '2027 정시 합격예측(가·나·다군 배치·6·9·수능 등급컷·PDF 리포트)과 수능·모의고사 기출문제은행(무료 PDF·HWP), 실시간 시세·세금·금융 67종 무료 웹 도구 및 22종 Google Play 앱을 회원가입 없이 바로 이용하세요.',
+      '2027 정시 합격예측(가·나·다군 배치·6·9·수능 등급컷·PDF 리포트)과 수능·모의고사 기출문제은행(무료 PDF·HWP), 실시간 시세·세금·금융 67종 무료 웹 도구 및 23종 Google Play 앱을 회원가입 없이 바로 이용하세요.',
   },
   {
     file: 'salgu.html',
@@ -74,11 +74,16 @@ const globalRoutesPath = path.join(__dirname, 'global-routes.json');
 const globalRoutes = fs.existsSync(globalRoutesPath)
   ? JSON.parse(fs.readFileSync(globalRoutesPath, 'utf8'))
   : [];
+const appRoutesPath = path.join(__dirname, 'app-routes.json');
+const appRoutes = fs.existsSync(appRoutesPath)
+  ? JSON.parse(fs.readFileSync(appRoutesPath, 'utf8'))
+  : [];
 
 fs.writeFileSync(
   path.join(rootDir, 'sitemap.xml'),
   buildSitemapXml([
     { loc: 'https://fruitsbasket.kr/', lastmod: TODAY },
+    ...appRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
     ...howtoRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
     ...globalRoutes.map((r) => ({ loc: r.url, lastmod: TODAY })),
     { loc: 'https://fruitsbasket.kr/salgu', lastmod: TODAY },
@@ -107,18 +112,23 @@ fs.writeFileSync(
     siteName: SITE_NAME,
     siteOrigin: SITE_ORIGIN,
     tagline:
-      '2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 실시간 시세 6종, 전국 물때표, 정통 만세력·78장 타로 등 67종 무료 웹 도구와 22종 Google Play Android 앱 스튜디오입니다.',
+      '2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 실시간 시세 6종, 전국 물때표, 정통 만세력·78장 타로 등 67종 무료 웹 도구와 23종 Google Play Android 앱 스튜디오입니다.',
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
         title: '후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67선',
-        summary: '2027 정시 합격예측, 수능 기출문제은행, 67종 무료 국내 웹 유틸리티 및 22종 Google Play Android 앱 공식 디렉토리',
+        summary: '2027 정시 합격예측, 수능 기출문제은행, 67종 무료 국내 웹 유틸리티 및 23종 Google Play Android 앱 공식 디렉토리',
       },
       {
         url: 'https://play.google.com/store/apps/dev?id=5714852458849310162',
         title: 'FRUITS BASKET Google Play 공식 개발자 스토어',
-        summary: '무료 오프라인 Android 앱 22종 (국내 시세 6종, 살구 KIIP, 미국 자격시험 6종, 글로벌 유틸리티)',
+        summary: '무료 오프라인 Android 앱 23종 (국내 시세 6종, 살구 KIIP, 코지보카, Philora, MARIQ, 미국 자격시험 6종, 글로벌 유틸리티)',
       },
+      ...appRoutes.map((r) => ({
+        url: r.url,
+        title: r.title,
+        summary: r.summary,
+      })),
       ...howtoRoutes.map((r) => ({
         url: r.url,
         title: r.title,
