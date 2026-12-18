@@ -1,13 +1,14 @@
 # 후르츠 바스켓 · FRUITS BASKET
 
-> 2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 전국 물때표, 정통 만세력·78장 타로 등 65종 무료 웹·모바일 유틸리티 스튜디오입니다.
+> 2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 실시간 시세 6종, 전국 물때표, 정통 만세력·78장 타로 등 67종 무료 웹 도구와 22종 Google Play Android 앱 스튜디오입니다.
 
 - Official Origin: https://fruitsbasket.kr/
 - Publisher: 후르츠 바스켓 (FRUITS BASKET, https://fruitsbasket.kr)
 - Sitemap: https://fruitsbasket.kr/sitemap.xml
 
 ## Key Pages & Tools
-- [후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 65선](https://fruitsbasket.kr/): 2027 정시 합격예측, 수능 기출문제은행 및 65종 무료 국내 웹 유틸리티 공식 디렉토리
+- [후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67선](https://fruitsbasket.kr/): 2027 정시 합격예측, 수능 기출문제은행, 67종 무료 국내 웹 유틸리티 및 22종 Google Play Android 앱 공식 디렉토리
+- [FRUITS BASKET Google Play 공식 개발자 스토어](https://play.google.com/store/apps/dev?id=5714852458849310162): 무료 오프라인 Android 앱 22종 (국내 시세 6종, 살구 KIIP, 미국 자격시험 6종, 글로벌 유틸리티)
 - [하우투 · 서울 로컬 가이드 — 20대 핫플 · 팝업 일정 · 2030 커플 데이트 코스 | 후르츠 바스켓](https://fruitsbasket.kr/howto): 20대 한국 여자들이 실제로 놀러 가는 한강·성수·홍대/연남 루틴, 성수·더현대 팝업스토어 일정 공략, 2030 커플 데이트 코스 시간표와 실시간 예산 계산기를 정리한 실용 하우투 허브입니다.
 - [20대 여자 서울 놀거리 코스 TOP 3 — 한강 · 성수동 · 홍대/연남 로컬 루틴 | 후르츠 바스켓](https://fruitsbasket.kr/howto/20s-seoul-hotspots): 20대 한국 여자들이 실제로 놀러 가는 한강 피크닉(여의도·뚝섬), 성수동 연무장길 팝업·카페, 홍대·연남동 경의선숲길 코스와 1인당 실비 예산 계산기를 정리했습니다.
 - [한강 피크닉 가이드 — 여의도·뚝섬·반포 배달존 · 한강라면 · 돗자리 대여 | 후르츠 바스켓](https://fruitsbasket.kr/howto/hangang-picnic): 여의도·뚝섬·반포 한강공원 피크닉 비교표, 배달존 주문 방법, 편의점 즉석 한강라면 조리 순서, 돗자리·피크닉 세트 대여 시세와 1/N 예산 계산기를 제공합니다.
@@ -33,6 +34,8 @@
 - [농수축산물 도매 · 가락시장 경매 시세](https://fruitsbasket.kr/sise/): 가락시장·강서시장·전국 위판장 농산·수산·축산 실시간 경매가 & 1kg 비교
 - [양재 화훼공판장 · 꽃 경매 시세](https://fruitsbasket.kr/flower/): aT 화훼공판장 장미·국화·튤립 절화 1속 및 난·관엽 실시간 경매가격
 - [오늘 장보기 · 마트 소매 물가 비교](https://fruitsbasket.kr/mart/): 배추·사과·삼겹살·계란 전국 소매평균가 및 평년 대비 제철 특가 품목
+- [수산물 위판·경매 시세 - 수협 어시장](https://fruitsbasket.kr/seafood/): 부산·통영·여수·목포·제주 전국 수협 위판장 활어·선어 실시간 낙찰가 및 사입 원가
+- [한우·한돈 축산 경매 시세 - 정육 원가](https://fruitsbasket.kr/livestock/): 한우 1++~2등급 부위별·한돈 권역별 경락가 및 정육 100g·1근 판매가 계산
 - [고철 · 구리 · 비철금속 시세 계산기](https://fruitsbasket.kr/scrap/): 철스크랩 중량A·구리(A동)·알루미늄·폐지 kg당 단가 및 중량 정산 계산
 - [건설자재 · 철근 · 레미콘 단가 조회](https://fruitsbasket.kr/material/): 조달청·표준시장단가 기준 철근·레미콘·시멘트·석고보드 권역별 시세
 - [소아청소년 키 · 성장 백분위 계산기](https://fruitsbasket.kr/growth/): 질병관리청(KDCA) 성장도표 또래 상위 % 곡선 & 부모 키 예상 성인키 계산

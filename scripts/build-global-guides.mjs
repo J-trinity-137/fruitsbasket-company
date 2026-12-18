@@ -413,6 +413,7 @@ function renderFooter(langMeta, ui) {
         <nav class="ht-footer-links" aria-label="Footer links">
           <a href="/">${esc(ui.krTools)}</a>
           <a href="/${langMeta.code}/">${esc(ui.hubNav)}</a>
+          <a href="https://play.google.com/store/apps/dev?id=5714852458849310162" target="_blank" rel="noopener noreferrer">Google Play Apps</a>
           <a href="/privacy.html">${esc(ui.privacy)}</a>
           <a href="/terms.html">${esc(ui.terms)}</a>
         </nav>
@@ -476,6 +477,88 @@ for (const langMeta of GLOBAL_LANGS) {
         })
         .join('');
 
+    const enAppsSection =
+      langMeta.code === 'en'
+        ? `
+      <section class="hub-group" id="android-apps">
+        <h2 class="hub-group-title">Free Offline Android Apps by FRUITS BASKET (Google Play)</h2>
+        <div class="hub-grid">
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.passflit.exam" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">01</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">US Citizenship Test 2027 (128)</h3>
+            <p class="hub-card-desc">All 128 official USCIS civics questions, oral interview simulator, audio drive &amp; reading/writing.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.usdmv" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">02</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">US DMV Permit Test 2027: Signs</h3>
+            <p class="hub-card-desc">50-state calibrated DMV permit simulator, 200 unique questions &amp; 50 MUTCD road signs offline.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.uscdl" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">03</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">US CDL &amp; Pre-Trip Prep 2027</h3>
+            <p class="hub-card-desc">220 FMCSA questions across all 7 endorsements, Air Brakes PSI drill &amp; Pre-Trip script.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.part107" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">04</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">FAA Part 107 Drone Prep 2027</h3>
+            <p class="hub-card-desc">200 14 CFR Part 107 questions, live METAR weather decoder, airspace legend &amp; 60Q timed exam.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.asvab" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">05</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">ASVAB Military &amp; AFQT 2027</h3>
+            <p class="hub-card-desc">All 9 ASVAB subtests, 55-question AFQT simulator &amp; 6-branch military score estimator.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.hamradio" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">06</span><span class="cat-tag">US EXAM</span></div>
+            <h3 class="hub-card-title">FCC Ham Radio Tech 2026-2030</h3>
+            <p class="hub-card-desc">All 409 official NCVEC Element 2 questions, zoomable schematics &amp; Ohm's Law workbench.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.rowlock" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">07</span><span class="cat-tag">UTILITY</span></div>
+            <h3 class="hub-card-title">RowLock: Knitting Row Counter</h3>
+            <p class="hub-card-desc">100% offline knitting &amp; crochet counter with volume-key counting, linked repeats &amp; PDF ruler.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.bakerspercent" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">08</span><span class="cat-tag">UTILITY</span></div>
+            <h3 class="hub-card-title">Baker's %: Sourdough Hydration</h3>
+            <p class="hub-card-desc">Instant baker's percentage, levain hydration calculator &amp; multi-loaf dough scaler offline.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=com.fruitsbasket.impulsepause" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">09</span><span class="cat-tag">UTILITY</span></div>
+            <h3 class="hub-card-title">Impulse Pause: 48h Cart Jail</h3>
+            <p class="hub-card-desc">48-hour impulse shopping cooldown timer and work-hour cost converter with zero accounts.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=kr.fruitsbasket.mariq" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">10</span><span class="cat-tag">PUZZLE</span></div>
+            <h3 class="hub-card-title">MARIQ: Number Brain Puzzle</h3>
+            <p class="hub-card-desc">Minimalist daily number logic puzzle engineered for fast 3-minute mental focus sessions.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/details?id=kr.fruitsbasket.palja" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">11</span><span class="cat-tag">ASTROLOGY</span></div>
+            <h3 class="hub-card-title">Bazi &amp; Saju Birth Chart: PALJA</h3>
+            <p class="hub-card-desc">Korean Four Pillars (Saju) and 144 Hexagram birth chart readings in crisp editorial English.</p>
+            <span class="hub-card-cta">Get on Google Play →</span>
+          </a>
+          <a class="hub-card" href="https://play.google.com/store/apps/dev?id=5714852458849310162" target="_blank" rel="noopener noreferrer">
+            <div class="hub-card-top"><span class="hub-card-num">ALL</span><span class="cat-tag">GOOGLE PLAY</span></div>
+            <h3 class="hub-card-title">All 22 FRUITS BASKET Apps</h3>
+            <p class="hub-card-desc">We build the apps we wished existed. Fast, focused, and free of bloat. Browse every release.</p>
+            <span class="hub-card-cta">Open Google Play Store →</span>
+          </a>
+        </div>
+      </section>`
+        : '';
+
     const hubBody = `
       <section class="hub-hero">
         <div class="ht-kicker"><span class="kicker-dot"></span>${esc(hub.kicker)}</div>
@@ -489,7 +572,7 @@ for (const langMeta of GLOBAL_LANGS) {
       <section class="hub-group">
         <h2 class="hub-group-title">${esc(ui.hubGuideTitle)}</h2>
         <div class="hub-grid">${renderCards(guideSlugs, ui.readGuide)}</div>
-      </section>`;
+      </section>${enAppsSection}`;
 
     const rawHtml = `<!doctype html>
 <html lang="${langMeta.htmlLang}">

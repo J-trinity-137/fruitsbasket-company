@@ -25,16 +25,16 @@ const STATIC_PAGES = [
     file: 'index.html',
     route: '',
     title:
-      '후르츠 바스켓 · FRUITS BASKET — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 65종',
+      '후르츠 바스켓 · FRUITS BASKET — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67종 & Android 앱',
     description:
-      '2027 정시 합격예측(가·나·다군 배치·6·9·수능 등급컷·PDF 리포트)과 수능·모의고사 기출문제은행(무료 PDF·HWP)을 비롯해 세금·금융·물때·사주·타로 65종 무료 웹 도구를 회원가입 없이 바로 이용하세요.',
+      '2027 정시 합격예측(가·나·다군 배치·6·9·수능 등급컷·PDF 리포트)과 수능·모의고사 기출문제은행(무료 PDF·HWP), 실시간 시세·세금·금융 67종 무료 웹 도구 및 22종 Google Play 앱을 회원가입 없이 바로 이용하세요.',
   },
   {
     file: 'salgu.html',
     route: 'salgu',
-    title: '살구 — 사회통합프로그램(KIIP) 한국어·한국사회 무료 시험대비 앱 · 후르츠 바스켓',
+    title: '살구 (SALGU) — 사회통합프로그램(KIIP) 무료 시험대비 앱 · Google Play 출시',
     description:
-      '살구는 한국 체류 이주민을 위한 무료 사회통합프로그램(KIIP) 시험 대비 모바일 앱입니다. 한국어·한국사회 이해 문제 연습과 실전 모의고사를 제공합니다.',
+      '살구는 한국 체류 이주민을 위한 무료 사회통합프로그램(KIIP) 시험 대비 모바일 앱입니다. Google Play에서 무료 설치하고 한국어·한국사회 이해 문제 연습과 실전 모의고사를 바로 시작하세요.',
   },
   {
     file: 'privacy.html',
@@ -107,12 +107,17 @@ fs.writeFileSync(
     siteName: SITE_NAME,
     siteOrigin: SITE_ORIGIN,
     tagline:
-      '2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 전국 물때표, 정통 만세력·78장 타로 등 65종 무료 웹·모바일 유틸리티 스튜디오입니다.',
+      '2027 정시 합격예측, 수능·모의고사 기출문제은행(PDF·HWP), 세금·금융, 실시간 시세 6종, 전국 물때표, 정통 만세력·78장 타로 등 67종 무료 웹 도구와 22종 Google Play Android 앱 스튜디오입니다.',
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
-        title: '후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 65선',
-        summary: '2027 정시 합격예측, 수능 기출문제은행 및 65종 무료 국내 웹 유틸리티 공식 디렉토리',
+        title: '후르츠 바스켓 — 2027 정시 합격예측 · 수능 기출문제은행 · 무료 도구 67선',
+        summary: '2027 정시 합격예측, 수능 기출문제은행, 67종 무료 국내 웹 유틸리티 및 22종 Google Play Android 앱 공식 디렉토리',
+      },
+      {
+        url: 'https://play.google.com/store/apps/dev?id=5714852458849310162',
+        title: 'FRUITS BASKET Google Play 공식 개발자 스토어',
+        summary: '무료 오프라인 Android 앱 22종 (국내 시세 6종, 살구 KIIP, 미국 자격시험 6종, 글로벌 유틸리티)',
       },
       ...howtoRoutes.map((r) => ({
         url: r.url,

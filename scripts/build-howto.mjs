@@ -871,11 +871,12 @@ function renderPageHtml(cfg) {
           <span class="ht-section">${isKo ? '후르츠 바스켓' : 'SEOUL LOCAL DESK'}</span>
         </a>
         <nav class="ht-footer-links" aria-label="${isKo ? '법적 고지 및 바로가기' : 'Footer links'}">
-          <a href="/">${isKo ? '무료 도구 64종' : '64 Free Tools'}</a>
+          <a href="/">${isKo ? '무료 도구 67종' : '67 Free Tools'}</a>
+          <a href="/#apps">${isKo ? '모바일 앱 22종' : 'Google Play Apps'}</a>
           <a href="/howto/">${isKo ? '하우투 홈' : 'Korean How-To'}</a>
           <a href="/en/">Global Guides (7 Langs)</a>
-          <a href="/privacy.html">${isKo ? '개인정보처리방침' : 'Privacy Policy'}</a>
-          <a href="/terms.html">${isKo ? '이용약관' : 'Terms'}</a>
+          <a href="/privacy">${isKo ? '개인정보처리방침' : 'Privacy Policy'}</a>
+          <a href="/terms">${isKo ? '이용약관' : 'Terms'}</a>
         </nav>
       </div>
       <div class="ht-footer-biz">

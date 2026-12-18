@@ -83,6 +83,8 @@ export const UNIFIED_APPS = [
   { dir: 'flower-auction', slug: 'flower', spaSubroutes: false },
   { dir: 'gold-price', slug: 'gold', spaSubroutes: false },
   { dir: 'grocery-price', slug: 'mart', spaSubroutes: false },
+  { dir: 'seafood-price', slug: 'seafood', spaSubroutes: false },
+  { dir: 'livestock-price', slug: 'livestock', spaSubroutes: false },
   { dir: 'material-price', slug: 'material', spaSubroutes: false },
   { dir: 'scrap-price', slug: 'scrap', spaSubroutes: false },
   { dir: 'kvisa-path', slug: 'idaeum', spaSubroutes: false },
@@ -260,8 +262,13 @@ fs.writeFileSync(
     routes: [
       {
         url: 'https://fruitsbasket.kr/',
-        title: '후르츠 바스켓 무료 계산기 · 조회 도구 64선 허브',
-        summary: '64종 무료 국내 웹 유틸리티 및 7개 언어(en/ja/zh-hant/zh-hans/th/vi/id) 방한 한국 가이드 통합 허브',
+        title: '후르츠 바스켓 무료 계산기 · 조회 도구 67선 & Google Play 모바일 앱 22종 허브',
+        summary: '67종 무료 국내 웹 유틸리티, 22종 Google Play Android 앱 및 7개 언어(en/ja/zh-hant/zh-hans/th/vi/id) 방한 한국 가이드 통합 허브',
+      },
+      {
+        url: 'https://play.google.com/store/apps/dev?id=5714852458849310162',
+        title: 'FRUITS BASKET Google Play 공식 개발자 스토어 (22종 Android 앱)',
+        summary: '국내 실시간 시세 6종, 살구(KIIP), 코지보카, MARIQ 및 미국 자격·면허 시험(US Citizenship·DMV·CDL·FAA Part 107·ASVAB·Ham Radio)·글로벌 유틸리티 무료 Android 앱',
       },
       ...howtoRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
       ...globalRoutes.map((r) => ({ url: r.url, title: r.title, summary: r.summary })),
@@ -293,6 +300,10 @@ fs.writeFileSync(
   path.join(OUT_DIR, '_redirects'),
   [
     ...langRedirects,
+    '',
+    '# Play Store website alias redirect (/wholesale -> /sise)',
+    '/wholesale /sise/ 301',
+    '/wholesale/ /sise/ 301',
     '',
     '# Per-app SPA fallbacks (Cloudflare Pages always serves existing static files first)',
     ...spaFallbacks,
